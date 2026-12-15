@@ -30,9 +30,33 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 
+# ---------------------------------------------------------------- recording
+
+# With TOLLGATE_DEMO_RECORD set to a file, every line shown is also written there with its time
+# and colour, one JSON object per line, so demo/render.py can turn the run into a video.
+$recordFile = $env:TOLLGATE_DEMO_RECORD
+$script:recordStart = $null
+
+function Write-Event([string]$kind, [string]$text = '', [string]$color = '') {
+    if (-not $recordFile -or -not $script:recordStart) { return }
+    $t = ([DateTime]::UtcNow - $script:recordStart).TotalSeconds
+    $json = @{ t = [math]::Round($t, 3); kind = $kind; text = $text; color = $color } | ConvertTo-Json -Compress
+    [IO.File]::AppendAllText($recordFile, $json + "`n", (New-Object Text.UTF8Encoding $false))
+}
+
+if ($recordFile) {
+    if (Test-Path $recordFile) { Remove-Item $recordFile }
+    function Write-Host {
+        param([Parameter(Position = 0)][object]$Object = '', [ConsoleColor]$ForegroundColor = [ConsoleColor]::Gray)
+        Microsoft.PowerShell.Utility\Write-Host $Object -ForegroundColor $ForegroundColor
+        Write-Event 'line' "$Object" "$ForegroundColor"
+    }
+}
+
 # ---------------------------------------------------------------- helpers
 
 function Write-Scene([int]$n, [string]$title, [string[]]$caption) {
+    Write-Event 'scene'
     Write-Host ''
     Write-Host ('=' * 78) -ForegroundColor DarkCyan
     Write-Host " $n. $title" -ForegroundColor Cyan
@@ -42,6 +66,7 @@ function Write-Scene([int]$n, [string]$title, [string[]]$caption) {
 }
 
 function Wait-Enter([string]$what = 'continue') {
+    Write-Event 'pause'
     if ($NoPause) { return }
     Write-Host ''
     Read-Host "   [Enter] to $what" | Out-Null
@@ -101,8 +126,13 @@ function Send-Chat([string]$key, [string]$question) {
     }
 }
 
-function Write-Result($r, [string]$question) {
-    if ($question) { Write-Host "   Q: $question" -ForegroundColor White }
+# Shows the question first, so the wait for the answer is visible.
+function Ask([string]$key, [string]$question) {
+    Write-Host "   Q: $question" -ForegroundColor White
+    Write-Result (Send-Chat $key $question)
+}
+
+function Write-Result($r) {
     $color = switch ($r.Cache) { 'exact' { 'Green' } 'semantic' { 'Green' } 'guard' { 'Yellow' } default { 'Magenta' } }
     if ($r.Status -ge 400) { $color = 'Red' }
     $source = if ($r.Status -ge 400) { "HTTP $($r.Status)" }
@@ -160,6 +190,7 @@ $limitedKey = (Invoke-Admin Post '/admin/keys' @{ team = "$team-limited"; rateLi
 Write-Note "Created two keys for team '$team'."
 
 Clear-Host
+$script:recordStart = [DateTime]::UtcNow
 Write-Host ''
 Write-Host '   TOLLGATE' -ForegroundColor Cyan
 Write-Host '   An LLM gateway in Java: one API in front of Groq, Gemini and local models,' -ForegroundColor Gray
@@ -172,13 +203,13 @@ $q1 = 'How do I get a refund for order 4812?'
 Write-Scene 1 'A new question goes to the model' @(
     'The app calls Tollgate exactly as it would call OpenAI. Tollgate picks a provider,',
     'records tokens and cost, and caches the answer.')
-Write-Result (Send-Chat $key $q1) $q1
+Ask $key $q1
 Wait-Enter
 
 # ---------------------------------------------------------------- 2. exact
 
 Write-Scene 2 'The same question again' @('Answered from Redis, without calling any model. Cost: nothing.')
-Write-Result (Send-Chat $key $q1) $q1
+Ask $key $q1
 Wait-Enter
 
 # ---------------------------------------------------------------- 3. semantic
@@ -187,7 +218,7 @@ $q3 = 'How do I get my money back for order 4812?'
 Write-Scene 3 'Same meaning, different words' @(
     'Tollgate embeds the question and searches earlier ones in PostgreSQL (pgvector).',
     'Close enough in meaning, so the cached answer is reused.')
-Write-Result (Send-Chat $key $q3) $q3
+Ask $key $q3
 Wait-Enter
 
 # ---------------------------------------------------------------- 4. guard
@@ -197,7 +228,7 @@ Write-Scene 4 'One digit different: the safety guard' @(
     'To the embedding model this looks even closer than the reworded question.',
     'But the order number differs, so reusing the answer would be wrong.',
     'The safety guard compares numbers, names, quotes and negation, and refuses the match.')
-Write-Result (Send-Chat $key $q4) $q4
+Ask $key $q4
 Wait-Enter
 
 # ---------------------------------------------------------------- 5. rate limit
@@ -217,14 +248,20 @@ if (-not $SkipFallback) {
     Write-Scene 6 'Groq goes down' @(
         'Tollgate tries the next provider in the route: Groq, then Gemini, then a local model.',
         'The app sees no error.')
-    Write-Note '(Restarting the gateway with a broken Groq key: cut this wait from the video.)'
+    if ($recordFile) { Write-Host '   [Groq key replaced with a broken one; gateway restarted]' -ForegroundColor DarkGray }
+    else { Write-Note '(Restarting the gateway with a broken Groq key: cut this wait from the video.)' }
+    Write-Event 'cut-start'
     Restart-Gateway 'gsk_this_key_is_broken_for_the_demo'
+    Write-Event 'cut-end'
+    Write-Host ''
     try {
         $q6 = 'What payment methods do you accept?'
-        Write-Result (Send-Chat $key $q6) $q6
+        Ask $key $q6
     } finally {
-        Write-Note '(Putting the real Groq key back: cut this wait too.)'
+        if (-not $recordFile) { Write-Note '(Putting the real Groq key back: cut this wait too.)' }
+        Write-Event 'cut-start'
         Restart-Gateway $null
+        Write-Event 'cut-end'
     }
     Wait-Enter
 }

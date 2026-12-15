@@ -130,6 +130,8 @@ With the stack running, `demo/demo.ps1` walks through Tollgate in about 2 minute
 
 It pauses between scenes; `-NoPause` runs straight through, and `-SkipFallback` skips the two gateway restarts the fallback scene needs. Each run uses a new team, so nothing cached earlier is reused. One run uses about 3 Groq requests.
 
+To make a video of a run: set `TOLLGATE_DEMO_RECORD` to a file and run `demo.ps1 -NoPause`. Every line is saved with its time and colour. Then `python demo/render.py <file> demo/out/tollgate-demo.mp4 --dashboard <screenshot.png>` draws it as a 1080p terminal video with the run's own timing (needs `pip install pillow imageio-ffmpeg`).
+
 ### Models
 | You send `model` | What happens |
 |---|---|
