@@ -120,8 +120,17 @@ $key = (Invoke-RestMethod http://localhost:8080/admin/keys -Method Post -Headers
 (Invoke-WebRequest http://localhost:8080/v1/chat/completions -Method Post -UseBasicParsing -Headers @{Authorization="Bearer $key"} -ContentType application/json -Body '{"model":"fast","messages":[{"role":"user","content":"Refund order 4812"}]}').Headers
 ```
 
-### Models
+### Demo
 
+With the stack running, `demo/demo.ps1` walks through Tollgate in about 2 minutes: a cache miss, an exact hit, a semantic hit, the safety guard refusing a question with a different order number, a rate limit, and fallback from Groq to Gemini. It ends with what each request cost. Open http://localhost:3000 beside it to watch the dashboard move.
+
+```powershell
+.\demo\demo.ps1
+```
+
+It pauses between scenes; `-NoPause` runs straight through, and `-SkipFallback` skips the two gateway restarts the fallback scene needs. Each run uses a new team, so nothing cached earlier is reused. One run uses about 3 Groq requests.
+
+### Models
 | You send `model` | What happens |
 |---|---|
 | `fast` | Groq `openai/gpt-oss-20b`, then Gemini `gemini-3.5-flash-lite`, then local Ollama |
