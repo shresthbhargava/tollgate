@@ -1,0 +1,19 @@
+{
+  "name": "semantic-misses-80",
+  "targetRate": 80,
+  "seconds": 30,
+  "requests": 2401,
+  "achievedRate": 80.03333333333333,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 12,
+  "rawP95": 421.557575,
+  "ms": {
+    "avg": 356.6666184516536,
+    "p50": 349.1383,
+    "p90": 403.17773900000003,
+    "p95": 419.39296119999995,
+    "p99": 466.8482382399996,
+    "max": 1390.262958
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "exact-hits-200",
+  "targetRate": 200,
+  "seconds": 30,
+  "requests": 6001,
+  "achievedRate": 200.03333333333333,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 0,
+  "rawP95": 2.836588,
+  "ms": {
+    "avg": 1.6582844597567068,
+    "p50": 1.353154,
+    "p90": 2.424557,
+    "p95": 2.836588,
+    "p99": 5.716139,
+    "max": 60.059118
+  }
+}

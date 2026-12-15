@@ -1,0 +1,19 @@
+{
+  "name": "throughput-600",
+  "targetRate": 600,
+  "seconds": 20,
+  "requests": 12001,
+  "achievedRate": 600.05,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 100,
+  "rawP95": 315.79379,
+  "ms": {
+    "avg": 324.29784577640487,
+    "p50": 303.885526,
+    "p90": 308.463818,
+    "p95": 314.054597,
+    "p99": 355.149682,
+    "max": 3085.298717
+  }
+}

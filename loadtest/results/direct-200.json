@@ -1,0 +1,19 @@
+{
+  "name": "direct-200",
+  "targetRate": 200,
+  "seconds": 30,
+  "requests": 6001,
+  "achievedRate": 200.03333333333333,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 38,
+  "rawP95": 301.199383,
+  "ms": {
+    "avg": 308.84862368606343,
+    "p50": 300.740477,
+    "p90": 301.0450214,
+    "p95": 301.16974719999996,
+    "p99": 301.67802052,
+    "max": 3005.814562
+  }
+}

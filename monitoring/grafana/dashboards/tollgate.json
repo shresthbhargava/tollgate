@@ -1,0 +1,150 @@
+{
+  "uid": "tollgate",
+  "title": "Tollgate",
+  "description": "Requests, latency, cache, spend and provider health for the Tollgate LLM gateway.",
+  "tags": ["tollgate"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "graphTooltip": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Requests per second",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps", "decimals": 2, "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "area" },
+      "targets": [ { "refId": "A", "expr": "sum(rate(tollgate_requests_seconds_count[1m]))" } ]
+    },
+    {
+      "id": 2, "type": "stat", "title": "Cache hit rate",
+      "description": "Exact and semantic hits, out of requests that could use the cache. Over the dashboard's time range.",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "decimals": 1, "color": { "mode": "fixed", "fixedColor": "green" } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none" },
+      "targets": [ { "refId": "A", "expr": "sum(increase(tollgate_requests_seconds_count{cache=~\"exact|semantic\"}[$__range])) / clamp_min(sum(increase(tollgate_requests_seconds_count{cache=~\"exact|semantic|miss|guard\"}[$__range])), 1)" } ]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Spend (at paid prices)",
+      "description": "What this traffic would cost at the providers' published paid prices. Over the dashboard's time range.",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 4, "color": { "mode": "fixed", "fixedColor": "purple" } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none" },
+      "targets": [ { "refId": "A", "expr": "sum(increase(tollgate_team_cost_usd_total[$__range])) or vector(0)" } ]
+    },
+    {
+      "id": 4, "type": "stat", "title": "Server errors (5xx)",
+      "description": "Share of requests in the last 5 minutes that ended with a 5xx status: no provider could answer, timeouts, broken streams.",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit", "decimals": 1,
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 0.01 }, { "color": "red", "value": 0.05 } ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "area" },
+      "targets": [ { "refId": "A", "expr": "(sum(rate(tollgate_requests_seconds_count{status=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(tollgate_requests_seconds_count[5m])), 1e-9)" } ]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Requests per second by provider",
+      "description": "\"none\" means no provider was called: a cache hit, or a request refused before routing.",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 15, "stacking": { "mode": "normal" } } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [ { "refId": "A", "expr": "sum by (provider) (rate(tollgate_requests_seconds_count[1m]))", "legendFormat": "{{provider}}" } ]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Latency",
+      "description": "Time to the full answer. Provider answers and cache hits are shown apart: that gap is what the cache saves.",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s", "custom": { "fillOpacity": 0 } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        { "refId": "A", "expr": "histogram_quantile(0.5, sum by (le, provider) (rate(tollgate_requests_seconds_bucket{provider!=\"none\"}[5m])))", "legendFormat": "p50 {{provider}}" },
+        { "refId": "B", "expr": "histogram_quantile(0.95, sum by (le, provider) (rate(tollgate_requests_seconds_bucket{provider!=\"none\"}[5m])))", "legendFormat": "p95 {{provider}}" },
+        { "refId": "C", "expr": "histogram_quantile(0.95, sum by (le) (rate(tollgate_requests_seconds_bucket{cache=~\"exact|semantic\"}[5m])))", "legendFormat": "p95 cache hits" }
+      ]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "Requests by cache result",
+      "description": "exact and semantic: answered from cache. guard: a similar question was found but the safety guard refused it. miss: not found. skip: not cacheable (streamed, random, tools, or turned off).",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 15, "stacking": { "mode": "normal" } } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [ { "refId": "A", "expr": "sum by (cache) (rate(tollgate_requests_seconds_count{cache!=\"none\"}[1m]))", "legendFormat": "{{cache}}" } ]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Responses by status",
+      "description": "429: rate limit. 402: over budget. 502/504: no provider could answer.",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 15, "stacking": { "mode": "normal" } } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [ { "refId": "A", "expr": "sum by (status) (rate(tollgate_requests_seconds_count[1m]))", "legendFormat": "{{status}}" } ]
+    },
+    {
+      "id": 9, "type": "bargauge", "title": "Spend per team (at paid prices)",
+      "description": "Over the dashboard's time range. For the month's billing view, use GET /admin/usage.",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 4, "min": 0, "color": { "mode": "fixed", "fixedColor": "purple" } }, "overrides": [] },
+      "options": { "orientation": "horizontal", "displayMode": "basic", "reduceOptions": { "calcs": ["lastNotNull"] }, "showUnfilled": true },
+      "targets": [ { "refId": "A", "expr": "sort_desc(sum by (team) (increase(tollgate_team_cost_usd_total[$__range])))", "legendFormat": "{{team}}", "instant": true } ]
+    },
+    {
+      "id": 10, "type": "stat", "title": "Circuit breakers",
+      "description": "Open: the provider failed too often and is being skipped for a while. Half-open: one test request is allowed through.",
+      "gridPos": { "x": 12, "y": 20, "w": 6, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [ { "type": "value", "options": {
+            "0": { "text": "Closed", "color": "green" },
+            "1": { "text": "Half-open", "color": "orange" },
+            "2": { "text": "Open", "color": "red" } } } ],
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 1 }, { "color": "red", "value": 2 } ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "graphMode": "none", "orientation": "horizontal", "textMode": "value_and_name" },
+      "targets": [ { "refId": "A", "expr": "max by (name) (resilience4j_circuitbreaker_state{state=\"open\"}) * 2 + max by (name) (resilience4j_circuitbreaker_state{state=\"half_open\"})", "legendFormat": "{{name}}", "instant": true } ]
+    },
+    {
+      "id": 11, "type": "timeseries", "title": "Provider failures",
+      "description": "Calls to a provider that failed (errors and timeouts). Rate limits are not counted: busy is not broken.",
+      "gridPos": { "x": 18, "y": 20, "w": 6, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "custom": { "fillOpacity": 15, "drawStyle": "bars" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [ { "refId": "A", "expr": "sum by (name) (increase(resilience4j_circuitbreaker_calls_seconds_count{kind=\"failed\"}[1m]))", "legendFormat": "{{name}}" } ]
+    },
+    {
+      "id": 12, "type": "timeseries", "title": "Tokens per second by provider",
+      "gridPos": { "x": 0, "y": 28, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "custom": { "fillOpacity": 15 } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [ { "refId": "A", "expr": "sum by (provider, type) (rate(tollgate_team_tokens_total[1m]))", "legendFormat": "{{provider}} {{type}}" } ]
+    },
+    {
+      "id": 13, "type": "timeseries", "title": "Usage events",
+      "description": "Events sent to Kafka. dropped: Kafka was unavailable for 30 s, so the event was logged and dropped. unreadable: skipped by the writer.",
+      "gridPos": { "x": 12, "y": 28, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "custom": { "fillOpacity": 15, "drawStyle": "bars" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [ { "refId": "A", "expr": "sum by (result) (increase(tollgate_usage_events_total[1m]))", "legendFormat": "{{result}}" } ]
+    }
+  ]
+}

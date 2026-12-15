@@ -1,0 +1,19 @@
+{
+  "name": "hang-with-breaker-20",
+  "targetRate": 20,
+  "seconds": 30,
+  "requests": 601,
+  "achievedRate": 20.033333333333335,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 3,
+  "rawP95": 311.340035,
+  "ms": {
+    "avg": 314.8912772892974,
+    "p50": 307.7426825,
+    "p90": 310.15589919999996,
+    "p95": 311.2995767,
+    "p99": 315.9186018599999,
+    "max": 2314.473491
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "gateway-200",
+  "targetRate": 200,
+  "seconds": 30,
+  "requests": 6001,
+  "achievedRate": 200.03333333333333,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 47,
+  "rawP95": 305.285038,
+  "ms": {
+    "avg": 307.47785846674594,
+    "p50": 303.1848595,
+    "p90": 304.44927590000003,
+    "p95": 305.08563275,
+    "p99": 308.53257128999996,
+    "max": 3025.662604
+  }
+}

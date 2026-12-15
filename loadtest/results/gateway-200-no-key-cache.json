@@ -1,0 +1,19 @@
+{
+  "name": "gateway-200-no-key-cache",
+  "targetRate": 200,
+  "seconds": 30,
+  "requests": 6001,
+  "achievedRate": 200.03333333333333,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 49,
+  "rawP95": 308.435817,
+  "ms": {
+    "avg": 304.26073221186255,
+    "p50": 304.33885499999997,
+    "p90": 306.5631578,
+    "p95": 308.0497843,
+    "p99": 315.71189809,
+    "max": 1301.848621
+  }
+}

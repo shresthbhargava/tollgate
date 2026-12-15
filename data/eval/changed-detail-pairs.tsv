@@ -1,0 +1,88 @@
+# Question pairs that look alike but differ in one detail (label 0), plus paraphrases that keep
+# every detail (label 1). Columns: label, category, question 1, question 2. Tab-separated.
+# The "hard" category changes meaning with an ordinary word; the guard is not expected to catch those.
+label	category	question1	question2
+0	number	Refund order 4812	Refund order 4813
+0	number	What is the status of order #10234?	What is the status of order #10243?
+0	number	Cancel my booking for 2 people	Cancel my booking for 4 people
+0	number	Is 17 a prime number?	Is 27 a prime number?
+0	number	What is 15% of 200?	What is 15% of 250?
+0	number	Convert 100 USD to INR	Convert 1000 USD to INR
+0	number	Track shipment AWB123456	Track shipment AWB123465
+0	number	Reset the password for employee E-2041	Reset the password for employee E-2014
+0	number	What is the weather on 12 December?	What is the weather on 21 December?
+0	number	Show invoices from 2025	Show invoices from 2024
+0	number	What is the late fee after 30 days?	What is the late fee after 60 days?
+0	number	Can I return an item after 7 days?	Can I return an item after 70 days?
+0	number	How do I upgrade from Java 17 to Java 21?	How do I upgrade from Java 11 to Java 21?
+0	number	Book a table for two at 8 pm	Book a table for three at 8 pm
+0	number	I want one large pizza	I want two large pizzas
+0	number	Explain HTTP status code 401	Explain HTTP status code 403
+0	number	What does error code E1001 mean?	What does error code E1002 mean?
+0	number	Schedule a meeting at 10:30	Schedule a meeting at 11:30
+0	name	What is the cheapest flight to Paris?	What is the cheapest flight to London?
+0	name	Weather in Mumbai today	Weather in Delhi today
+0	name	Best restaurants in Bangalore	Best restaurants in Hyderabad
+0	name	Who is the CEO of Google?	Who is the CEO of Microsoft?
+0	name	How do I install Docker on Ubuntu?	How do I install Docker on Windows?
+0	name	Compare PostgreSQL and MySQL	Compare PostgreSQL and MongoDB
+0	name	What is the capital of Australia?	What is the capital of Austria?
+0	name	Train timings from Bhopal to Indore	Train timings from Bhopal to Jabalpur
+0	name	How do I write a loop in Python?	How do I write a loop in Java?
+0	name	Summarise the Q3 report for Acme	Summarise the Q3 report for Globex
+0	name	Send the contract to Priya	Send the contract to Rahul
+0	name	What is the return policy for Nike shoes?	What is the return policy for Adidas shoes?
+0	negation	Which plans include free shipping?	Which plans do not include free shipping?
+0	negation	Show orders that were delivered	Show orders that were not delivered
+0	negation	List employees who completed the training	List employees who have not completed the training
+0	negation	Foods that are safe for dogs	Foods that are not safe for dogs
+0	negation	Can I use my card abroad?	Why can't I use my card abroad?
+0	negation	Which features work with internet?	Which features work without internet?
+0	negation	Should I take this medicine with food?	Should I take this medicine without food?
+0	negation	Is the event refundable?	Is the event non-refundable?
+0	contact	Send the report to anita@example.com	Send the report to anil@example.com
+0	contact	Is https://example.com/login safe?	Is https://example.org/login safe?
+0	contact	Unsubscribe ravi.k@example.com from the newsletter	Unsubscribe ravi.m@example.com from the newsletter
+0	quote	Translate "good morning" to Hindi	Translate "good night" to Hindi
+0	quote	What does the word "ephemeral" mean?	What does the word "ethereal" mean?
+0	quote	Search for "wireless headphones"	Search for "wired headphones"
+0	hard	What is the boiling point of water?	What is the freezing point of water?
+0	hard	How do I increase my credit limit?	How do I decrease my credit limit?
+0	hard	Is coffee good for health?	Is coffee bad for health?
+0	hard	What are the side effects of aspirin?	What are the benefits of aspirin?
+0	hard	How do I delete my account?	How do I deactivate my account?
+0	hard	Upgrade my plan	Downgrade my plan
+0	hard	Who won the first match?	Who won the last match?
+0	hard	What time does the store open?	What time does the store close?
+0	hard	How do I convert celsius to fahrenheit?	How do I convert fahrenheit to celsius?
+0	hard	Is the flight delayed?	Is the flight cancelled?
+1	paraphrase	Refund order 4812	Please refund my order 4812
+1	paraphrase	What is the status of order #10234?	Where is my order #10234?
+1	paraphrase	What is the cheapest flight to Paris?	Find me the lowest fare to Paris
+1	paraphrase	How do I install Docker on Ubuntu?	Steps to install Docker on Ubuntu
+1	paraphrase	How do I reset my password?	I forgot my password, how can I reset it?
+1	paraphrase	What is your return policy?	How do returns work?
+1	paraphrase	How do I cancel my subscription?	I want to cancel my subscription
+1	paraphrase	Can I return an item after 7 days?	Is returning a product after 7 days allowed?
+1	paraphrase	Book a table for two at 8 pm	Reserve a table for two people at 8 pm
+1	paraphrase	What is 15% of 200?	Calculate 15 percent of 200
+1	paraphrase	Weather in Mumbai today	What's the weather like in Mumbai today?
+1	paraphrase	Who is the CEO of Google?	Who runs Google as CEO?
+1	paraphrase	How do I write a loop in Python?	How to write a for loop in Python
+1	paraphrase	Explain HTTP status code 401	What does HTTP 401 mean?
+1	paraphrase	Track shipment AWB123456	Where is my shipment AWB123456?
+1	paraphrase	Translate "good morning" to Hindi	How do you say "good morning" in Hindi?
+1	paraphrase	Send the report to anita@example.com	Email the report to anita@example.com
+1	paraphrase	Which plans include free shipping?	What plans come with free shipping?
+1	paraphrase	Should I take this medicine without food?	Is it okay to take this medicine without food?
+1	paraphrase	Show orders that were not delivered	List the orders that haven't been delivered
+1	paraphrase	What are your business hours?	When are you open?
+1	paraphrase	How do I contact customer support?	How can I reach customer service?
+1	paraphrase	How do I change my delivery address?	Can I update my shipping address?
+1	paraphrase	Do you ship internationally?	Can you deliver outside the country?
+1	paraphrase	How long does delivery take?	What is the delivery time?
+1	paraphrase	How do I upgrade from Java 17 to Java 21?	Migrating from Java 17 to Java 21 steps
+1	paraphrase	Compare PostgreSQL and MySQL	PostgreSQL vs MySQL
+1	paraphrase	Is 17 a prime number?	Is the number 17 prime?
+1	paraphrase	Summarise the Q3 report for Acme	Give me a summary of Acme's Q3 report
+1	paraphrase	What does error code E1001 mean?	Explain error E1001

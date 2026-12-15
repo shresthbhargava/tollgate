@@ -1,0 +1,29 @@
+# Adds a fake AI provider for load tests and points the gateway's providers at it.
+# Use with: docker compose -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml up -d
+services:
+  fake-llm:
+    image: wiremock/wiremock:3.13.2
+    command:
+      - --async-response-enabled=true      # delays don't hold a thread each
+      - --async-response-threads=400
+      - --container-threads=400
+      - --no-request-journal               # don't keep every request in memory
+      - --disable-request-logging
+    volumes:
+      - ./loadtest/fake-llm/mappings:/home/wiremock/mappings:ro
+    ports:
+      - "127.0.0.1:8089:8080"
+
+  gateway:
+    environment:
+      TOLLGATE_PROVIDERS_GROQ_BASEURL: http://fake-llm:8080/groq
+      TOLLGATE_PROVIDERS_GEMINI_BASEURL: http://fake-llm:8080/gemini
+      GROQ_API_KEY: fake
+      GEMINI_API_KEY: fake
+      # Short, so a provider that stops answering is noticed quickly.
+      TOLLGATE_READTIMEOUT: 2s
+      # The runner changes these between scenarios.
+      TOLLGATE_KEYCACHETTL: ${TG_KEY_CACHE_TTL:-30s}
+      TOLLGATE_BREAKER_MINIMUMCALLS: ${TG_BREAKER_MINIMUM_CALLS:-5}
+    depends_on:
+      - fake-llm

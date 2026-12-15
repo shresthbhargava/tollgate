@@ -1,0 +1,19 @@
+{
+  "name": "hang-no-breaker-20",
+  "targetRate": 20,
+  "seconds": 30,
+  "requests": 600,
+  "achievedRate": 20,
+  "failedRate": 0,
+  "droppedIterations": 0,
+  "impossibleTimings": 4,
+  "rawP95": 2914.12039765,
+  "ms": {
+    "avg": 2336.289939473154,
+    "p50": 2309.0524825,
+    "p90": 2312.517037,
+    "p95": 2913.97401975,
+    "p99": 2915.6226609,
+    "max": 2916.98703
+  }
+}

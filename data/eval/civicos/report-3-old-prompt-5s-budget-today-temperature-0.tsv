@@ -1,0 +1,183 @@
+topic	kind	cache	served	model_alone	accepted	ms	complaint
+g41	p	miss	POLLUTION	POLLUTION	ENVIRONMENT_FOREST,POLLUTION	5131	Thick black smoke from an industrial unit near our village is making people sick
+g52	p	guard	DRUG_ABUSE	DRUG_ABUSE	DRUG_ABUSE	2802	Narcotics are being peddled outside the college entrance in broad daylight
+g48	h	guard	TAX_ISSUE	TAX_ISSUE	TAX_ISSUE	2841	Aath mahine se GST refund atka hua hai
+g04	r	guard	POWER_FAILURE	POWER_FAILURE	ELECTRICITY_FAILURE,POWER_FAILURE	2583	Power cut in the whole area since last night
+g49	o	guard	CONSUMER_ISSUE	CONSUMER_ISSUE	CONSUMER_PROTECTION,CONSUMER_ISSUE	3257	Online shopping site sent me a broken phone and is refusing a refund
+g25	o	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	3548	Found a cockroach in food at a restaurant near the station
+g28	o	guard	EXAM_IRREGULARITY	EXAM_IRREGULARITY	EXAM_IRREGULARITY	2899	The question paper of the state recruitment exam was leaked on Telegram before the exam
+g19	p	guard	WOMEN_SAFETY	WOMEN_SAFETY	WOMEN_SAFETY	2981	A woman next door is being assaulted by her husband daily and fears reporting it
+g37	h	guard	RAILWAY_ISSUE	RAILWAY_ISSUE	RAILWAY_ISSUE	3135	Train ke sleeper coach ke toilet bahut gande the aur paani nahi tha
+g23	o	guard	HEALTHCARE_ISSUE	HEALTHCARE_ISSUE	CONSUMER_ISSUE,CONSUMER_PROTECTION,HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	3342	Private hospital charged us 2 lakh rupees for a simple surgery and refused to give a bill
+g02	o	guard	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	2997	No water supply in our colony for the last three days
+g22	o	guard	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2900	The primary health centre has no medicines for diabetes patients for weeks
+g53	o	guard	LEGAL_SYSTEM	LEGAL_SYSTEM	LEGAL_SYSTEM	2734	My property case has been pending in district court for nine years
+g17	r	guard	BANKING_FRAUD	BANKING_FRAUD	CYBERCRIME,BANKING_FRAUD	2993	Someone called pretending to be from my bank and took 25000 rupees through UPI
+g33	h	guard	PENSION_ISSUE	PENSION_ISSUE	SENIOR_CITIZEN,PENSION_ISSUE	2833	Papa ki budhapa pension paanch mahine se band hai
+g47	h	guard	INSURANCE_ISSUE	INSURANCE_ISSUE	INSURANCE_ISSUE	3035	Health insurance company ne bina wajah cashless claim reject kar diya
+g27	p	guard	CONSUMER_ISSUE	CONSUMER_ISSUE	SCHOOL_EDUCATION	3141	My son's private school hiked the fee by 40% overnight
+g37	p	guard	RAILWAY_ISSUE	RAILWAY_ISSUE	RAILWAY_ISSUE	3008	Sleeper class washrooms on the train were dirty with no water at all
+g02	p	guard	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	3245	Our area has not received any tap water since three days
+g47	p	guard	INSURANCE_ISSUE	INSURANCE_ISSUE	INSURANCE_ISSUE	2839	My health insurer denied the cashless hospitalisation claim with no explanation
+g46	p	guard	TELECOM_ISSUE	TELECOM_ISSUE	TELECOM_ISSUE	3040	Our village has had zero phone signal for seven days
+g32	h	guard	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	3169	Railway naukri ke naam pe 50000 rupaye leke agent bhaag gaya
+g31	p	guard	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE,MINIMUM_WAGE	3239	Our construction contractor owes us three months of salary
+g26	p	guard	SCHOOL_EDUCATION	SCHOOL_EDUCATION	SCHOOL_EDUCATION	2735	Our village sarkari school runs with a single teacher for 200 students
+g49	h	guard	CYBERCRIME	CYBERCRIME	CONSUMER_PROTECTION,CONSUMER_ISSUE	2791	Online site ne toota phone bheja aur refund nahi de rahe
+g47	o	guard	INSURANCE_ISSUE	INSURANCE_ISSUE	INSURANCE_ISSUE	2725	Health insurance company rejected my cashless claim without reason
+g43	h	guard	ROAD_DAMAGE	ROAD_DAMAGE	FLOOD_DISASTER	2890	Do hafte pehle gaon mein baadh aayi, abhi tak koi rahat nahi pahunchi
+g50	p	guard	FIRE_SAFETY	FIRE_SAFETY	FIRE_SAFETY	2945	A coaching institute in our complex has no emergency exit or fire extinguishers
+g18	p	guard	CYBERCRIME	CYBERCRIME	WOMEN_SAFETY,CYBERCRIME	2824	Someone made a fake profile on Instagram with my pictures and is harassing me
+g33	r	guard	PENSION_ISSUE	PENSION_ISSUE	SENIOR_CITIZEN,PENSION_ISSUE	2808	My father's old age pension has stopped coming for five months
+g22	h	guard	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2580	PHC mein kai hafton se sugar ki dawai nahi hai
+g36	h	guard	FUEL_LPG	FUEL_LPG	FUEL_LPG,CONSUMER_ISSUE,CONSUMER_PROTECTION	2803	Petrol pump wale meter se kam petrol daal rahe hain
+g08	h	guard	STRAY_ANIMAL	STRAY_ANIMAL	MUNICIPAL_SERVICES,STRAY_ANIMAL	2530	Hamari society mein awara kutton ne do bachon ko kaat liya
+g35	p	guard	FUEL_LPG	FUEL_LPG	FUEL_LPG	2865	Booked a cooking gas refill two weeks back and the agency still has not delivered
+g24	r	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	2956	The milk sold in our area is adulterated with water and detergent
+g31	o	guard	MINIMUM_WAGE	MINIMUM_WAGE	EMPLOYMENT_ISSUE,MINIMUM_WAGE	2847	The contractor has not paid us wages for three months of construction work
+g38	p	guard	PUBLIC_TRANSPORT	PUBLIC_TRANSPORT	PUBLIC_TRANSPORT	2787	Route 42 city buses skip our bus stop and the drivers misbehave
+g42	r	guard	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	2574	Hundreds of trees are being cut illegally in the reserved forest near our town
+g28	p	guard	EXAM_IRREGULARITY	EXAM_IRREGULARITY	EXAM_IRREGULARITY	2728	State recruitment exam paper was circulating on Telegram a day before the test
+g10	p	guard	PDS_ISSUE	PDS_ISSUE	PDS_RATION,PDS_ISSUE	2863	Our fair price shop owner is weighing out less grain than our ration card entitlement
+g34	o	guard	PENSION_ISSUE	PENSION_ISSUE	PENSION_ISSUE	2731	My PF withdrawal claim has been pending with EPFO for three months
+g44	h	guard	FOOD_SAFETY	FOOD_SAFETY	INSURANCE_ISSUE,LAND_AGRICULTURE	2709	Olavrishti se gehun ki fasal barbaad ho gayi, fasal bima ka paisa nahi mil raha
+g35	o	guard	FUEL_LPG	FUEL_LPG	FUEL_LPG	3059	The gas agency is not delivering my LPG cylinder even after booking 15 days ago
+g16	h	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	CERTIFICATE_ISSUE	2859	Online apply kiye 45 din ho gaye, income certificate abhi tak nahi mila
+g51	o	guard	DISABILITY_ISSUE	DISABILITY_ISSUE	DISABILITY_ISSUE	2842	Government office has no ramp and my wheelchair cannot enter
+g54	p	guard	PARK_RECREATION	PARK_RECREATION	MUNICIPAL_SERVICES,PARK_RECREATION	2801	Our sector's park has damaged play equipment and is littered everywhere
+g13	p	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	PASSPORT_IDENTITY	2995	Police verification for my passport is stuck for over 60 days
+g50	o	guard	FIRE_SAFETY	FIRE_SAFETY	FIRE_SAFETY	2946	The coaching centre in our building has no fire exit and no extinguishers
+g52	h	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	DRUG_ABUSE	3321	College ke gate ke paas khule aam nasha bik raha hai
+g18	o	guard	CYBERCRIME	CYBERCRIME	WOMEN_SAFETY,CYBERCRIME	2753	A fake Instagram account is posting my photos and sending abusive messages
+g53	h	guard	LEGAL_SYSTEM	LEGAL_SYSTEM	LEGAL_SYSTEM	2751	Zila adalat mein mera zameen ka case nau saal se chal raha hai
+g35	h	guard	FUEL_LPG	FUEL_LPG	FUEL_LPG	2731	15 din pehle booking ki thi, gas cylinder abhi tak nahi aaya
+g45	p	guard	LAND_AGRICULTURE	LAND_AGRICULTURE	LAND_AGRICULTURE	2891	The village accountant refuses to fix the error in my land record entry
+g06	h	guard	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	2931	Ek hafte se kachra uthane koi nahi aaya
+g20	r	guard	POLICE_LAW_ORDER	POLICE_LAW_ORDER	POLICE_LAW_ORDER	3285	Police station refused to file an FIR for my stolen bike
+g29	o	guard	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION,UNIVERSITY_FUNDING	3003	My post-matric scholarship has not been credited for two years
+g42	p	guard	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	3057	Illegal felling of many trees is going on in the protected forest by our town
+g27	o	guard	CONSUMER_ISSUE	CONSUMER_ISSUE	SCHOOL_EDUCATION	2744	Private school increased fees by 40 percent without any notice
+g33	o	exact	PENSION_ISSUE	PENSION_ISSUE	SENIOR_CITIZEN,PENSION_ISSUE	8	My father's old age pension has stopped coming for five months
+g17	h	guard	BANKING_FRAUD	BANKING_FRAUD	CYBERCRIME,BANKING_FRAUD	3016	Bank ke naam se call aaya aur UPI se 25000 rupaye kat gaye
+g15	r	guard	CASTE_CERTIFICATE	CASTE_CERTIFICATE	CERTIFICATE_ISSUE,CASTE_CERTIFICATE	2681	Tehsil office is delaying my caste certificate for six months
+g34	p	guard	PENSION_ISSUE	PENSION_ISSUE	PENSION_ISSUE	2726	EPFO has not settled my provident fund claim in over 90 days
+g42	o	exact	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	8	Hundreds of trees are being cut illegally in the reserved forest near our town
+g39	h	guard	HOUSING_ISSUE	HOUSING_ISSUE	HOUSING_ISSUE	2769	Builder ne flat ka possession chaar saal se latkaya hua hai
+g48	r	guard	TAX_ISSUE	TAX_ISSUE	TAX_ISSUE	2729	My GST refund has been pending for eight months
+g09	p	guard	STRAY_ANIMAL	STRAY_ANIMAL	STRAY_ANIMAL	2860	Stray cattle on the national highway lead to crashes after dark
+g19	o	guard	WOMEN_SAFETY	WOMEN_SAFETY	WOMEN_SAFETY	2954	My neighbour beats his wife every night and she is scared to go to the police
+g38	o	guard	PUBLIC_TRANSPORT	PUBLIC_TRANSPORT	PUBLIC_TRANSPORT	3004	City buses on route 42 do not stop at our stop and drivers are rude
+g40	h	guard	NOISE_POLLUTION	NOISE_POLLUTION	POLLUTION,NOISE_POLLUTION	2992	Paas ke shaadi hall mein roz raat 2 baje tak DJ bajta hai
+g08	r	guard	STRAY_ANIMAL	STRAY_ANIMAL	MUNICIPAL_SERVICES,STRAY_ANIMAL	2698	Stray dogs in our society bit two children this week
+g07	p	guard	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	2771	Sewer line choked near my home, dirty water flooding the street
+g54	o	guard	PARK_RECREATION	PARK_RECREATION	MUNICIPAL_SERVICES,PARK_RECREATION	3355	The public park in our sector has broken swings and is full of garbage
+g11	o	guard	PDS_ISSUE	PDS_ISSUE	PDS_RATION,PDS_ISSUE,CORRUPTION	2970	The ration shop owner is asking 200 rupees extra to give rice
+g12	o	guard	CORRUPTION	CORRUPTION	CORRUPTION	3078	The RTO agent asked me for 3000 rupees bribe to pass my driving test
+g30	p	guard	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION	2989	One year after the final results, the university still has not given me my degree
+g51	h	guard	DISABILITY_ISSUE	DISABILITY_ISSUE	DISABILITY_ISSUE	2947	Sarkari daftar mein ramp nahi hai, wheelchair andar nahi jaa sakti
+g44	p	guard	INSURANCE_ISSUE	INSURANCE_ISSUE	INSURANCE_ISSUE,LAND_AGRICULTURE	3003	My wheat was ruined by hail and the crop insurance company will not settle
+g41	o	guard	POLLUTION	POLLUTION	ENVIRONMENT_FOREST,POLLUTION	2951	A factory near our village releases black smoke and people are coughing
+g19	h	guard	POLICE_LAW_ORDER	POLICE_LAW_ORDER	WOMEN_SAFETY	2925	Padosi roz raat apni biwi ko maarta hai, woh police ke paas jaane se darti hai
+g30	h	guard	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION	3134	Result aaye ek saal ho gaya, university degree nahi de rahi
+g50	h	guard	FIRE_SAFETY	FIRE_SAFETY	FIRE_SAFETY	3066	Hamari building ke coaching centre mein na fire exit hai na extinguisher
+g10	r	guard	PDS_ISSUE	PDS_ISSUE	PDS_RATION,PDS_ISSUE	3146	The ration shop dealer gives us less wheat than what is written on the card
+g49	p	guard	CONSUMER_ISSUE	CONSUMER_ISSUE	CONSUMER_PROTECTION,CONSUMER_ISSUE	2785	E-commerce company delivered a damaged mobile and will not return my money
+g08	p	guard	STRAY_ANIMAL	STRAY_ANIMAL	MUNICIPAL_SERVICES,STRAY_ANIMAL	2952	A pack of street dogs attacked kids in our colony, two were bitten
+g25	h	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	2878	Station ke paas restaurant ke khane mein cockroach nikla
+g30	o	guard	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION	3057	University has not issued my degree certificate even a year after results
+g21	h	guard	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2775	Sarkari hospital ki emergency mein raat ko koi doctor nahi tha
+g09	h	guard	ROAD_DAMAGE	ROAD_DAMAGE	STRAY_ANIMAL	3193	Highway ke beech mein gaayein baithi rehti hain, raat ko accident hote hain
+g39	o	guard	HOUSING_ISSUE	HOUSING_ISSUE	HOUSING_ISSUE	2639	Builder has delayed possession of our flat by four years
+g11	h	guard	PDS_RATION	PDS_RATION	PDS_RATION,PDS_ISSUE,CORRUPTION	2992	Ration dukaan wala chawal dene ke 200 rupaye extra maang raha hai
+g01	o	guard	ROAD_DAMAGE	ROAD_DAMAGE	ROAD_DAMAGE	2730	There is a huge pothole on the main road near the bus stop and bikes keep falling in it
+g30	r	exact	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION	6	University has not issued my degree certificate even a year after results
+g46	o	guard	TELECOM_ISSUE	TELECOM_ISSUE	TELECOM_ISSUE	2721	No mobile network in our village for a week
+g05	p	guard	STREET_LIGHTING	STREET_LIGHTING	MUNICIPAL_SERVICES,STREET_LIGHTING	2756	All the street lamps in our gali are off for weeks, very dark and unsafe at night
+g23	p	guard	HEALTHCARE_ISSUE	HEALTHCARE_ISSUE	CONSUMER_ISSUE,CONSUMER_PROTECTION,HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2720	A private hospital billed 2 lakh for a minor operation and would not give an itemised bill
+g40	o	guard	NOISE_POLLUTION	NOISE_POLLUTION	POLLUTION,NOISE_POLLUTION	2629	Loudspeakers at a nearby wedding hall play till 2 am every night
+g21	o	guard	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2753	No doctor was present at the government hospital emergency at night
+g14	h	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	PASSPORT_IDENTITY	3067	Aadhaar mein address update teen baar reject ho gaya, koi wajah nahi batayi
+g27	r	exact	CONSUMER_ISSUE	CONSUMER_ISSUE	SCHOOL_EDUCATION	5	Private school increased fees by 40 percent without any notice
+g26	h	guard	SCHOOL_EDUCATION	SCHOOL_EDUCATION	SCHOOL_EDUCATION	2792	Gaon ke sarkari school mein 200 bachon ke liye sirf ek teacher hai
+g04	p	guard	ELECTRICITY_FAILURE	ELECTRICITY_FAILURE	ELECTRICITY_FAILURE,POWER_FAILURE	2860	Electricity has been gone in our locality since yesterday night
+g04	o	exact	POWER_FAILURE	POWER_FAILURE	ELECTRICITY_FAILURE,POWER_FAILURE	6	Power cut in the whole area since last night
+g14	o	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	PASSPORT_IDENTITY	2814	Aadhaar address update rejected three times without any reason
+g33	p	guard	PENSION_ISSUE	PENSION_ISSUE	SENIOR_CITIZEN,PENSION_ISSUE	2931	The monthly pension for my elderly father has not arrived in five months
+g41	h	guard	POLLUTION	POLLUTION	ENVIRONMENT_FOREST,POLLUTION	2879	Gaon ke paas factory kaala dhuan chhodti hai, sabko khansi ho rahi hai
+g20	p	guard	POLICE_LAW_ORDER	POLICE_LAW_ORDER	POLICE_LAW_ORDER	2944	The cops would not register a complaint when my motorcycle was stolen
+g34	h	guard	PENSION_ISSUE	PENSION_ISSUE	PENSION_ISSUE	2945	EPFO mein PF nikalne ka claim teen mahine se atka hai
+g01	h	guard	ROAD_DAMAGE	ROAD_DAMAGE	ROAD_DAMAGE	3027	Bus stop ke paas main road pe bahut bada gaddha hai, bike wale gir rahe hain
+g17	p	guard	BANKING_FRAUD	BANKING_FRAUD	CYBERCRIME,BANKING_FRAUD	2948	A fake bank caller tricked me into a UPI request and 25000 rupees left my account
+g03	o	guard	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	2899	Tap water is coming yellow and smells bad
+g43	o	guard	FLOOD_DISASTER	FLOOD_DISASTER	FLOOD_DISASTER	2849	Our village was flooded two weeks ago and no relief has reached us
+g52	o	guard	DRUG_ABUSE	DRUG_ABUSE	DRUG_ABUSE	2997	Drugs are being sold openly near the college gate
+g06	r	guard	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	2680	Garbage has not been collected from our street for a week
+g16	p	guard	CERTIFICATE_ISSUE	CERTIFICATE_ISSUE	CERTIFICATE_ISSUE	2822	Applied for an income certificate on the portal 45 days back, still not received
+g15	h	guard	CASTE_CERTIFICATE	CASTE_CERTIFICATE	CERTIFICATE_ISSUE,CASTE_CERTIFICATE	2994	Tehsil wale chhe mahine se caste certificate nahi de rahe
+g46	h	guard	TELECOM_ISSUE	TELECOM_ISSUE	TELECOM_ISSUE	3049	Ek hafte se gaon mein mobile network nahi hai
+g12	p	guard	TELECOM_ISSUE	TELECOM_ISSUE	CORRUPTION	2771	An official at the transport office demanded 3000 rupees under the table for my driving licence
+g36	r	guard	FUEL_LPG	FUEL_LPG	FUEL_LPG,CONSUMER_ISSUE,CONSUMER_PROTECTION	2616	Petrol pump is giving less fuel than the meter shows
+g18	h	guard	CYBERCRIME	CYBERCRIME	WOMEN_SAFETY,CYBERCRIME	2673	Kisi ne meri photo leke fake Instagram account bana diya hai aur gande message bhej raha hai
+g29	p	guard	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION,UNIVERSITY_FUNDING	2928	The university scholarship I am entitled to has not been paid for 2 years
+g27	h	guard	CONSUMER_ISSUE	CONSUMER_ISSUE	SCHOOL_EDUCATION	2801	Private school ne bina bataye fees 40 percent badha di
+g39	p	guard	HOUSING_ISSUE	HOUSING_ISSUE	HOUSING_ISSUE	2775	Our apartment handover is four years late and the builder keeps giving excuses
+g11	p	guard	CONSUMER_ISSUE	CONSUMER_ISSUE	PDS_RATION,PDS_ISSUE,CORRUPTION	3235	Fair price shop dealer demands an extra 200 rupees before handing over rice
+g54	h	guard	PARK_RECREATION	PARK_RECREATION	MUNICIPAL_SERVICES,PARK_RECREATION	2804	Sector ke park ke jhoole toote hain aur kachra bhara hai
+g20	o	exact	POLICE_LAW_ORDER	POLICE_LAW_ORDER	POLICE_LAW_ORDER	5	Police station refused to file an FIR for my stolen bike
+g02	h	guard	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	3117	Teen din se hamare mohalle mein paani nahi aa raha
+g36	o	exact	FUEL_LPG	FUEL_LPG	FUEL_LPG,CONSUMER_ISSUE,CONSUMER_PROTECTION	5	Petrol pump is giving less fuel than the meter shows
+g32	p	guard	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	2798	A placement agent collected 50000 rupees for a fake railway job offer and vanished
+g23	h	guard	HEALTHCARE_ISSUE	HEALTHCARE_ISSUE	CONSUMER_ISSUE,CONSUMER_PROTECTION,HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2961	Private hospital ne chhote operation ke 2 lakh liye aur bill bhi nahi diya
+g13	h	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	PASSPORT_IDENTITY	2627	Do mahine se passport ka police verification pending hai
+g51	r	exact	DISABILITY_ISSUE	DISABILITY_ISSUE	DISABILITY_ISSUE	4	Government office has no ramp and my wheelchair cannot enter
+g04	h	guard	STREET_LIGHTING	STREET_LIGHTING	ELECTRICITY_FAILURE,POWER_FAILURE	2767	Kal raat se pure mohalle mein light nahi hai
+g12	h	guard	DRIVING_LICENSE_FEE	DRIVING_LICENSE_FEE	CORRUPTION	3550	RTO mein driving licence ke liye 3000 rupaye rishwat maang rahe hain
+g08	o	exact	STRAY_ANIMAL	STRAY_ANIMAL	MUNICIPAL_SERVICES,STRAY_ANIMAL	5	Stray dogs in our society bit two children this week
+g03	h	guard	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	2800	Nal se peela aur badbudar paani aa raha hai
+g31	h	guard	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE,MINIMUM_WAGE	2808	Thekedar ne teen mahine ki mazdoori nahi di
+g26	o	guard	SCHOOL_EDUCATION	SCHOOL_EDUCATION	SCHOOL_EDUCATION	2688	The government primary school in our village has only one teacher for 200 children
+g01	p	guard	ROAD_DAMAGE	ROAD_DAMAGE	ROAD_DAMAGE	2581	Big crater on the main road near the bus stand, two-wheelers are skidding into it
+g06	p	guard	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	2785	Nobody has picked up the trash in our road for seven days and it is rotting
+g40	p	guard	NOISE_POLLUTION	NOISE_POLLUTION	POLLUTION,NOISE_POLLUTION	2636	A marriage hall next to us blasts music past 2 in the morning daily
+g05	o	guard	STREET_LIGHTING	STREET_LIGHTING	MUNICIPAL_SERVICES,STREET_LIGHTING	2789	Street lights on our lane have not worked for a month and it is unsafe at night
+g22	p	guard	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE	HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2841	Our PHC has run out of diabetes medicine for several weeks
+g37	o	guard	RAILWAY_ISSUE	RAILWAY_ISSUE	RAILWAY_ISSUE	2985	The toilets in the sleeper coach of the train were filthy and had no water
+g24	o	exact	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	5	The milk sold in our area is adulterated with water and detergent
+g10	o	exact	PDS_ISSUE	PDS_ISSUE	PDS_RATION,PDS_ISSUE	4	The ration shop dealer gives us less wheat than what is written on the card
+g24	h	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	3045	Hamare yahan doodh mein paani aur detergent milaya ja raha hai
+g36	p	guard	FUEL_LPG	FUEL_LPG	FUEL_LPG,CONSUMER_ISSUE,CONSUMER_PROTECTION	2843	The fuel station is short-filling, the meter reading does not match what goes in the tank
+g25	p	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	2966	There was a cockroach in my meal at an eatery by the railway station
+g29	h	guard	UNIVERSITY_FUNDING	UNIVERSITY_FUNDING	HIGHER_EDUCATION,UNIVERSITY_FUNDING	2717	Do saal se scholarship ka paisa nahi aaya
+g24	p	guard	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION	FOOD_SAFETY_VIOLATION,FOOD_SAFETY	2848	Local dairy milk is mixed with water and soap, kids are falling sick
+g51	p	guard	DISABILITY_ISSUE	DISABILITY_ISSUE	DISABILITY_ISSUE	2746	There is no wheelchair ramp at the government office so I cannot get inside
+g39	r	exact	HOUSING_ISSUE	HOUSING_ISSUE	HOUSING_ISSUE	4	Builder has delayed possession of our flat by four years
+g12	r	exact	CORRUPTION	CORRUPTION	CORRUPTION	4	The RTO agent asked me for 3000 rupees bribe to pass my driving test
+g42	h	guard	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	ENVIRONMENT_FOREST	2912	Hamare shehar ke paas jungle mein gair-kanooni tareeke se ped kaate ja rahe hain
+g44	o	guard	INSURANCE_ISSUE	INSURANCE_ISSUE	INSURANCE_ISSUE,LAND_AGRICULTURE	2850	Hailstorm destroyed my wheat crop and the crop insurance claim is not being paid
+g48	p	guard	TAX_ISSUE	TAX_ISSUE	TAX_ISSUE	2915	GST refund still not processed after eight months
+g17	o	exact	BANKING_FRAUD	BANKING_FRAUD	CYBERCRIME,BANKING_FRAUD	5	Someone called pretending to be from my bank and took 25000 rupees through UPI
+g48	o	exact	TAX_ISSUE	TAX_ISSUE	TAX_ISSUE	4	My GST refund has been pending for eight months
+g09	o	guard	STRAY_ANIMAL	STRAY_ANIMAL	STRAY_ANIMAL	2794	Cows sitting in the middle of the highway are causing accidents at night
+g01	r	exact	ROAD_DAMAGE	ROAD_DAMAGE	ROAD_DAMAGE	5	There is a huge pothole on the main road near the bus stop and bikes keep falling in it
+g53	p	guard	LAND_AGRICULTURE	LAND_AGRICULTURE	LEGAL_SYSTEM	3109	A land dispute of mine is stuck in the district court for 9 years
+g16	o	guard	CERTIFICATE_ISSUE	CERTIFICATE_ISSUE	CERTIFICATE_ISSUE	2801	Income certificate not issued even after 45 days of applying online
+g07	h	guard	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	2825	Ghar ke bahar naali jam ho gayi hai, gutter ka paani sadak pe beh raha hai
+g20	h	guard	POLICE_LAW_ORDER	POLICE_LAW_ORDER	POLICE_LAW_ORDER	2849	Bike chori ho gayi par thane wale FIR nahi likh rahe
+g10	h	guard	PDS_RATION	PDS_RATION	PDS_RATION,PDS_ISSUE	2960	Ration wala card pe likhe se kam gehun deta hai
+g06	o	exact	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	5	Garbage has not been collected from our street for a week
+g07	o	guard	WASTE_MANAGEMENT	WASTE_MANAGEMENT	MUNICIPAL_SERVICES,WASTE_MANAGEMENT	2736	The drain outside my house is blocked and sewage water is overflowing on the road
+g45	r	guard	LAND_AGRICULTURE	LAND_AGRICULTURE	LAND_AGRICULTURE	2949	Patwari is not correcting the wrong name in my land records
+g14	p	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	PASSPORT_IDENTITY	2810	My request to change the address on Aadhaar keeps getting rejected with no explanation
+g45	o	exact	LAND_AGRICULTURE	LAND_AGRICULTURE	LAND_AGRICULTURE	6	Patwari is not correcting the wrong name in my land records
+g45	h	guard	LAND_AGRICULTURE	LAND_AGRICULTURE	LAND_AGRICULTURE	3236	Patwari zameen ke record mein galat naam theek nahi kar raha
+g03	p	guard	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	WATER_SUPPLY_FAILURE	2999	The water from our taps is muddy and has a foul smell
+g21	p	guard	HEALTH_SERVICE_FAILURE	HEALTHCARE_ISSUE	HEALTH_SERVICE_FAILURE,HEALTHCARE_ISSUE	2930	The emergency ward of the civil hospital had no doctor on duty last night
+g15	o	exact	CASTE_CERTIFICATE	CASTE_CERTIFICATE	CERTIFICATE_ISSUE,CASTE_CERTIFICATE	6	Tehsil office is delaying my caste certificate for six months
+g15	p	guard	CASTE_CERTIFICATE	CASTE_CERTIFICATE	CERTIFICATE_ISSUE,CASTE_CERTIFICATE	2950	I applied for an SC certificate half a year ago and the tehsil still has not issued it
+g05	h	guard	STREET_LIGHTING	STREET_LIGHTING	MUNICIPAL_SERVICES,STREET_LIGHTING	3058	Hamari gali ki street light ek mahine se band hai, raat ko andhera rehta hai
+g38	h	guard	PUBLIC_TRANSPORT	PUBLIC_TRANSPORT	PUBLIC_TRANSPORT	3384	Route 42 ki bus hamare stop pe rukti nahi aur driver badtameezi karte hain
+g54	r	exact	PARK_RECREATION	PARK_RECREATION	MUNICIPAL_SERVICES,PARK_RECREATION	5	The public park in our sector has broken swings and is full of garbage
+g43	p	guard	FLOOD_DISASTER	FLOOD_DISASTER	FLOOD_DISASTER	3045	Floodwater hit our village a fortnight back and we have received no relief material
+g32	o	guard	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	EMPLOYMENT_ISSUE	2733	An agency took 50000 rupees promising a railway job and disappeared
+g13	o	guard	PASSPORT_IDENTITY	PASSPORT_IDENTITY	PASSPORT_IDENTITY	2644	My passport application has been pending police verification for two months
+g28	h	guard	EXAM_IRREGULARITY	EXAM_IRREGULARITY	EXAM_IRREGULARITY	3634	Bharti pariksha ka paper exam se pehle Telegram pe leak ho gaya

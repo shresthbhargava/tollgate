@@ -1,0 +1,127 @@
+spring:
+  application:
+    name: tollgate
+  config:
+    # Reads local secrets from .env when it exists. That file is never committed.
+    import: optional:file:.env[.properties]
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/tollgate}
+    username: ${DB_USER:tollgate}
+    password: ${DB_PASSWORD:tollgate}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      # If Redis is down, give up fast and treat it as a cache miss.
+      timeout: 500ms
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9094}
+    producer:
+      # Wait until the event is safely written; the idempotent producer stops retries making duplicates.
+      acks: all
+      properties:
+        enable.idempotence: true
+        # Wait up to 5 ms to send events in groups rather than one by one.
+        linger.ms: 5
+        # If Kafka is down: wait at most 2 s to find it, keep retrying an event for 30 s, then drop it.
+        max.block.ms: 2000
+        delivery.timeout.ms: 30000
+        request.timeout.ms: 10000
+    consumer:
+      auto-offset-reset: earliest
+      max-poll-records: 500
+
+management:
+  server:
+    # Metrics include team names, so they are served on their own port, never published outside Docker.
+    port: ${MANAGEMENT_PORT:9091}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    tags:
+      application: tollgate
+
+tollgate:
+  admin-secret: ${ADMIN_SECRET:}
+  key-cache-ttl: 30s
+  connect-timeout: 5s
+  read-timeout: 60s
+
+  # OpenAI-compatible APIs. The gateway adds "/chat/completions" to each base URL.
+  providers:
+    groq:
+      base-url: https://api.groq.com/openai/v1
+      api-key: ${GROQ_API_KEY:}
+    gemini:
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      api-key: ${GEMINI_API_KEY:}
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434/v1}
+      api-key: ollama
+
+  # Clients ask for an alias; providers are tried in this order.
+  # Model names change often: check console.groq.com/docs/models and ai.google.dev/gemini-api/docs/models.
+  # Checked against both providers' model lists on 2026-12-09: Groq had retired its Llama models, and
+  # Gemini answered 404 to gemini-2.5-flash-lite for a new key. A retired model shows up in the
+  # gateway log as "Provider groq failed (FAILED: HTTP 404)".
+  aliases:
+    fast:
+      - provider: groq
+        model: openai/gpt-oss-20b
+      - provider: gemini
+        model: gemini-3.5-flash-lite
+      - provider: ollama
+        model: qwen2.5-coder
+    smart:
+      - provider: groq
+        model: openai/gpt-oss-120b
+      - provider: gemini
+        model: gemini-3.5-flash
+
+  limits:
+    default-rate-limit-per-minute: 60
+    default-monthly-budget-usd: 5.00
+
+  # US dollars per million tokens, from the providers' published paid prices. Free-tier calls
+  # really cost nothing; these show what the traffic would cost. Check the pricing pages:
+  # groq.com/pricing and ai.google.dev/gemini-api/docs/pricing.
+  # Lookup order: "provider/model", then "provider/*", then "default" (deliberately expensive).
+  prices:
+    # Not yet confirmed on the official pages (2026-12-09). Groq: published figures disagree, so these
+    # are the highest recently reported, to err towards overcounting against budgets.
+    "[groq/openai/gpt-oss-20b]": { input: 0.17, output: 0.36 }
+    "[groq/openai/gpt-oss-120b]": { input: 0.33, output: 0.71 }
+    "[gemini/gemini-3.5-flash-lite]": { input: 0.30, output: 2.50 }
+    "[gemini/gemini-3.5-flash]": { input: 1.50, output: 9.00 }
+    "[ollama/*]": { input: 0, output: 0 }
+    default: { input: 3.00, output: 15.00 }
+
+  breaker:
+    minimum-calls: 5
+    failure-rate-percent: 50
+    open-for: 30s
+
+  cache:
+    enabled: true
+    ttl: 24h
+    # Set from the evaluation results (data/eval/results).
+    threshold: 0.92
+    guard-checks: [numbers, contacts, quotes, negation, names]
+
+  embedding:
+    # Defaults to the chat Ollama. A separate one helps when the GPU can't hold the chat model and
+    # the embedding model together: Ollama then swaps them and every embedding misses its budget.
+    base-url: ${EMBEDDING_URL:${OLLAMA_URL:http://localhost:11434/v1}}
+    model: nomic-embed-text
+    prefix: "clustering: "
+    # For the warm-up call at startup only: loading the model can take seconds.
+    timeout: 5s
+    # On the request path. A typical embedding takes 20-60 ms; if this one takes longer than the
+    # budget, or too many are already in flight, the semantic lookup is skipped (see the load test).
+    lookup-timeout: 250ms
+    max-concurrent: 4

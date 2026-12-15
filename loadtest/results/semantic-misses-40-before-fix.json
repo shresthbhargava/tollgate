@@ -1,0 +1,19 @@
+﻿{
+    "name":  "semantic-misses-40-before-fix",
+    "targetRate":  40,
+    "seconds":  30,
+    "requests":  1201,
+    "achievedRate":  40.03333333333333,
+    "failedRate":  0,
+    "droppedIterations":  0,
+    "impossibleTimings":  6,
+    "rawP95":  3067.056148,
+    "ms":  {
+               "avg":  1600.2068490041836,
+               "p50":  1659.187429,
+               "p90":  2877.903459,
+               "p95":  3058.3925309,
+               "p99":  3249.7971062599986,
+               "max":  3470.947759
+           }
+}

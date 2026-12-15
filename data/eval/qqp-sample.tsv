@@ -1,0 +1,1003 @@
+# Quora Question Pairs (GLUE QQP validation split), balanced sample of 500 per label.
+# Source: https://huggingface.co/datasets/nyu-mll/glue
+label	category	question1	question2
+1	qqp	Is there a reason why we should travel alone?	What are some reasons to travel alone?
+1	qqp	I am 25 year old guy and never had a girlfriend. Is this weird?	I am 25 years old. I have never had a girlfriend. Is something wrong with me?
+1	qqp	"What does a good answer on Quora look like? What does it mean to ""be helpful""?"	How do you write a good answer on Quora?
+1	qqp	What are the best things to do in Hong Kong?	What is the best thing in Hong Kong?
+1	qqp	Which is the best gaming laptop under 40k?	Which is the best gaming laptop under 40,000 rs?
+1	qqp	What was the deadliest battle in history?	What was the bloodiest battle in history?
+1	qqp	What are your views about demonetisation in India?	What do you think about the ban on 500 and 1000 denomination notes in India?
+1	qqp	Is it a bad time to buy a condo or a house in the Bay Area in 2017?	Would 2017 be a good time to buy a house in Bay Area?
+1	qqp	What is the Sahara, and how do the average temperatures there compare to the ones in the Patagonian Desert?	What is the Sahara, and how do the average temperatures there compare to the ones in the Registan Desert?
+1	qqp	What books should I read as an aspiring entrepreneur?	What are the top books an aspiring teen entrepreneur should read?
+1	qqp	If universe is expanding without a limit and dark and vacuum energy are created as it expands…?	If universe can expand without limit and it creates dark/vacuum/gravitational energy with it,then is the potential energy infinite?
+1	qqp	What people who you've never met have influenced your life the most?	Who are people you have never met who have had the greatest influence on your life?
+1	qqp	Are vacuum fluctuations occuring because the energy in vacuum? Are these virtual particles?	Do virtual particles and energy in vacuum really exist? Can we observe them? Where? When?
+1	qqp	I'm going to be US President one day. What should I start doing now to achieve this?	I'm 16 and I want to become the US president someday. What should I start doing?
+1	qqp	Why MS Dhoni leave captaincy of ODI & T-20?	Why does M.S Dhoni left captaincy for ODI and T20?
+1	qqp	are aliens real or are they fake ?	Do aliens exists?
+1	qqp	Where can I buy special flavor cupcake at Gold Coast?	Where can I found different flavours for cupcakes at Gold Coast?
+1	qqp	Does marijuana cause cancer?	How can smoking marijuana give you lung cancer?
+1	qqp	What are the procedures for becoming an actuary?	What is the procedure of becoming an actuary?
+1	qqp	How do smart and successful people control their emotions?	How can I control my emotions?
+1	qqp	What are the best tips for outlining/planning a novel?	How do I best outline my novel?
+1	qqp	What will happen if Donald Trump became the president of America?	What will happen now that President-elect Donald Trump has won the election?
+1	qqp	What is one of the biggest misconceptions people have about you?	What do you perceive to be the biggest misconception people have about you? Why do you think this misconception exists?
+1	qqp	Why didn't Ned Stark bring more men to the Tower of Joy?	Why did Ned Stark go to the Tower of Joy with so few men? Why not bring a small guard (say 20 more men) of loyal and discreet northerners?
+1	qqp	How can I introduce the surface area of cuboid by using real life situations?	What are the applications of surface area in real life?
+1	qqp	How do you get better grades?	How can I dramatically improve my grades?
+1	qqp	What is operational research?	What is operations research?
+1	qqp	What is your new year resolution, short term and long term goal for 2017?	What will be your New Year's resolution for 2017?
+1	qqp	Is WIMPs incorrect? Will wave-particle duality ever be understood to be a particle and its associated wave in the strongly interacting dark matter?	Would Einstein and de Broglie have realized a strongly interacting dark matter is the medium for gravitational and wave-particle duality waves?
+1	qqp	What will happen to the next Star Wars movies after Carrie Fisher's death?	What will Carrie Fisher's death mean for the next Star Wars movies?
+1	qqp	What are some examples of cardiac muscles?	What are examples of cardiac muscles?
+1	qqp	What are the best job boards to recruit in the Bay Area for retail jobs?	What are the top job boards in the Bay Area for retail?
+1	qqp	What makes you feel so proud of yourself?	What makes you feel so proud?
+1	qqp	How I prepare for the exam before a week?	How do l prepare for exams before 1 week?
+1	qqp	Should India move towards a healthcare system like the UK’s NHS?	Can India have NHS?
+1	qqp	Are love and sex two different things for men?	Are love and sex are different things for boys?
+1	qqp	How can you keep a conversation interesting?	How do I keep conversation interesting?
+1	qqp	How do I get to standford with a poor GPA?	How can I get to Stanford with a poor GPA?
+1	qqp	How cold can the Gobi Desert get, and how do its average temperatures compare to the ones in the Great Victoria Desert?	How cold can the Gobi Desert get, and how do its average temperatures compare to the ones in the Thar Desert?
+1	qqp	How can we recover our Gmail password online?	I do not remember my password to my Gmail account, how can I recover my account?
+1	qqp	How do I make a great first impression?	How do I make an excellent first impression on someone?
+1	qqp	What kind of projects should I push to GitHub?	What kind of projects can I upload in Github?
+1	qqp	What is the commission charged by Uber used for?	What do uber use with the commission charged?
+1	qqp	What are your views on the decision of Narendra Modi to discontinue the use of 500 and 1000 currency notes?	What are your views on PM Modi's decision on discontinuing 500 & 1000 rs notes?
+1	qqp	What are the top five places in San Francisco to get a vegetarian meal for under $10?	What are the top five places in San Francisco to get a meal for under $10?
+1	qqp	What is your favorite musical instrument and why?	What is one of your favorite instruments? Why?
+1	qqp	How do you log in to Facebook if you forgot your password?	How can I get back in my Facebook without a vaild email or password?
+1	qqp	Do you think Virat Kohli can better Sachin's record?	Is there any possibility of Virat Kohli breaking Sachin's numerous records?
+1	qqp	How do I get back a deleted Instagram account?	How do you recover a deleted Instagram account?
+1	qqp	What is the scope for a food technologist in India?	Who is a food technologist? What scope does it have in India?
+1	qqp	How will China respond if India stop sharing water with Pakistan (Indus Waters Treaty)?	What will be the total effect on Pakistan and India if India cancels the Indus Water Treaty?
+1	qqp	How much an income tax officer earns by all means?	What is the salary of an income tax officer?
+1	qqp	How can I get out from addiction?	How does anyone get rid from any addiction?
+1	qqp	What are some unusual animals?	What are some cool and unusual animals?
+1	qqp	Do stiffer gun control laws reduce or increase gun violence?	Would more gun control laws reduce gun deaths?
+1	qqp	What is the experiences in ips training?	How is the experiences in ips training?
+1	qqp	How does first time sex feel like?	How did you feel when you had sex for the first time?
+1	qqp	How do I decrease poor eye sight?	How do I get better eye sight?
+1	qqp	How do gay (and lesbian) people have sex?	How do homosexual people have sex?
+1	qqp	How do I lose 30 pounds?	What is the best guide to lose unwanted pounds?
+1	qqp	How can I have a successful long distance relationship?	Does long distance relationships actually work?
+1	qqp	If you are traveling in a car going 60mph with a fly inside the car, is the fly traveling 60mph?	Why does a mosquito fly normally inside my car while im driving at 70kph?
+1	qqp	How do I cure stinginess?	How do I cure my mom from stinginess?
+1	qqp	How can we put out the sun?	How would you put out the sun?
+1	qqp	How did you learn to speak English?	How can I learn to speak English fluently?
+1	qqp	What are the pros and cons of banning currency notes of 500 and 1000 in India?	What are the pros and cons of banning 500 and 1000 rupee notes in India?
+1	qqp	Who has invented cellphones?	Who invented cellphones and when?
+1	qqp	What do I need to learn to become a programmer?	What should I learn to become a programmer?
+1	qqp	How many govt and private medical seats are availiable through Neet 16?	How many seats are in NEET 2016?
+1	qqp	What is the best site for downloading movies?	What are the best sites to download movies?
+1	qqp	What are are some ways to lose 25 pounds in 1 month?	What are some safe ways to lose 15-20 pounds in a month?
+1	qqp	What benefits will I see from cold showers?	What are the benefits of taking a cold shower?
+1	qqp	Have you ever met a celebrity?	Have you met any celebrities?
+1	qqp	Can we see who viewed my profile pic on whatsapp?	How can I see who views my whatsapp profile regularly?
+1	qqp	What exactly is the most important thing in life?	Are money, time, and friends the most important things in life?
+1	qqp	What is the funniest movie to watch?	What is the funniest movie you have ever watched?
+1	qqp	What are the best places to visit in South India?	What are the best places to visit in South India ?
+1	qqp	How did Trump win America's vote?	Why did Donald Trump win the 2016 American election?
+1	qqp	Which is the best romantic movie?	What is the most romantic movie?
+1	qqp	What are some yoga poses to help me lose weight?	Which yoga pose can help in losing weight?
+1	qqp	How can one track a mobile number location?	Can I track a person and his mobile online?
+1	qqp	What is the best way to stop a child from masturbating?	How can I stop my seven year old child, from masturbating?
+1	qqp	What are some of the interesting facts about india?	What interesting fact about India can you add to my knowledge?
+1	qqp	Have you ever been in a car accident? If yes, then how do you feel after that?	Have you ever been involved in a car accident?
+1	qqp	What are the funniest WhatsApp forwards?	What are some of the best WhatsApp forwards?
+1	qqp	What is the best laptop under 25000 in India?	What are the best laptops under 25k?
+1	qqp	What is the origin of multicellular eukaryotes?	What are multicellular eukaryotes? What is their origin?
+1	qqp	What are the upcoming movies of year 2017?	What are the most eagerly awaited Hollywood movies of 2017?
+1	qqp	Was Jesus a Jew?	Is Jesus Christ a Jew or a Gentile?
+1	qqp	How can I find my passion career?	How can I make my passion my career?
+1	qqp	Why is that I am seeing dreams every single night?	Why do I dream every night?
+1	qqp	Do astronomers' know where the center of the universe is?	Do we know in which direction the center of the universe lies?
+1	qqp	Which sex position girls like the most?	Which sex position do girls like?
+1	qqp	Who would win in a fight between Lord Voldemort and Darth Vader?	Who would win, Darth Vader vs Lord Voldemort?
+1	qqp	How do I improve my overall native English language?	How can I improve my English speaking .?
+1	qqp	What is the mechanics behind the Bank Reconcilation statement?	What is bank reconcilation statement?
+1	qqp	Is it illegal to use Pirate Bay in the UK?	Is Pirate Bay legal in the UK and does it give a virus?
+1	qqp	How can I immigrate to the US?	What is the easiest way to immigrate to the USA?
+1	qqp	How can I slowly lose weight?	What's the best plan to lose weight?
+1	qqp	How can I manage my anger?	What should I do to control my anger?
+1	qqp	Was the Taj Mahal originally an ancient Hindu temple?	Was the Taj Mahal a Shiva temple?
+1	qqp	Which is the best song that one can listen to when they are sad or depressed?	What are some good songs to listen to when depressed?
+1	qqp	What I can do after core Java but having very less interest in core Java?	What after core Java?
+1	qqp	Which in the best bicycle to buy under 15k?	Which is the best bicycle within a budget of 10k - 15k?
+1	qqp	What separates humans from animals?	How are humans different from other animal species?
+1	qqp	How do I stop worrying about what others think of me?	Should I care what people think about me? Most have a positive impression of me, but should I care to keep it that way?
+1	qqp	What does the word “meaning” mean?	What is the meaning of the word 'meaning'?
+1	qqp	How is it working for google?	What is it like to work at Google?
+1	qqp	Why does quora mark my questions as needing improvement?	Do Quora questions marked as needing improvement still reach the entire Quora user community?
+1	qqp	What is history of Asia?	What is the history of Asia?
+1	qqp	Which is the best app for learning English vocabulary?	Which is the best app to learn impressive English words?
+1	qqp	What are the most liberal Muslim majority countries?	What is the most liberal Muslim country after Turkey?
+1	qqp	How far is it true that new 500 and 2000 rupees notes have Nano GPS chip in it?	Is there a remote possibility that Rs 2000 notes come with a GPS chip and government is not revealing it so that they can find stacks of them later?
+1	qqp	Why should one buy an Apple Watch?	Should I buy a Apple Watch?
+1	qqp	What causes a nightmare?	What are the main causes of nightmares?
+1	qqp	Does green tea really help in losing weight?	Why is Lipton's green tea helpful for losing weight?
+1	qqp	What is pulse code modulation? What are some applications of it?	What is the pulse code modulation?
+1	qqp	How do I become a better designer?	How can I be a better designer?
+1	qqp	Aside from the President, who is the most powerful individual in the United States government?	Aside from the president, who is the most powerful person in government?
+1	qqp	What is the dumbest thing you have done?	What is the dumbest thing that you have ever done?
+1	qqp	I want to get admission in NSIT through OBC. Do I have to show an income certificate?	I want to get admission in NSIT 2017 through OBC. Do I have to show an income certificate? I have state OBC of 2013 and Central OBC of 2016.
+1	qqp	How would a Trump presidency affect schools accessibility for international students?	How will Donald J Trump's presidency affect the opportunities offered to non US students?
+1	qqp	Why does the mass of a electrodes change when voltage is increased?	How does the mass of a electrodes change when voltage is increased?
+1	qqp	What fields can I enter after completing a B.Tech in mechanical engineering?	What is the best field for earning money after completing a B.Tech in mechanical engineering?
+1	qqp	What are the easiest ways to make good money using the Internet?	What's the easiest way to make money online?
+1	qqp	Which is the best way to learn networking?	What is the best way to learn networking?
+1	qqp	Was anyone successful in using jio 4g sim in 3g phone?	How do I use the Jio 4G sim in 3G cellphone?
+1	qqp	How did you meet your life partner?	How did you meet your lover?
+1	qqp	What kind of books do you enjoy reading the most?	What books do you enjoy reading?
+1	qqp	What is the QuickBooks payroll tech support number in Washington?	Which is the best QuickBooks error support number?
+1	qqp	What are the most useful apps on Google play store?	Which are some useful apps for android on Google play store?
+1	qqp	Who is going to win the 2016 presidential election?	Who will win the US election?
+1	qqp	What is the difference between boeing and airbus?	What standard attributes distinguish a Boeing aircraft from an Airbus?
+1	qqp	Which of the ecommerce software is best for online business?	Which eCommerce software is best?
+1	qqp	How can I improve fluency in English?	What are some ways to improve English?
+1	qqp	Which is the best phone under 15000 Rs.?	Which phone should I buy under 15k?
+1	qqp	What is the easiest business to start?	What businesses are the easiest to start?
+1	qqp	How do I get funding for my web based startup idea?	How do I get funding for my startup idea before we have a prototype?
+1	qqp	What were the major effects of the cambodia earthquake, and how do these effects compare to the Rat Islands earthquake in 1965?	What were the major effects of the cambodia earthquake, and how do these effects compare to the Valparaiso earthquake in 1822?
+1	qqp	How do I become a partner of Youtube?	How do I become a YouTube partner?
+1	qqp	What is the best phone under Rs.13000? In 2016	Which is the best phone available under Rs. 13000 in India in Dec 2016?
+1	qqp	Do you think the shape of filipino consciousness is natural? Explain briefly	Do you think the shape of Filipino consciousness is natural? Explain briefly?
+1	qqp	How do I know if I have a child?	How do I know that I have a child?
+1	qqp	How is the electoral college democratic?	What is Electoral College and is it democratic?
+1	qqp	Why don't Israel and Palestine unite?	Why can't the Israel and the Palestine unite become a multiethical country?
+1	qqp	Where can I find my lost iCloud password?	How do I recover my iCloud password?
+1	qqp	How do I to start a new business?	How do you exactly start a business?
+1	qqp	What is it like dating a British woman?	What is it like to date a British woman?
+1	qqp	How can I find a job that I think I could enjoy doing?	How do I find the job I want?
+1	qqp	What's your absolute favorite song right now….one you can put on repeat and listen to all day long?	What is your favorite song to put on repeat?
+1	qqp	How should I start to learn c language?	How do we start preparing c language?
+1	qqp	How is the mental process of reading Quora different from reading a book?	What are the differences between learning from reading Quora posts vs. reading books?
+1	qqp	What are the main different between love and attraction? and How to identify love and attraction?	What is difference between true love and attraction?
+1	qqp	What should everyone know about tea?	What should everyone should know about tea?
+1	qqp	Can bacteria infected by a virus?	Can bacteria get infected by a virus?
+1	qqp	What is the best laptop for civil engineering student?	What laptop would you recommend for a civil engineering student?
+1	qqp	What do you think about Donald Trump pick?	What do you think about Donald trump?
+1	qqp	What is your definition of soulmate?	What is the definition of soulmate for you?
+1	qqp	How should air pollution in Delhi be reduced?	Any initiative/Idea to curb pollution at Delhi #OddEvenDobara?
+1	qqp	What are the positives of Donald Trump being a President?	What could be the positives of Trump being the president?
+1	qqp	Some people believe that global warming can cause longer, colder winters? How is that possible?	Can global warming lead to longer, colder winters? How?
+1	qqp	Why Cyrus Mistry has been sacked all of a sudden?	Why Cyrus Mistry has been removed from Tata Group?
+1	qqp	How do I find a good therapist in Santa Clara, California?	What is the best way to find a good therapist at my school?
+1	qqp	What is the worst thing that could happen if Donald Trump becomes President?	What is the worst thing that could happen in a Donald Trump presidency?
+1	qqp	What is the future scope of data science?	What is the scope of data science?
+1	qqp	What are the principles of hydraulics?	What are the principle of hydraulics?
+1	qqp	What are the best smartphones under 10000 in 2016?	What is best smartphone under 10000 INR? Why?
+1	qqp	Is there a way to learn programming language quickly? How can I do it?	I want to learn coding how should I start it?
+1	qqp	How do I improve my communication skills.?	How can I improve my communication skills?
+1	qqp	How do I get rid of distractions?	How do I  get rid of distraction?
+1	qqp	What can we do for hair loss?	What should I do for my excessive hair loss?
+1	qqp	What are some good mixers for vodka?	What goes good with vodka?
+1	qqp	Can you get pregnant from oral sex?	Can I Get Pregnant From Oral Sex?
+1	qqp	Why did Zayn Malik leave One Directon?	Why did Zayn Malik left one direction?
+1	qqp	Are mobiles harmful for the health?	Are mobiles harmful for health?
+1	qqp	"What does ""TL; DR"" mean?"	"What do they mean by ""Tl; Dr""?"
+1	qqp	Career Advice: What is the reason many engineering students can't get jobs in India?	What is the reason lots of engineering students can't get a good job in India?
+1	qqp	What are the requirements of rebar detailing in UK?	What are the requirements for rebar detailing in UK?
+1	qqp	What IS the REASON WHY BIRDS are NOT ELECTROCUTED ON POWER LINES?	Why don't birds get electrocuted sitting on power lines?
+1	qqp	What is the function of VPN in an iPhone?	What does VPN do on my iPhone?
+1	qqp	Why is Arnab Goswami resigned as the Editor-in Chief of Times Now and ET Now?	Why did Arnab Goswami resign as the Editor-in-Chief of Times Now?
+1	qqp	How could I get rid of Facebook addiction?	How do you get rid of a addiction?
+1	qqp	What's so bad about women showing their bra straps?	Why do people consider showing bra straps such a bad thing?
+1	qqp	Computer Science: How do I propose a game idea to major game publishers/developers?	How do I pitch an idea for a video game to a major studio?
+1	qqp	Where can I get best quality professional sound on DJ services in Sydney?	Where can I get best quality DJ for Birthday party in Sydney?
+1	qqp	What is an example of a social contract?	What are some examples of social contracts?
+1	qqp	What would happen if the volcano at Yellowstone would erupt?	What would happen if the Yellowstone supervolcano erupted today?
+1	qqp	What's the syllabus for SSC?	What is the syllabus of SSC exam?
+1	qqp	How does one learn how to hack?	How should I learn hacking by myself?
+1	qqp	Where are all my Gmail accounts?	How do I find my old Gmail account back?
+1	qqp	How do I know if my wife has been faithful?	How do I know if my wife cheats?
+1	qqp	How long does it take a woman to get pregnant after sex?	How many days does it take before a woman becomes pregnant after sex?
+1	qqp	How can I become more interesting?	How do I become a interesting?
+1	qqp	How are joules and calories related?	How do Joules and calories relate?
+1	qqp	Is Julian Assange dead, as of 17 Oct, 2016?	Is Julian Assange dead or alive?
+1	qqp	What were the Jim Crow laws?	What were Jim Crow laws in the US? How did they get that name?
+1	qqp	Which university in Ukraine is best for medicine and why?	Which university is the best to study medicine in Ukraine, Europe?
+1	qqp	Why can't a country print its own currency?	Why can't a country print its own currency when required?
+1	qqp	How can a boy become the world's youngest billionaire?	Who is the world's youngest entrepreneur?
+1	qqp	What is the difference between a visa and a passport?	What is the difference between a passport and a Visa?
+1	qqp	What are the best recommendations to live with a pet in an apartment?	What are the best pets to have if you live in an apartment?
+1	qqp	What's the sole purpose of life?	What is the GRAND purpose of life?
+1	qqp	What are some great Firefox add-ons?	What are some examples of essential Firefox add-ons?
+1	qqp	What are the best books to learn advance c++?	Which are the best books to learn C++?
+1	qqp	What are the ideal online courses for a mechanical engineer?	What are the best online courses for mechanical engineers?
+1	qqp	Will we ever achieve immortality?	Will we ever become immortal?
+1	qqp	What is the best share to buy?	What are the best shares to buy?
+1	qqp	What should I do to increase my chest size?	How can I improve my chest size?
+1	qqp	What is the difference between shape and form in art?	What is the visual difference between forms and shapes in art?
+1	qqp	Do You Think Gay Marriages or Homosexuality Should Be Legal In India?	Do you feel gay marriage should be legalized in India?
+1	qqp	How do I start a conversation with a girl whom you have never talked but only met on internet?	How can I start a conversation with a girl on Facebook with whom I have never talked to before?
+1	qqp	How can you learn the art of asking good questions?	How does one master the art of asking the right questions?
+1	qqp	What are the tips for self studying?	What are the smart tips for self studying?
+1	qqp	How can I meet Sir Narendra Modi Ji?	How to meet Prime Minister Narendra Modi?
+1	qqp	What are the best destinations for solo trip in India?	What are some best places for solo trips in India?
+1	qqp	Which is the best book with which I can prepare for GRE exams..?	Which are the best books or learning resources to prepare for the TOEFL?
+1	qqp	Is the media unfairly biased towards Hillary Clinton?	Is the Media truly biased towards Hillary Clinton?
+1	qqp	How can I get taller after 25?	Does height increase after 21? How can I get taller?
+1	qqp	What is the KVPY SA expected cut off for 2016?	How was KVPY SA 2016?
+1	qqp	What one thing you do in a day to keep yourself motivated?	What are things you can do to keep yourself motivated and constantly growing?
+1	qqp	Why does helium make your voice sound funny?	How does helium make a person sound high pitched?
+1	qqp	What are the best ways to speak English fluently?	How do I speak English fluently in half a year?
+1	qqp	How can I slowly lose weight?	I'm 12 and at 60 kg and about 144 cm how do I lose weight?
+1	qqp	Why is my boyfriend ignoring me?	Why does my boyfriend ignore me?
+1	qqp	Which has been the biggest political scam in India till date?	What are biggest scams in India by fraud saints?
+1	qqp	Which is better iPhone 6s or iPhone 7?	Which is the best phone iPhone 6s plus or 7?
+1	qqp	Can a narcissist actually fall in love with someone else?	Is a narcissist love real? Or is it an obsession?
+1	qqp	Why is the world so unfair?	Is the world unfair to you?
+1	qqp	How many cups of coffee a day can a person drink?	How many cups of coffee is a standard amount? I use to take a cup pre-workout once a day and 2-3 cups of coffee after that?
+1	qqp	What is the difference between mass and weight? How do you measure each?	What I s the difference between mass and weight?
+1	qqp	What is the best way to teach saving & investing to kids?	What is the best way to teach kids saving and investing?
+1	qqp	Can you still get pregnant one day before menstruation?	Is it possible to get pregnant before your regular period?
+1	qqp	How can I reduce tummy fat?	How do I reduce tummy?
+1	qqp	Why do some people enjoy a quick sniff of gasoline?	Why do some people like the smell of gasoline?
+1	qqp	What is it that really matters the most in our life?	What matters most in life?
+1	qqp	Why do jerks and dumb people breed way more than nice and intelligent individuals?	Why do jerks and dumb people breed more than nice and intelligent individuals?
+1	qqp	How do we prepare for UPSC?	How should I prepare for IAS now?
+1	qqp	How do I effectively teach the kids to read?	What is the best way to teach a child to read?
+1	qqp	What would happen with a magically created 2000 km tall tower on Earth?	What would happen if a 2000 km tower made of concrete was suddenly magically created in Munich and then exposed to normal gravity of Earth?
+1	qqp	What is deglutition apnea and why is it important?	What is deglutition apnea? Why is it important?
+1	qqp	If you were able to stop time as many times as you want, what would you do?	What would you do if you could stop time whenever you want?
+1	qqp	Which are best Korean dramas to watch?	Which is the best Korean drama?
+1	qqp	Has anyone formed an intimate relationship with somebody that they met on Quora?	Has anyone developed a romantic relationship after meeting on Quora?
+1	qqp	Who is your favorite YouTuber?	Who are your favorite YouTubers?
+1	qqp	Why didn't Rome explore Africa?	Why didn't Rome invade the African interior?
+1	qqp	Will Hillary Clinton run for president again if she loses in 2016?	Will Hillary run again in 2020 for the presidency?
+1	qqp	What is the qualification required for appearing in the GMAT?	What are the qualifications for GMAT?
+1	qqp	What are the amazing things and facts about the human body?	What are the most amazing facts of human body?
+1	qqp	What is a loan?	What is loan?
+1	qqp	What was the best happening or moment in your life?	What is the best moment of your life so far?
+1	qqp	What are your views about governments decision to stop flow of 1000 and 500 rupee notes.?	What do you think about banning 500 and 1000 rupee notes in India?
+1	qqp	What is your review of Sausage Party?	What is your review of Sausage Party (2016 movie)?
+1	qqp	How can I make money with blogging from blogspot?	How can one make money blogging from Blogspot?
+1	qqp	What is the normal package after cse from chitkara uni?	What is the normal package after cse from chitkara?
+1	qqp	How do I become a big programmer?	What is the best way to become a great programmer?
+1	qqp	What are some good things about Pakistan that everybody should know?	What are some really good things about Pakistan that can make a Pakistani proud?
+1	qqp	What are some good secret Santa gifts?	What are great Secret Santa present ideas?
+1	qqp	How do I buy a dildo in India?	Where can I buy dildos in india?
+1	qqp	What country is the most diverse and/or has the most diverse group of millionaires and/or billionaires?	Which country has the most billionaires?
+1	qqp	Have you ever had a mind blowing sex?	Have you ever had mind-blowing sex?
+1	qqp	Will there be a cure to T1 diabetes soon?	Is diabetes curable?
+1	qqp	Which are the best MBA colleges in Gwalior?	Which is the best college for MBA course in Gwalior?
+1	qqp	Modi's announcement on banning 500 and 1000 currency notes. How would it affect economy?	How it will the latest change in the denominations of Rs. 500 and 1000 affect the economy?
+1	qqp	What would Hillary Clinton do now that the election is over?	What will Hillary Clinton do now?
+1	qqp	What are the qualifications to become a film critic?	How can an individual become a film critic?
+1	qqp	What would happen if earth stopped rotating?	What would happen if the earth stopped rotating in a span 5 years? Would be be able to adapt or would we die?
+1	qqp	What is the average return rate for apparel online?	What is the average return rate in Women Apparel category for online sellers?
+1	qqp	Who are some famous University of Florida alumni? What makes them stand out?	Who are some famous University of Florida alumni? What did they accomplish?
+1	qqp	What do you think is something that is super important and people don't know about?	What are important things and advice to know that people generally aren't told about?
+1	qqp	Which country has the highest suicide rate?	What is the country with the highest rate of suicide?
+1	qqp	What are some of the cranial nerves? What functions do they have?	What are the cranial nerves?
+1	qqp	"Why is ""Foster's Home for imaginary friends"" forgotten?"	Why is Foster's Home for Imaginary Friends cartoon forgotten?
+1	qqp	I love my wife more then anything. Why do I fantasize about her with other men?	Why do I fantasize about other men having sex with my wife?
+1	qqp	How do I live for 100 years?	What would someone need to do to live to 100 years old?
+1	qqp	What does it mean to play someone?	"What does it mean to ""play"" someone?"
+1	qqp	What is difference between science and spirituality?	What is the difference between Science and Spirituality?
+1	qqp	Where can I get amazing collection of floor tiles in Sydney?	Where can I found different types of floor tile collection in Sydney?
+1	qqp	How do I get into my Instagram if I forgot my email and my Facebook password?	How can I log in to Facebook if I forgot my email?
+1	qqp	Quora: How do you get your answer on top?	How do you get top answer on Quora?
+1	qqp	Which is the best Business school in the World?	What are some of the best business schools in world?
+1	qqp	Why do dogs urinate mostly on car and bike tyres.?	Why do dogs urinate on car tyres?
+1	qqp	How can I meet Narendra Modi?	Narendra Modi: How should I meet Modi?
+1	qqp	How can I get into a start up vlsi company during 7th semester?	How can I get into a vlsi start up companies?
+1	qqp	How can I make friends at work?	What is a good way to make friends while at work?
+1	qqp	How can you get water on Mars?	How can scientists know if there is water on Mars?
+1	qqp	Which is healthier: tea or coffee?	What is healthier, tea or coffee?
+1	qqp	Which is the best laptop to purchase under INR 60K?	Which is the best laptop I should buy under Rs.60000?
+1	qqp	What is the best thing that has ever happened to you?	What is the best thing that almost happened to you?
+1	qqp	How long can it take to learn Java pretty well?	How long does it take to learn Java?
+1	qqp	How do you learn Hebrew?	What are some tips for someone just starting to learn Hebrew?
+1	qqp	What are reason for india's poor performance in olympic games?	What is the reason behind India's bad performance in Olympics?
+1	qqp	How do i lose weight?	How can I lose 10 Kilos?
+1	qqp	Where can we get class 12 economics lecture?	Where can we get class 12 economic lectures?
+1	qqp	Is Julian Assange dead, as of 17 Oct, 2016?	Is Julian Assange alive?
+1	qqp	What are some of the best private engineering colleges in India?	Which is the best private engineering college in india?
+1	qqp	Which is the best coaching institute for the GMAT?	Which is the best coaching for GMAT Preparation?
+1	qqp	How can I earn money part time online?	What are the easiest ways to earn money online?
+1	qqp	Is a third world war coming?	Do you think we are on the verge of World War III?
+1	qqp	What was the best gift you gave yourself?	What is best gift you ever gave to yourself (with your money of course)?
+1	qqp	Who is more Influential according to you Newton or Einstein?	Who has had the larger influence, Isaac Newton or Albert Einstein?
+1	qqp	How can I get Fifa 17 Coins and Points for free?	FIFA 17 coins Generator Online is generating coins for FIFA 17 but only once. How can I bypass the restriction to generate coins multiple times for free?
+1	qqp	What is the definition of a parabola?	What is a parabola?
+1	qqp	How can I Improve my Alexa ranking?	How do I improve the Alexa ranking of my site?
+1	qqp	What are some good resources for the study of German?	What are some of the best resources to learn German?
+1	qqp	How big is the average penis?	How big is the average sized penis?
+1	qqp	Why do dogs chase their tails?	Why does a dog chase its tail?
+1	qqp	If you were to throw a ball straight up while in a moving car, would it fall straight down or fall towards the back?	If we throw a ball in a very fast moving vehicle, why does it come straight back to our hands and not fall behind us?
+1	qqp	What are your 5 favorite poems?	What is your favorite poem?
+1	qqp	Who will win in a war between India and Pakistan?	Given recent Uri attacks, who will win if there is a war between India and Pakistan?
+1	qqp	Why do we celebrate new year on January 1?	Why dose new year begin on January 1?
+1	qqp	What is the best programming/coding language to learn?	Which programming language is the best nowadays?
+1	qqp	Do bananas help digestion? Why?	How can bananas help relieve an indigestion?
+1	qqp	How do I start to overcome clinical Depression?	What are some ways to help a teenager overcome depression?
+1	qqp	What is the difference between Class 10 and Class 4 memory cards, and also between SDHC and SD?	What is the difference between a class 4 and class 10 SD card?
+1	qqp	How do I get over someone I can never be with?	How do I get over someone special to me?
+1	qqp	Which are some of the best VC firms and Startup Accelerators you are aware of?	Which are the best startup accelerators globally?
+1	qqp	What should I do to earn money online?	How do we make money online?
+1	qqp	What are the functions of the kidneys?	What are the functions of kidneys?
+1	qqp	Could our species survive an all out nuclear war?	Can mankind survive a nuclear war?
+1	qqp	Why do people believe in flat earth?	Why do people believe the earth is flat when clearly earth is round from space?
+1	qqp	Why the civilians do not leave Aleppo?	Why won't they evacuate the civilians from Aleppo?
+1	qqp	What are some good tips for asking questions on Quora?	Add questions on quora?
+1	qqp	What is the best date you've ever been on?	How was the best date you ever had?
+1	qqp	Non-Disclosure Agreements: How long is an NDA valid?	Non-Disclosure Agreements: For how long is the average NDA in effect?
+1	qqp	What kind of car do you drive?	What car do you drive?
+1	qqp	Which are the best whey protein brands in India?	What are the best brands producing whey protein in India?
+1	qqp	How should I prepare for BITSAT 2018?	How do I prepare for BITSAT 2018?
+1	qqp	If I were dying tomorrow what should I do today?	If you knew you were going to die tomorrow, what would you do differently today?
+1	qqp	How can I learn to play guitar?	How do I play guitar musically?
+1	qqp	How do I talk English fluently?	How can I learn to speak English fluently?
+1	qqp	What makes bad individuals become good?	Can a bad person become good?
+1	qqp	Who is going to win the presidential election?	Between Trump and Clinton who will win US presidential election?
+1	qqp	What is a good substitute for cooking wine, and how can I prepare it?	What is a good substitute for red wine in cooking?
+1	qqp	Which is the best Smartphone under INR 15000 ?	Which phone is best to buy under 15000?
+1	qqp	Can I hack a Facebook account when I am logged in but don’t have password or email?	How can I open my Facebook account I forgot my password and Gmail?
+1	qqp	What are the skills required to get a job in companies like TI,Qualcom in analog VLSI domain?	How do I get a job in the VLSI field?
+1	qqp	How do I let go of her? She was my first love	How do I let go of my first love?
+1	qqp	How can I lose 30 pounds in 30 days with a workout plan?	How can I lose 30 pounds in 1 month? What are some tips?
+1	qqp	What makes yawning contagious?	Is there an explanation to why yawning is infectious?
+1	qqp	How do I add pictures to Quora questions?	How do I upload pictures to Quora questions?
+1	qqp	Is Turkey being westernized?	Is Turkey fully Westernized?
+1	qqp	What is karela called in English?	"What is the vegetable ""karela"" called in English?"
+1	qqp	How can you figure out what you want?	How did you figure out what you wanted to be?
+1	qqp	How does Quora change you?	How has Quora changed you?
+1	qqp	What is it like to work at EY?	What is it like to work in Ernst & Young?
+1	qqp	How popular is Star World, AXN India & FX India among Indian viewers?	How much popular is Star World, AXN India and FX India among Indian viewers?
+1	qqp	How can I remember important dates of history?	What's the best way to remember/memorize important dates in history?
+1	qqp	Why do I feel sleepy when I start studying? What can I do?	Why do I always feel sleepy when I'm doing school stuff?
+1	qqp	What would be a realistic plan to lose weight?	How do I actually lose weight?
+1	qqp	How can I delete my account on Quora after it has been deactivated?	How do I delete Quora account?
+1	qqp	When in space, do astronauts see thousands of stars like we see in movies?	Can we see stars in space with the human eye?
+1	qqp	Is there any real proof of aliens?	Is there any actual proof of aliens?
+1	qqp	What is the greatest accomplishment of Mr. Ajay Chandrakar as a Chhattisgarh Panchayat and Rural Development Minister?	What is the biggest achievement of Mr. Ajay Chandrakar as a Chhattisgarh State Panchayat and Rural Development Minister?
+1	qqp	I want to become a software engineer. What classes should I take in high school?	What classes should I take in high school to prepare myself to be a software developer?
+1	qqp	How can we revamp education system in India?	How can we redesign the education system in India?
+1	qqp	Which American restaurant chains can be found in Norway? What do Norwegian people think of them? C *	Which American restaurant chains can be found in Norway? What do Norwegian people think of them? C
+1	qqp	Who is going to be a better president - Hillary Clinton or Donald Trump?	How is Hillary Clinton a better choice than Donald Trump?
+1	qqp	Money: What would a world without money be like?	What would the world be like if money didn't exist?
+1	qqp	How do British textbooks depict the American Revolution?	How do schools in England learn about the American Revolution?
+1	qqp	What are the top 5 emotional movies?	What are the best emotional movies?
+1	qqp	"Why were the Viet Cong’s called ""Charlie""?"	"Why were members of the Viet Cong nicknamed ""Charlie""?"
+1	qqp	How do I learn machine learning?	How should I go about learning Machine Learning?
+1	qqp	What are some little things that make you happy?	What's the best thing that make you happy?
+1	qqp	What are the uses of numerical analysis in computer science? Any specific applications?	What are uses of numerical methods in computer science?
+1	qqp	What are some useful animal products?	What are some useful animal products and how can they be replaced for cruelty-free products?
+1	qqp	Do wild animals suffer immensely when hunted by a wild predator, or are there mechanisms at work (such as adrenaline) that alleviate any suffering?	Do wild animals suffer immensely when hunted by a wild predator or are there mechanisms at work (such as adrenaline) that alleviate any suffering?
+1	qqp	Is expansion of universe faster than the speed of light?	Does space expands faster than speed of light?
+1	qqp	Which is the best phone under 20000?	What IS the best mobile under 20,000?
+1	qqp	Life Advice: How can I make my life simpler?	How do I make my life simpler?
+1	qqp	What is the complete procedure to apply for an Indian passport and what is the list of required documents?	What is the procedure and documents required for applying fresh passport in India?
+1	qqp	Do your parents understand you?	Do you think your parents understand you? Why or why not?
+1	qqp	What qualifications are required to work in FOX Traveller?	What qualification should be there for Fox Traveller?
+1	qqp	Which is the best online IQ test available?	What is the best online IQ test?
+1	qqp	Why do people ask such questions here on Quora which could be easily found on the internet?	Why do so many people ask things on Quora that they could just as easily Google?
+1	qqp	What was the significance of the battle of Somme, and how did this battle compare and contrast to the Battle of Dunkirk?	What was the significance of the battle of Somme, and how did this battle compare and contrast to the Battle of Riyadh?
+1	qqp	I have a Moroccan BA in English, can I continue my studies in the UK with it?	I have a Moroccan BA in English, how can I use it to continue college studies in theUK?
+1	qqp	How do I use Email marketing effectively?	How can I use Email marketing effectively?
+1	qqp	If a police officer wrongly arrested someone based on false testimony could the department be sued?	How do you sue a police officer for false arrest?
+1	qqp	What does the Bible say about the shape of the Earth?	Does the Bible say anything about the world being flat? What have been the various positions of the Church on this?
+1	qqp	How do you help humanity?	What will you be doing to help humanity?
+1	qqp	What is it like to be pregnant?	What does it feel like to be pregnant?
+1	qqp	How many people were killed in Japan by the atomic bombs?	How many people died from the atomic attack on Japan?
+1	qqp	How do I make money fast?	What is the best way to make money make more money?
+1	qqp	What is the best thing that has happened to you in front of your crush?	What is the best thing that happened to you infront of your crush?
+1	qqp	How do I skip a class?	How can I skip class?
+1	qqp	How will Donald Trump becoming a president affect the Indian students who are trying to pursue their masters in America?	How is Trump becoming the president affect the Indians applying for an MS in the US (Mech)?
+1	qqp	Is Rogue One better than The Force Awakens?	Which movie is better, The Force Awakens or Rogue One?
+1	qqp	Can I see who viewed my videos on Instagram?	How do I see who viewed any video on instagram?
+1	qqp	What is the best way to teach kids programming?	I am going to teach my 10 years old som programming, what is the best way to do it?
+1	qqp	If I were going to try to contact a multi millionaire or billionaire to ask them to become my mentor or just for advice, how might I go about this?	How can I contact a multi billionaire and ask him for mentorship?
+1	qqp	What if you got to know that this world will end tomorrow, and you just have 24 hours to live, What are the last things you would like to do?	If you had only 24 hours left to live, what would you do?
+1	qqp	Newton laws of motion?	What are Newton's three laws of motion?
+1	qqp	Can I make 40,000 a month playing poker?	Can I make over 50,000 a month playing poker?
+1	qqp	What are some facts about WhatsApp that people usually don't know?	What are some unknown facts about WhatsApp?
+1	qqp	Do you like the show Stranger Things? If so, why?	What is your review of Stranger Things?
+1	qqp	Can Hrithik Roshan ever play James Bond?	Would Bollywood star Hrithik Roshan make a good James Bond?
+1	qqp	Can I change my eye colour using subliminal methods?	What can natrully change your eye color?
+1	qqp	How do I make cake?	How do I make a simple cake?
+1	qqp	WhAt is yOuR oPiNiOn AboUt jAlLiKaTtu: : THAMILAN?	What is your opinion about Jallikattu in Tamil Nadu?
+1	qqp	Should you tell your adopted child that he/she is adopted?	Should a couple who adopts kids, tell the kids they were adopted?
+1	qqp	Will the history repeat itself?	Is history repeating itself?
+1	qqp	What are good places to publish poetry?	What are great websites to publish poetry?
+1	qqp	Which is the best book for SQL?	How do I learn SQL?
+1	qqp	Is required 2000 Rs notes?	Why is the RBI issuing 2000 rupee notes?
+1	qqp	Which is the best coaching institute for medical entrance exam in India?	What is the best online coach for medical post-graduate entrance exam preparation?
+1	qqp	How could I lose a few pounds quickly?	How can someone lose weight quickly?
+1	qqp	Is there infinite energy in zero point energy in reality? (Not only in mathematics)	If there's infinite energy in zero point energy and infinite virtual particles in vacuum energy, is this real or just a mathematical thing?
+1	qqp	Is it possible to crack the SNAP Test in a month?	can I crack SNAP 2016 in a month?
+1	qqp	Why would you drink a mint tea?	What are the benefits of drinking mint tea?
+1	qqp	How do you calculate your net worth?	How do I calculate my net worth?
+1	qqp	What are the drivers of unethical behavior in the educational system or workplace?	What are the drivers/reasons of unethical behavior in educational system or workplace?
+1	qqp	What are your favorite fantasy novels? Why?	What's your favorite fantasy novel?
+1	qqp	What is the difference between fruits and vegetables?	What is the difference between fruits and vegetables
+1	qqp	What is the expected cut off for the SSC CGL Tier 1 2016?	What could be the cut-off for SSC CGL Tier 1 2016?
+1	qqp	Who do you think will win, Trump or Hillary?	Who is going to win, Trump or Hillary?
+1	qqp	Which is the first social network?	Which was the first social networking site?
+1	qqp	What is a press release?	What is press release?
+1	qqp	If it were possible, how would the space elevator work?	How does a space elevator work?
+1	qqp	Who killed Diana?	Who killed Diana, Princess of Wales?
+1	qqp	What is Twitter jail? How do you get in?	What is Twitter Jail?
+1	qqp	How do I improve my English with creative writing skills?	What are suggestions or ideas to improve my English writing skills?
+1	qqp	How do you do oral sex?	How do I give oral sex?
+1	qqp	"How do I ask question? I cant add details more than 300 characters. And if I asked in less than 300 characters, they mark it as ""needed improvement""?"	How can I add more details when I am submitting a question?
+1	qqp	How do I know if a friend is attracted to me?	How do I know if my roommate is attracted to me?
+1	qqp	How could I avoid my laziness?	How do you avoid procrastination?
+1	qqp	What habits should I adopt to have a more purposeful and focused life?	What daily habits can greatly upgrade life?
+1	qqp	If you had to change one thing about Quora, what would it be and why?	What is If there was one thing you would like to change about Quora what would it be? That one thing where Quora need to improve?
+1	qqp	How can I enlarge my penis?	How can I increase girth of my penis?
+1	qqp	What do I eat after a run?	What we eat after running?
+1	qqp	How do I get the confidence of leaving my hair down?	How can I learn to leave my hair down?
+1	qqp	Should I confess to my crush or wait till right moment?	Should I confess to my crush of 6 years ?
+1	qqp	What is the expected cutoff for the KVPY 2016?	What is the KVPY SA expected cut off for 2016?
+1	qqp	What are the safety precautions on handling shotguns proposed by the NRA in Arizona?	What are the safety precautions on handling shotguns ?
+1	qqp	I want to get into Google summer code 2017.How do I prepare?	How should I work my way up to get selected for Google Summer of Code 2017? Which languages should I focus on to increase my chances of selection?
+1	qqp	Why are Indians so obsessed towards IITs and IIMs?	Why are indians obsessed with IIT's and IIM's?
+1	qqp	Is it likely that animals also experience mental illnesses?	Can animals have mental illnesses?
+1	qqp	What are indians still doing wrong?	What are the things that we as Indians are collectively doing wrong?
+1	qqp	How bad are herpes?	How bad is having herpes?
+1	qqp	If your parents hated your partner you currently loved would you ditch him or carry on with him despite the protests?	If your parents hated a partner you currently loved, would you ditch him/her or carry on with him/her despite the protests?
+1	qqp	Can you see who visited your Instagram last?	Can you see who views your Instagram stories?
+1	qqp	Why sound cannot travel through vacuum?	Does sound travel in a vacuum?
+1	qqp	How can you determine the molecular geometry of H2O?	What is the molecular geometry of H2O? How is this determined?
+1	qqp	Why don't India ban Chinese products to boost it's economy?	Why India can't ban cheap, substandard, harmful Chinese goods?
+1	qqp	What do you think of the decision by the Indian Government to demonetize 500 and 1000 rupee notes?	Don't you think Modi will repeal decision to ban 500 and 1000 notes as it will cause high inconvenience?
+1	qqp	what are the signs a guy likes you ?	How do you tell if a guy likes you?
+1	qqp	What are some good resources to learn web scraping with Python?	What are some good Python web scraping tutorials?
+1	qqp	What is high power money?	What is high-powered money?
+1	qqp	What's the purpose of life? What is life actually about?	What's the purpose of a human life?
+1	qqp	Which bank credit card is best?	What bank has the best credit cards?
+1	qqp	What is your favorite anime character? And why?	What is your favorite animated character?and why?
+1	qqp	What are the best solutions to traffic jam issues in large cities?	What could be the best possible solutions for traffic jams in metro cities?
+1	qqp	Why is Windows 10 so buggy?	Is windows 10 buggy?
+1	qqp	Are some people naturally mean spirited?	Are some people naturally mean?
+1	qqp	What would be the safest place to live if ww3 breaks out?	If the world war 3 breaks out, which country would be safest to live and why?
+1	qqp	What are best career for INTJ personality type in India?	What are the most suitable career options for an INTJ personality type?
+1	qqp	Why are gay men feminine and lesbians masculine?	Why are most gay men so feminine?
+1	qqp	What is the main reason of mr. Raghuram rajan's resignation from Rbi?	What is the reason behind Raghuram Rajan's exit?
+1	qqp	What should I do to earn money online?	How can I earn money part time online?
+1	qqp	What are some tricks to crack the CDS examination?	What are some tricks to crack cds?
+1	qqp	Do hummingbirds hibernate? If not, how do they deal with cold weather?	How do hummingbirds avoid freezing in cold weather?
+1	qqp	How can I be a really great conversationalist?	How can I be the best conversationalist?
+1	qqp	What are some rare photos of world history?	What are the some rare photos of world history?
+1	qqp	How are the placements or career options in IIT for M.tech Computer Science?	How are the placements for M.Tech CS students at IITs?
+1	qqp	How should I feel after getting fired on the first day of my job?	How does it feel to get fired on the first day of job?
+1	qqp	Is it possible to know who viewed your profile on whatsapp?	How do I know how many people saw my profile picture in WhatsApp?
+1	qqp	What are the places to visit for a honeymoon in Kerala?	What are the best places to visit in Kerala?
+1	qqp	How can I delete my own question from Quora?	How do I delete my question from Quora?
+1	qqp	Can India ever get back the part of land that the world recognizes as Pakistan? Is it a real possibility?	Can India get its occupied land back from neighbors like Pakistan and China? If yes, how?
+1	qqp	Does Indian Muslims have some kind of identity crisis, or confused or delude themselves about it?	Do Indian Muslims face an identity crisis?
+1	qqp	Why are common cold symptoms worse in the morning and at night?	Why do colds and viruses get worse in the morning and at night?
+1	qqp	How does one work towards figuring out one's calling in life?	How should one figure out one's purpose/aim/calling/talent in life?
+1	qqp	How would demonetization affect the Indian economy?	What will be the effect of demonetization on Indian economy?
+1	qqp	Why is Spotify nott available in India?	Daniel Ek: When will spotify be available in India?
+1	qqp	What are some examples of easy argumentative essay topics?	What are some easy examples of argument essay topics?
+1	qqp	What is wrong with Indian Education System?	Why does the Indian education system suck?
+1	qqp	Why is my urine cloudy sometimes?	What could cloudy urine mean?
+1	qqp	What would happen to Pakistan if it is declared as a terrorist state?	What would happen to Pakistan if it is declared as a terrorist nation?
+1	qqp	How can I convert PDF into word?	How can I convert a PDF to Word?
+1	qqp	Why were bikinis invented?	How did the bikini get invented?
+1	qqp	Does Back to my Mac work?	How does Back to My Mac work?
+1	qqp	Why does Quora seemingly always tell me that my questions need improvement when they are clear and concise questions?	Why does every question on Quora need improvement ?
+1	qqp	Which is your favorite hangout place in Pune?	Which are some good places to hangout in Pune?
+1	qqp	How can I get a complete list of all my gmail accounts?	How do I get a list of my gmail accounts?
+1	qqp	Why do athletes bite their medals?	Why do athletes after winning a medal take a picture like they are about to bite it?
+1	qqp	Which url has to be used to create a blog on Quora?	What should be the URL to create blog on Quora?
+1	qqp	What should be done if you feeling totally lost in your life?	What do you do when you feel lost in life?
+1	qqp	How do I prepare for IBPS clerk Mains 2016 exam?	How do I prepare for IBPS clerk Mains exam 2016?
+1	qqp	What might happen now that President-elect Donald Trump has won the election? What will be the impact?	What will happen to America now that Trump is president?
+1	qqp	Does colonialism still exist today?	Are there still colonized countries today?
+1	qqp	How can I earn money online?	How could I make money online?
+1	qqp	Why should I jailbreak my iPhone 4?	Should I jailbreak my iPhone 4?
+1	qqp	Is the mind separate from the body?	Are the brain and the mind separate from one another?
+1	qqp	What does the lock symbol with a circle around it on an iPhone mean?	What does the iPhone icon with lock and arrow mean?
+1	qqp	What are some ways to make Hamburger Helper cheeseburger macaroni?	How do you make a Hamburger Helper cheeseburger with macaroni?
+1	qqp	How could I start my business?	How do you exactly start a business?
+1	qqp	How can I fix HP hard disk error 303?	How can I fix HP hard disk error 303 - 305?
+1	qqp	Can time travel exist somewhere in our universe already?	Will time travel be possible in future?
+1	qqp	How do know when you're in love?	How do you know if you're unconditionally in love with someone?
+1	qqp	How can I get a list of all my Gmail accounts or recover them?	I can't remember all the info of my Gmail accounts. How can I find out the list of Gmail accounts that I've oppened?
+1	qqp	Why do people believe in fortune telling?	Why do people believe in their fortune telling?
+0	qqp	Why are African-Americans so beautiful?	Why are hispanics so beautiful?
+0	qqp	I want to pursue PhD in Computer Science about social network,what is the open problem in social networks?	I handle social media for a non-profit. Should I start going to social media networking events? Are there any good ones in the bay area?
+0	qqp	Why are people so obsessed with having a girlfriend/boyfriend?	How can a single male have a child?
+0	qqp	What are some good baby girl names starting with D?	What are some good baby girl names starting with D or H?
+0	qqp	Why is my life getting so complicated?	Why is my life so complicated?
+0	qqp	Why should I crack Jee?	Is it possible to get into IIMs with low marks in graduation and 12th?
+0	qqp	Can you TRANSLATE these to English language?	Can you translate this from Bengali to English language?
+0	qqp	Can anyone tell shall mi mix mobile should be purchased or not?	"What did Voltaire mean when he said, ""God is a comedian playing to an audience that is too afraid to laugh""?"
+0	qqp	Why Tamil Nadu Universities are no good?	Why are the 10th students able to score 100% in Tamil Nadu?
+0	qqp	What is an easy way to clean toothpaste stains from a shirt without washing it?	What are some ways to remove hard water stains from dishes?
+0	qqp	What are the difference between polyester 210T and 210D?	What is the difference between cotton and polyester?
+0	qqp	Is FMS Delhi a good option for a MBA executive program?	Is FMS a good choice for an MBA in HR? Why and why not?
+0	qqp	How is vanilla extract made?	How do you make sugar cookies without vanilla extract?
+0	qqp	Why was the Roman Empire so successful?	What are some of the rarely known facts about the Roman Empire?
+0	qqp	Is it advisable to sent your cv to a professor with whom you are trying to make contact for graduate admission?	How does contacting a professor before applying factor into graduate admissions?
+0	qqp	Does a RainTPL syntax extension for Sublime Text exist? Where can I download it?	How do I hide the find/replace bar in Sublime Text 2?
+0	qqp	What is the average salary of a microbiologist in India?	What is the salary for a psychologist in india?
+0	qqp	How do you close a Bank of America account?	How can one close a bank account online?
+0	qqp	How can I create the most popular question on Quora?	Which are the most popular questions on Quora presently that also create the most discussions?
+0	qqp	What are the requirements to become president in the United States and how are the requirements different in Tanzania?	What are the requirements to become president in the United States and how are the requirements different in France?
+0	qqp	"Who is the Adam the lyrics to Blink-182's ""Adam's Song"" are written about?"	"Which Blink-182 band member wrote the lyrics to ""Adam's Song""?"
+0	qqp	Why does a rainbow lorikeet make a good pet?	Can lorikeets be good pets? What are some ways to take good care of them?
+0	qqp	Which sector (i.e. primary, secondary, tertiary) contributes the most to the GDP of India? Why?	What is my contribution to the GDP?
+0	qqp	How is India preparing for war against Pakistan?	Is India preparing for a war?
+0	qqp	Why we do study computer fundamental in software engineering.?	Do we get to chose only one computer language when we are studying engineering?
+0	qqp	What is the smartest question besides this question?	What are the smartest questions that you have heard?
+0	qqp	What is a good text editor?	What are the best text editor plugins?
+0	qqp	How much weed did Bob Marley smoke a day?	How much weed should you smoke?
+0	qqp	What is the next number of this sequence? 5…..17……37…..89…..??	What is the next number in the sequence?
+0	qqp	Which website is good for downloading Android (.apk) files?	Android Application Development: Which software is used to develop APK files?
+0	qqp	How do I find my Publication ID on Medium?	Still not understanding Qoura?
+0	qqp	How could an HIV-positive person have children?	Would you marry an HIV positive person?
+0	qqp	How do I apply for jobs as an international student in the united states?	Proteus software Infrared Light Sensors Microcontrollers +1 How can I simulate an IR sensor using Proteus software?
+0	qqp	What are some tips on making it through the job interview process at Access National?	What are some tips on making it through the job interview process at eBay?
+0	qqp	How do I find out what operating system I have on my Macbook?	How do I find out what operating system I have?
+0	qqp	Can eating only fruit for dinner lead to weight loss?	Does eating dinner earlier in the evening help with weight loss?
+0	qqp	How do I buy used car in India?	Which used car should I buy in India?
+0	qqp	Can i use mods in ps2 games like Gta San Andreass and others ?	Nintendo 3DS: Can I just copy the downloaded games to another, bigger SD card for use in the same console?
+0	qqp	What is the difference between the House of Representatives and the Senate?	If both senators represent the whole state, then which senator do I get to vote for? What determines this?
+0	qqp	What's the easiest way to make money online from India?	What is the best way to make money in india?
+0	qqp	What's the best way to increase agricultural productivity?	I own an innovative advertising & marketing company operating for over 1 year & I am looking for an investor or financier partner to help expand fast?
+0	qqp	What is the value of [math]\displaystyle\int_{0}^{\infty} \dfrac{x}{x^2+a^2}\,dx [/math]?	What is the value of [math]\displaystyle\int_{-1}^1 \frac{\sqrt{1-x^2}}{a-x} \, dx[/math] where [math]a > 1[/math]?
+0	qqp	What is it like to study in Llandudno?	Ford Figo 2016 or Grand i10 petrol 1.2 only?
+0	qqp	Why don't people just shoot Captain America below the shield?	Why did everyone have issue accepting Sam Wilson as the new Captain America, no one had an issue when Bucky took up the shield?
+0	qqp	Is PlatePlay available in Barcelona?	Wher is Barcelona?
+0	qqp	How do I increase sperms in my body?	Does the quantity of blood in our body increase as we grow?
+0	qqp	When you get a love spell done do you feel drained and tired?	What do Quorans think of that moment when you finally get a notification and when you open it, it's Quora correcting your spelling mistakes?
+0	qqp	What do other countries think of Bosnia and Herzegovina?	Why are Bosnia and Herzegovina one country?
+0	qqp	Will overstaying my visit visa with 3 months affect my spouse visa application?	Will overstaying my UK visit visa with 3 months affect my UK spouse visa application?
+0	qqp	How can you find all of your Gmail accounts?	How do I resolve Gmail account issues?
+0	qqp	"What are the best slogans based on the theme ""United India"" or ""राष्ट्रीय एकता""?"	What are some of the best slogans written on trucks in India?
+0	qqp	What is the best order to read the Ender saga in?	What year is Ender's Game (2013 movie) set in?
+0	qqp	What is the average BPM for these genres of music?	Can we consider musicals a popular music genre?
+0	qqp	Which laptop would be better to buy now an i5 6200U with AMD R5 M330 or an i5 5200U with AMD R5 M230?	Which laptop would be better the one with i5 5200U and AMD R5 M330 2GB or i5 5200U with Nvidia 820M 2GB?
+0	qqp	Are Rolls-Royce cars given only to reputed personalities?	What is the criteria to buy a Rolls-Royce?
+0	qqp	Whose Economy is in better shape in 2016: Pakistan or Bangladesh?	Does Pakistan hate Bangladesh?
+0	qqp	Steel: Which is the best industrial wire products manufacturing company in India?	What is the steel production capacity of top 10 steel manufacturers individually in India?
+0	qqp	Why are people evil?	Why are some people evil? Are they born that way or does life make them evil?
+0	qqp	What is the meaning of nani desu ka?	What is the meaning of life?
+0	qqp	What cheese skins can you eat?	Why don't Americans eat the skin of a banana?
+0	qqp	What is the most efficient way of studying to score a 700 on the GMAT?	How do I score above 700 in GMAT? I have been preparing since two months and lately scored only 460 and I have been studying 6 hours everyday?
+0	qqp	What is a good solar panel installation provider near Lemon Cove, California CA?	What is a good solar panel installation provider near Angels Camp, California CA?
+0	qqp	Who is your favorite Prison Break character?	Who is the best looking actor in Prison Break?
+0	qqp	How many time can one attempt for JEE Main in one year?	How many times can I give the JEE Mains?
+0	qqp	FtM: How much of an effect did Testosterone have on your mental/emotional health when you started HRT?	What are examples of mental and emotional health?
+0	qqp	Which is the best way to pass the 74-322 exam?	What is the best way to prepare for the 74-674 exam?
+0	qqp	Will NeoBux (PTC site) last?	What is an overall rented referral clicks average on Neobux?
+0	qqp	Where can I get a consistent high quality service for commercial cleaning in Bangalore?	What are the lowest fee universities for ms in australia?
+0	qqp	What are the most common ways people get rich in Singapore apart from inherited wealth and winning the lottery?	Wealth Creation: What are the most common ways to work only four days a week?
+0	qqp	What is the weirdest thing about you? Are you proud of it?	What is the weirdest thing about you?
+0	qqp	What is the cost of Baba Ramdev's Patanjali Franchise?	So when we are getting Patanjali Aurvedic Whisky from baba Ramdev?
+0	qqp	What if Rahul Gandhi was Siri?	What can happen to me if I have been a heavy drinker for 9 months?
+0	qqp	How much money per hour do Uber drivers make in Yuma, AZ? What's the most a person can reasonably make per month?	How much money per hour do Uber drivers make in Atlanta? What's the most a person can reasonably make per month?
+0	qqp	I got big gum between my teeth. If I gently push it once a day, will it go away?	What order should I read Tolstoy's books?
+0	qqp	Hi how are you doing?	Is this good to learn AS400..? how is the future on AS400…?
+0	qqp	What are some tips on making it through the job interview process at United Community?	What are some tips on making it through the job interview process at United Community Banks?
+0	qqp	Is it ok for a young men to get oral from and old women?	Does oral sex count as sex?
+0	qqp	What are the best phone gadgets 2016?	What are the best Iphone gadgets for 2016?
+0	qqp	How do I get iTunes to sync photos from my PC to my iPhone?	How do you transfer photos from a PC to iPhone?
+0	qqp	What was the colourful leader of the planet Sakaar that Hulk led a successful revolt against?	Is a stapler considered a simple machine? Why or why not?
+0	qqp	"Do ""B"" students ever get accepted into top universities?"	Why do only the top students get into top universities? Is it totally unfair?
+0	qqp	"Is ""How about You"" grammatically correct?"	Is this grammatically correct?
+0	qqp	Is Cameron Dallas a fuckboy?	Who is Cameron Dallas?
+0	qqp	What are some funny economics quotes?	What would be a hack-centered quote/mantra that citizen activists working to minimize economic inequality should follow?
+0	qqp	What are the causes of bibasilar atelectasis? How is it treated?	What are some causes of rectal bleeding?
+0	qqp	Why are NCS tracks not globally popular?	Why is Narendra Modi so popular among Indians?
+0	qqp	What are the best paid survey sites for India?	Whihc are the best survey site giving money?
+0	qqp	Can an airplane's exit door be opened in mid-flight?	Could the cabin pressure be decreased during mid-flight? Can the doors be opened after that?
+0	qqp	Which EU country has the most basic requirements to obtain a residence permit for EU nerizedentov?	Can a non-EU citizen with a residence permit type A in EU visit New Zealand without visa?
+0	qqp	Why Modi is not admitting demonetisation has failed?	How should I address a recruiter on LinkedIn after first message?
+0	qqp	Why do European martial arts seem to be more homogenous than Asian martial arts?	Suppose you are given 8 indistinguishable balls and 24 bins. How many different ways are there to distribute these 8 balls among these 24 bins?
+0	qqp	Should I go to an Ivy League University for nursing?	Should I go to an Ivy League university?
+0	qqp	Google Hangouts : How can you tell if someone has blocked you on GChat?	How do I know if someone is blocking me on google?
+0	qqp	What are some of the most underrated movies of the 90s?	What are some of the most underrated movies of all time?
+0	qqp	If a girl looks at you, what does it mean?	What does it mean when someone stares at you?
+0	qqp	Should I start smoking?	What are some good reasons to start or continue smoking, and what are some of the benefits of smoking?
+0	qqp	Which is better for automation testing: Selenium or CodedUI? Why?	How selenium using Java is helpful for automation testing?
+0	qqp	What exactly does the Fermi level mean in semiconductors and why is the Fermi level said to be close to the valence band in p-type semiconductors?	Why is the Fermi level always constant?
+0	qqp	How can I get an admission in list?	How do I get admission at ITS?
+0	qqp	We broke up recently, but how is it possible for him not to talk to me after everything we've been through, while I'm dying to talk to him?	Why might independent regulatory commissions (agencies) be considered the fourth branch of government?
+0	qqp	What is a prerequisite of Informatica?	What is Informatica's online training course?
+0	qqp	Http://www.fitclown.com/6-reason... #reasons #avoid #carbonated #drinks #healthy #man #SEO #PBN?	What are some good associations and social networks to join as a marketing director?
+0	qqp	Is it enough to compare several matched groups as opposed to representative groups of a population?	Could genetic differences in ethnic groups be great enough to technically classify various ethnic groups as subspecies of homo sapiens?
+0	qqp	What is it like to work at Imgur?	How many users does Imgur have?
+0	qqp	Is it good to marry a man who is still in love with me? We were in a relationship (6 months) 8 years ago. I moved on but he didn't.	What do programmers program all the time?
+0	qqp	What is positive displacement pump and non positive displacement pump?	What is a positive displacement pump?
+0	qqp	Why are there no Dunkin' Donuts stores in California?	Why is dunkin donuts so good?
+0	qqp	How can I access blocked Torrent Sites from Chrome?	Torrent sites have been blocked by my University IT department. How can I access them?
+0	qqp	What time does Denny's start serving breakfast?	What is the best breakfast at Denny's? Why?
+0	qqp	Is it possible to contract a cold or flu virus while one is already sick with another cold or flu virus?	I get sick often due to teaching many students (cold, flu). Should I start getting flu shots?
+0	qqp	Will you still get messages on Instagram if you mute notifications?	If I block somebody on Instagram, will he still be able to see any direct messages I send him?
+0	qqp	What is the relationship between atmospheric pressure and elevation?	What is the partial pressure of oxygen in atmosphere?
+0	qqp	How can I make my first marriage anniversary special and memorable?	How can I make my first marriage anniversary memorable inexpensively?
+0	qqp	How do i prepare for UPSC exams?	How can I prepare for UPSC exam at home?
+0	qqp	Why does my car's air conditioning smell bad?	Where can I get my car's air conditioning fixed in Tijuana?
+0	qqp	How does rain affect flights and flying?	How do planes fly when it is raining?
+0	qqp	Is it bad if my back hurts from always sitting straight?	What can cause knee pain? It only hurts when I stand up from sitting, or when I lie down.
+0	qqp	What should I do to be topper of gate 2017?	How do I start preparing for GATE 2017 from now?
+0	qqp	How good are SAP tools like BODS, HANA, Lumira and Predictive analytics for data scientist and will it replace traditional programming in the future?	Is there any sense of having baseless talks?
+0	qqp	Who are some of the greatest leaders in history?	What were the greatest bluffs ever made in history?
+0	qqp	Can direct trauma at the breast leads brain clot?	What are leading research hypothesis on how the human brain can differentiate entities using only one or two data points?
+0	qqp	Which are the best whey protein brands in India?	Which is the best whey protein for after workouts?
+0	qqp	What are some of the worst things about Yale that they don't tell you on the tour?	What does Yale offer that other universities don't (or do, but to a lesser extent)?
+0	qqp	What are the best sites to download anime?	What is the best site to download anime torrents?
+0	qqp	Why is the year only 2015 when the universe is billions of years old?	If time is not fixed, but varies with speed and gravity, how can we say that the universe is roughly 14 billion year old?
+0	qqp	What's uses of honesty?	What is the difference between diplomacy and honesty?
+0	qqp	This guy I barely know is making me very anxious, sad and hopeless. What is wrong with me?	How I control friends phone using my smartphone?
+0	qqp	Can an introvert become an extrovert?	Can an introvert and an extrovert be together?
+0	qqp	What is it like to work at a startup that's on fire?	Is any startup working on implementing Alipay in the U.S.?
+0	qqp	Why do I like to feel my heartbeat when I'm lying down at night?	I did what I felt it was best for me, but I lied to my friend. I feel like an awful friend and person. I'm feeling guilty all the time. What can I do?
+0	qqp	Is experience certificate a mandatory valid proof of work-ex for admission into IIMs during GD/PI or later?	Does Work experience in state public service help in IIMs admission?
+0	qqp	What is the Present ATM money withdrawl limit per day in India?	How many transactions are done in ATM's per day throughout the India?
+0	qqp	What is the reason behind left hand drive and right hand drive in different countries?	Have you ever crossed borders between left hand drive and right hand drive on road? Is it even possible to cross these borders in an vehicle?
+0	qqp	What is the diference between $http.get and $http.jsonp?	What is an HTTP entity?
+0	qqp	What are current rush hour traffic patterns like in the San Francisco Bay Area?	What are the best petting zoos within a few hours of the San Francisco Bay Area?
+0	qqp	Patrick Collison: What visa issues did you have when started companies in the US and how did you overcome them?	Can I travel on a US B1/B2 visa after delayed issue?
+0	qqp	Solid to liquid in a formula. Does the mass of the product increase or Decrease. Also Aqueous, solid, liquid and gas, Like solid to liquid.	Who holds the best record on Wikipedia's Guinness world record?
+0	qqp	"What does ""name"" mean?"	What are some names that mean water?
+0	qqp	What are best apps using YouTube?	What are non linear dielectrics?
+0	qqp	Where can you trade commodities online?	Should I trade commodities?
+0	qqp	How can we find the best Daikin Service Center in Hyderabad?	How can we find the best Samsung Service Center in Hyderabad?
+0	qqp	What are some techniques for minimising the size of your KML files?	Is there a simple way to import KMZ files into Google Maps, or to convert KMZ to KML?
+0	qqp	How do I qualify as a freelancer for scroll.in?	If I keep submitting proposals on upwork using my freelancer plus account, will I get enough work to fill up the month provided I'm a qualified software engineer?
+0	qqp	What is the point of living if we are going to die and not remember anything?	If we are all going to die eventually. What's the point?
+0	qqp	Should you have sex with a stranger if you are gay?	Sex with a stranger?
+0	qqp	What is digital India and how shall it change fate of Indian people?	What are the best anchoring schools in Delhi?
+0	qqp	What diet is Joe Rogan on?	Which foods are good for losing weight?
+0	qqp	How much rank needed in gate metallurgy for PSU?	How much GATE score is needed for top rank in WBUT PGET?
+0	qqp	What were the educational qualifications of Adolf Hitler?	Was there anything good about Adolf Hitler?
+0	qqp	What should I expect in a Software Engineer interview at Google and how should I prepare?	Who interviewed for a software engineering role at Google, Facebook, Amazon and got in without preparing for the interview?
+0	qqp	What are the advantages of polyandry?	Is polyandry still prevalent in Uttarkhand?
+0	qqp	I'm starting my own business, I'm in a generally new market in an undeveloped country, what are some general tips that I should know about?	I have been out of the job market for more than a year. I am from an English medium background and I speak pretty good English in general, but now when I get calls from interviewers I fumble a lot, and when asked about my experience I am just blank. What should I do to improve my speaking and talking quality?
+0	qqp	Should a woman in a relationship give a man sex every time he wants it, whether she's in the mood or not?	What factors does a woman take into consideration when deciding whether or not to have safe sex with a guy the first time she sleeps with him?
+0	qqp	"What does the name ""Himanjali"" mean?"	"What does the name ""Sheenam"" mean?"
+0	qqp	What Android apps are only available in the US?	Why does YouTube Music app available only in the US, Australia and New Zealand, while Apple Music is available in more than 100 countries?
+0	qqp	What is the difference between a DC motor, a servomotor, and a stepper motor?	What are the differences between a DC motor and an AC motor?
+0	qqp	Why the input resistance of a transistor is low while the output resistance high?	Why do we need a high input and a low output impedance in an amplifier?
+0	qqp	Why did Google reduce the Android Market return period from 24 hours to 15 minutes?	What if Google goes down for 24 hour?
+0	qqp	What is Android development?	What is it like to be an Android developer?
+0	qqp	How common is it for women to ejaculate (squirt) during orgasm?	What's the best way to give a woman the best orgasm she has ever had?
+0	qqp	What should I play when someone asks me to play them something on the guitar?	How do you play Take Me To Church on guitar?
+0	qqp	What is mental illness?	Is mental Illness really an illness?
+0	qqp	What's the best way to overcome your boss disrespecting you when they are a personal friend?	What is the best way to ask a former boss if they would hire you again when you might have not given your absolute best the first time?
+0	qqp	What are these 240p, 360p, 480p, 720p, 1080p units for videos? What's the basic idea behind it?	How does YouTube make many qualities of video (360/480/720p)?
+0	qqp	Which is the best free VPN Website?	Can I use windows 7 in HP pavilion 15-ab522tx?
+0	qqp	What are some of India's best contributions to the world?	Who do you think is the best leader that your state has contributed to India?
+0	qqp	Does it matter if you date a guy who is 4 years older than you?	Should I date a guy who is 4 years older than me?
+0	qqp	If there are no invading forces at our borders, how can we justify our $670 billion military expenses?	Our society started near 5000 BC if you believe in the Vedic period. Earth is not like it was before. How many lives can we expect on earth provided that there are no wars and no migration?
+0	qqp	Why can I not see someone's story on snapchat?	How can I create and host an Our Story / Live Story event within Snapchat? Who can I contact at Snapchat to start a Live Story?
+0	qqp	How can I become confident in myself?	What can I do to become more bold and confident?
+0	qqp	What would happen if Modi died now?	Where is Narendra Modi now?
+0	qqp	How can you increase your elo score on Tinder?	What are the worst and funniest experiences people have had using Tinder?
+0	qqp	Why are tomatoes and cucumbers eaten together so often?	Where can I get Cucumber seeds?
+0	qqp	"What is the meaning of ""thread safe object"" in java?"	Can we start a thread two times in Java?
+0	qqp	I sprayed my oven with a non-caustic oven cleaner and forgot to clean it and, now, my apartment smells. What are the dangers, if any?	If I stand 3 feet in front of my microwave oven and watch my food cook will I be in any danger?
+0	qqp	Why does Iran and India love each other?	Despite being neighbours, why India and China has a very little influence on each others culture?
+0	qqp	What is the minimum GATE rank for GEN, electronics and communications engineering to get a job at PSU?	What is the minimum GATE rank for sc, electronics and communications engineering to get a job at PSU?
+0	qqp	What is the wittiest reply for 'how's life?'?	Who's the wittiest and most intelligent of raunchy comedians?
+0	qqp	What is it like to be a north east Indian living in metros?	What are the attitude and rules of the Indian government when people go to the north-east boundary area?
+0	qqp	Could Hillary Clinton sue Donald Trump for libel, or vise versa?	What does Jon Snow think, if anything, about Rhaegar Targaryen?
+0	qqp	Can I give 12th improvement from NIOS from Kota? Will it affect my JEE?	How do I deal with someone that yells to try to validate their point?
+0	qqp	What is the square root of [math]-i[/math]?	What is the square root of [math]17535[/math]?
+0	qqp	Is it creepy to friend someone you knew a very long time ago out of nowhere?	How do you say someone who you lost a long time ago?
+0	qqp	Which is the most entertaining book you've read?	What is the most enjoyable book you've read?
+0	qqp	Who is Vladimir Putin? What is he famous for?	Why would anyone like and support Vladimir Putin?
+0	qqp	What are some of the best romantic movies in the world of cinema?	Who is the greatest movie actor in the world and why?
+0	qqp	What is the corporate culture like at Infinity Property? How is the culture different than other companies?	What is the corporate culture like at Home Properties? How is the culture different than other companies?
+0	qqp	How do you stick to your schedule?	What is the best way to stick with your schedule?
+0	qqp	Who would win a fight, a blue whale or a Bryde’s whale?	Who would win a fight, a blue whale or a Gray whale?
+0	qqp	What are some unconventional dating site ideas?	Do dating sites give sex dating or is it just waste of money?
+0	qqp	What happens if you use the wrong motor oil in your engine?	What happens to used motor oil?
+0	qqp	Why isn't my pet dog eating properly?	I know of a dog which isn't being properly cared for. Do I report it?
+0	qqp	How did the Big Bang actually happen?	What existed before the Big Bang?
+0	qqp	In the case of a zombie apocalypse, which 3 Quorans would you want on your team, and why?	If you woke up during a Zombie Apocalypse, which five Quora members would you want in your crew and why?
+0	qqp	How do roaches get turned upside down?	What are the good skills needed for an btech electrical engineer to get a package more than 7lpa?
+0	qqp	Are there any famous cases of pronoia (the opposite of paranoia)?	What are some good examples of pronoia, the opposite of paranoia?
+0	qqp	What kind of rules/boundaries should I establish to maintain our friendship while still having fun in the bedroom?	What kind of music should I listen to in order to keep me awake while working?
+0	qqp	What is the average ROI for casual/fast food restaurants?	How do the economics of a fast food restaurant compare to a casual dining restaurant?
+0	qqp	If you are a good listener, you will find that every person has his own opinions, and people's opinions contradict each other, everyone thinks that he is right. My question, why do you think that you are right, why do you think that your opinion is right?	What do you call a person who thinks he/she is always right, and any other opinion is wrong? How do you deal with such a person?
+0	qqp	What are the most important things to do, and not to do in life?	According to you, what are the two best things to do in this life?
+0	qqp	Can snakes breathe through their mouths?	Can all animals breath through their nose and their mouth?
+0	qqp	What are some of the benefits that TCS employees can avail in any kind of Tata stores?	Can a TCS employee be fired?
+0	qqp	How do I make a PHP website?	How long does it take to make a PHP website?
+0	qqp	Is everything non-euclidean geometry?	"What is a ""non-euclidean geometry""?"
+0	qqp	What is the best Facebook-like plugin for WordPress?	Is it bad to customize a WordPress theme?
+0	qqp	Why are things in Canada much more expensive than in the States?	Why are house prices in Canada on average so much higher than in the United States?
+0	qqp	Who is the owner of www.sexstorian.com?	How legit is www.wtsof.com?
+0	qqp	What is conservation economy?	What is a conservative?
+0	qqp	What are the health effects, if any, of ceasing to masturbate?	How effective Oriens health products?
+0	qqp	What are some good rainmeter apps?	What are some good photograph apps?
+0	qqp	Is it safe to use honey in or near your eyes?	Is it true that honey is capable of changing your eye colour naturally?
+0	qqp	What is grammatically correct: goodnight or good night?	Why is this grammatically correct?
+0	qqp	Who are some good competitive programmers or just programmers from Etawah, Uttar Pradesh?	Who are the best competitive programmers from punjab?
+0	qqp	What is the basis to find the income of a person or his family as income certificates in India by the authorities?	How is the income of a person considered in India if he is jobless and does nothing?
+0	qqp	What is Quora's policy on expressing opinions and proselytizing to answer questions?	What is the molecular orbital configuration of the first excited state of hydrogen molecule?
+0	qqp	How can I track my SWIFT transfer?	Does banks use messaging services like SWIFT for domestic transfer?
+0	qqp	What is the average salary of a nurse at Singapore?	What is the average salary of an OR nurse?
+0	qqp	How do I use reliance Jio wifi device on my CCTV dvr of newlook brand with ethernet?	Can I use iPhone 6 Plus with Reliance Jio Sim Card?
+0	qqp	How can I install Windows 10 onto Linux with dual boot?	How can Windows 8 and Linux be configured for dual boot?
+0	qqp	How do so many open source apps exist for Mac?	Where can I find an open source event or deal mobile app?
+0	qqp	I have no top teeth I'm unhappy in life ppl judge me?	How is turning radius of rail track related to conic section of the rail wheel?
+0	qqp	How do I forget someone whom I once loved deeply?	How do you forget about someone?
+0	qqp	When will there ever be a cure for autism?	Should autism be cured?
+0	qqp	What is the consulting career path at a firm like Deloitte and what percent make it to partner?	How much do Deloitte partners make per year?
+0	qqp	What is the average salary of an OR nurse?	What is the average salary for a flight nurse?
+0	qqp	What are the cool unknown facts about Narendra Modi that only a few people know about?	Is the youth of India following Narendra Modi just by reading about him on social media instead of knowing the facts?
+0	qqp	What was the true purpose behind disbanding Gol D. Roger's pirates? Was there any big scheme to make it happen?	Is there a chance for Luffy and Robin?
+0	qqp	If I needed to quit my previous job due to stress and the desire to have time to change life trajectory, how do I explain to future employers this gap, and will they ignore my resume because of it?	I'm 23 and have been unemployed 2 years because of major depression. What can I put on my resume or hiring form to explain the gap
+0	qqp	On Jan. 20, 2017, after Trump is sworn in, will the Obamas go where ever they plan to go first, aboard Air Force 2?	After the inauguration, does the newly-former president get a courtesy flight back to their home in Air Force One?
+0	qqp	How can I solve this AP computer science question?	How would you solve this AP Computer Science question?
+0	qqp	How do I speak English fluently in five days?	How can I improve intonation and speak english fluently within few days?
+0	qqp	Which is better: Pilates Mat or Reformer?	How much does a Pilates instructor make?
+0	qqp	How can I convince employees to stop using Google Docs and switch to Microsoft Office as our security and functional requirements dictate?	What are the do’s and don’t's when visiting the United States?
+0	qqp	What are the applications of fuzzy topology?	What is topology? What are its applications?
+0	qqp	Confusing about the sentence:‘Bauxite is the richest of all those aluminous rocks that occur in large quantities.’?	"Are there any companies in Michigan that have the capacity to, or currently operate a full-line canning system. In other words, is there a company that can ""can"" large quantities of beverage?"
+0	qqp	Can President Obama run again in 2024?	Why is Barack Obama not eligible to run in the 2016 Presidential election?
+0	qqp	Is midnight 12 o'clock AM or PM?	Is 12pm noon or midnight?
+0	qqp	What is the scope of hospital management in india?	What is the scope of studying hospital management?
+0	qqp	How do I start answering questions on Chegg as I can't see any option on my homepage?	How do you see the answers on Chegg?
+0	qqp	Why is a demand of Indian mobile application development companies surging in Africa and the Middle East?	Why are people, especially in the Middle East, Africa, Europe & most of Asia afraid of a powerful U.S., but not afraid of a powerful China?
+0	qqp	What should I learn if I want to start a career in a field related to power electronics/power supply?	Is there any gate in digital electronics without power supply?
+0	qqp	Has the economy in Finland been worse compared to the Scandinavian countries (Denmark, Norway and Sweden) during this year (2016)?	Want to enroll for Design for test course, which training centre is good?
+0	qqp	What's it like to work at POMCO?	What's it like to work at ConneXionsAsia?
+0	qqp	I accidentally posted a vulgar message on a WhatsApp group. What should I do?	If I delete a message from WhatsApp group chat will that get deleted for everyone in that group?
+0	qqp	Why do black men have big penises?	Do black men have bigger penis?
+0	qqp	Where is Mount Villarica located and how does its eruptive history compare to Mount Eyjafjallajökull?	Where is Mount Villarica located and how does its eruptive history compare to Mount Nyiragongo?
+0	qqp	How do you do the Insanity workout?	Is the Insanity workout healthy?
+0	qqp	Who started World War I and World War II?	What were the causes of World War I?
+0	qqp	Which is the best and worst bank in India to open a saving account and why?	Which is the best bank to open a savings account in India?
+0	qqp	What are characteristics of highly emotionally intelligent people?	What are some characteristics and personality traits of charming and intelligent people?
+0	qqp	How is the life of assistants in mea selected through SSC CGL?	How is the life of assistants in Railways selected through SSC CGL?
+0	qqp	How do I care for a money plant growing indoors in water?	Does money plant grow better in water or in soil?
+0	qqp	What is the best college, with a better laboratory faculty, for studying BSc genetics in India?	What is the minimum gre score to get an admission into california state university fullerton?
+0	qqp	What is the greatest number of points of intersection of 8 straight lines and four circles?	The equation of line joining the point (3,5) to the point of intersection of the lines 4x+y-1=0 and 7x-3y-35=0 is?
+0	qqp	What do women think that men like the most about a women?	What do men like in women the most?
+0	qqp	Do black people still suffer from racism in America? Does discrimination against colored people still exist？	I went to school with mostly black kids, they bullied me frequently, beat me up, called me names like a cracker and so on. I dislike black people since then. What can I do?
+0	qqp	Is salmon skin fat?	When having salmon, should you eat the skin?
+0	qqp	What are the advantages and disadvantages of Brexit?	What are the advantages or disadvantages of switching bank account in UK? Will there be any effect if switching the bank account frequently.
+0	qqp	Can I make 30 million on Amazon selling?	Can I make 160 million on Amazon selling?
+0	qqp	Why are German Boxer dogs so active?	Why are German Boxer dogs so expensive?
+0	qqp	Does vaginal fluid have any medical benefit for males?	What causes male baldness?
+0	qqp	How can I experiment with simulating, on my own, the full experience of having partnered sex, using only common or easy to obtain items?	How do I find a strong partner with software sales experience to come on and help me grow my business?
+0	qqp	Can one country use the currency of another country? What will be the economic impact?	Why do some people hate the concept of money?
+0	qqp	What hotel in Fatehpur would be safe for unmarried couples, without the harassment of police, hotel staff, and moral police?	What hotel in Kolkata would be safe for unmarried couples, without the harassment of police, hotel staff, and moral police?
+0	qqp	How many people could become millionaires this year, the next year, etc.?	Starting with nothing at all, how many years does it take to become a millionaire?
+0	qqp	Do instant hand sanitizers really kill germs?	If hand sanitizers kill 99% of the bacteria, why don't we have super germs?
+0	qqp	Can I make 50,000 a month day trading?	Can I make 30,000 a month day trading?
+0	qqp	Is it possible to create a zero gravity environment on Earth?	How can we make zero gravity on earth?
+0	qqp	What are the questions asked in power grid India interview?	What are the generic Selenium Grid interview questions?
+0	qqp	What is the hardest thing(s) about raising children in Syria?	What is the hardest thing(s) about raising children in Australia?
+0	qqp	What is the best way to learn and write a AI Chat bot?	What are the best bot platforms today?
+0	qqp	What can I do as an individual to help innocent people of Syria?	How can I help the innocents affected by the Syrian Civil War?
+0	qqp	In The Catcher in the Rye, what is Holden Caulfield's personality like?	"In ""The Catcher in the Rye"", why is Holden Caulfield depressed?"
+0	qqp	What are digital electronics applications?	What is the scope of digital electronics?
+0	qqp	I got a job 2 months back in Singapore, but I see that there is a huge difference in the position proposed and what I am currently doing, there is a skill mismatch. Is it ok to try for a different job or should I wait for some more time? What should I say during my next interview?	I'm depressed, neurotic, and addicted to video games. College starts next month in a different country far away. Should I sell it all?
+0	qqp	How often can I use hair removal cream?	Can we use hair removal cream instead of shaving our beard?
+0	qqp	I've been dieting for 9 months. I'm 5' 7'' and haven't grown since I started my diet. Now that I'm eating again, how long will it take to grow again?	What is the best way to utilize my time now that I have been placed and have about 4-5 months before I start my job? I am an undergraduate student in Computer Science Engineering at one of the IITs.
+0	qqp	Why does my lower back hurt when I lie down on a flat, firm surface?	Why does my lower back hurt when I squat?
+0	qqp	What are some of the most touching photos ever taken?	What are heart touching photos taken?
+0	qqp	I have a R: B1/B2 US visa for 10 years. Can I visit the United States for tourism only? Should it be combined with business?	I was visiting the US on a B1/B2 visa valid for 5 years and I decided to study there so I converted to the F1 status. I left the US after completion and my I-20 was terminated. Can I still visit the US again on my B1/B2 visa which is still valid?
+0	qqp	How did India defeat Pakistan in war?	Can India defeat Pakistan?
+0	qqp	How do you check your Google+ Followers?	How do you check if someone is following you on Snapchat if you don't follow them?
+0	qqp	What is first operating system?	What is an operating system?
+0	qqp	What is your review of Government Employees India?	Are government employees eligible to Sukanya Samrudi Yojana?
+0	qqp	Is it possible to have a prolong period and test positive for pregnancy?	Can I be pregnant even after having a period?
+0	qqp	What is the best online course for learning programming?	What is the best way to teach kids programming?
+0	qqp	Where and how can I express my feelings?	Why can't I express feelings?
+0	qqp	What do you think about when you watch a movie?	What movie should I watch?
+0	qqp	What is Japan’s revenge for America dropping atomic bombs on Hiroshima and Nagasaki?	What is karma?
+0	qqp	Is it ok to watch porn with boyfriend?	Is it okay to watch porn?
+0	qqp	Why has Google+ failed to produce desired results?	How do you defend yourself from a rabid dog?
+0	qqp	What is the difference between sold by Amazon and fulfilled by Amazon?	What is the difference between Amazon and Shopify?
+0	qqp	What is the best way to self teach English?	What is the best way to teach English to students?
+0	qqp	What equity should I request as a CTO/Co-Founder?	How much equity should I offer as a co-founder?
+0	qqp	Do girls get crushes on their female teachers?	Can a female teacher hug a female student?
+0	qqp	How can I keep a conversation going?	How does one hold a conversation?
+0	qqp	Career Advice: What are the real reasons some people get promoted and others don't?	Should I get career advice from Quora?
+0	qqp	How should I invest $3000 in 2016?	How should I invest $3000?
+0	qqp	Why do evolutionists lock questions asking for a way to falsify the theory of evolution?	Why are mice and not primates used in scientific experiments to study human behaviour when we are closer to the latter? Does it pose a question on the theory of evolution?
+0	qqp	How do I pan fry potstickers (frozen dumplings) without having them stick to the pan?	How do you cook frozen potstickers?
+0	qqp	How can I stop binge eating?	How do I stop stress eating?
+0	qqp	Shipping: How does a shipper (USPS, UPS, FedEx) detect if illegal items (narcotics, explosives, etc.) are being mailed?	Why doesn't UPS/FedEx/Courier services get in trouble for delivering illegal items?
+0	qqp	Which USA universities have late deadline for master in AI , ML or vision? (For Fall)	What are Teletext holidays and what do they include?
+0	qqp	As a teacher, what was the biggest facepalm moment you have experienced?	What is the biggest moment of relief you have ever experienced?
+0	qqp	What are some foods to improve eyesight ?	What are some of the foods that I should eat to protect my eyesight?
+0	qqp	How can I stop smoking a cigarette?	How do I stop smoking cravings?
+0	qqp	Can my grandma give me a blank personal check which can be used to pay for a purchase at Walmart?	I attended an interview 6 months back. They gave me a verbal offer, but said as the company is going through a merger, they can't give me the offer at that time. I was asked to check in every month. They haven't said no yet. Should I still keep hoping?
+0	qqp	What are foursquare's disadvantages?	Where can I buy distilled water?
+0	qqp	What should you wear to software engineer internship interview as a woman?	What podcast episode(s) has had the biggest impact on your life?
+0	qqp	How Bone Broth Protein helps to grow?	Can someone give examples from history where women of the defeated enemy were treated kindly?
+0	qqp	What are the Sanyo TV remote codes for a GE universal remote?	What are the universal remote codes for a Soyo TV?
+0	qqp	How should I study for the reading and writing section of the SAT?	How should I study to get a 800 on the reading and writing section of the new SAT?
+0	qqp	Should I study philosophy?	How should I self-study philosophy?
+0	qqp	What were your best moments in college?	What were the best moments of 2016?
+0	qqp	How can I stop being pushy?	How do you stop being a coward?
+0	qqp	What is the most reactive element?	What is the most valuable element?
+0	qqp	How do CIA or MI6 kind of agencies deploy their agents in countries with population of entirely different race and color?	Are the real life spies/CIA/FBI agents as good as they are made out to be in movies?
+0	qqp	Which exam is good CAT OR GMAT?	CAT or GMAT which one is tougher?
+0	qqp	What are some of the largest first time venture capital funds?	What are currently the largest venture capital funds?
+0	qqp	What religion was James Cook from?	Why was James Cook an important person to Britain?
+0	qqp	How do I file for bankruptcy?	Can you file for bankruptcy twice?
+0	qqp	What is the difference between centripetal acceleration and centrifugal force?	What is the differences between tangential acceleration, centripetal acceleration and radial acceleration?
+0	qqp	How do I volunteer for any NGO in pune?	Is there any NGO in Coimbatore where I can volunteer?
+0	qqp	"What do the phrases ""Valar Dohaeris"" and ""Valar Morghulis"" signify in Game of Thrones? Why are they gaining such popularity?"	In Game of Thrones, what does “the Prince that was Promised” mean? How should we interpret this phrase?
+0	qqp	Do other female animals have menstruation like humans?	Do female animals experience orgasm as female human beings do?
+0	qqp	What is the best piece of Music composed by Beethoven and why?	In an interview, Evgeny Kissin said the more he listens to Beethoven the less he wants to compose. What does he mean? Why did he stop writing music?
+0	qqp	Who gave the best speech so far at DNC?	Which Linux distribution is the best so far for users who don't know coding?
+0	qqp	Which is a good solar panel installation provider in Long Beach, California CA?	Which is a good solar panel installation provider in Inverness, California CA?
+0	qqp	Which is the worlds best electric shaver?	What is the best non-electric shaver?
+0	qqp	Which comment do girls like the most?	What is a good comment on Facebook for a pretty girl?
+0	qqp	What is electric wire insulation made of? Is it made of plastic, rubber, both, or something else?	What is electrical tape made of? Is it made of plastic, rubber, both, cloth, or something else?
+0	qqp	House of Cards Season 2: What is the significance of Frank and Claire's special encounter with Meechum at the end of Chapter 24?	How did House of Cards Season 2 compare to Season 1?
+0	qqp	How do you know if someone has blocked you on FaceTime?	How do you know if you are blocked by someone on true caller?
+0	qqp	How did UChicago get so strong at Statistics?	How did Cornell get so strong in statistics?
+0	qqp	Basics of chemical engineering?	Is WFU a good choice to study computer science?
+0	qqp	What is the dimension of the volume of a cube?	What is the fifth dimension?
+0	qqp	What is your review of Jawaharlal Nehru Technological University (JNTU)?	What is your review of Jawaharlal Nehru Technological University, Hyderabad?
+0	qqp	If one of my YouTube channels gets banned, will it affect my AdSense account linked with it and other channels?	What are the timings for GRE examination in India?
+0	qqp	Does it feel sexy and sensual to make love in a satin dress?	Where can I get a sexy cocktail dress?
+0	qqp	What is the best way to develop an iOS app by hiring someone?	How can one go about finding an app developer/programmer?
+0	qqp	JEE Advanced 2016 web portal is not responding even when I am entering the correct registration number. What should I do?	I forgot my registration number of JEE Advanced 2016.What should I do?
+0	qqp	How do I increase height at age of 16?	How can someone grow taller after reaching adulthood?
+0	qqp	Where is the key to the safe in the Nuka-Cola factory in Fallout 3?	How do I get to Vault 34 in Fallout New Vegas?
+0	qqp	How do I know If I'm really in love?	How can you tell that a person is in love?
+0	qqp	What movies will change my life?	What is the one movie you watched that changed your life the most?
+0	qqp	Why is Gibbs free energy at a minimum at equilibrium?	What is Gibbs free energy?
+0	qqp	How do I prepare for MICAT?	What are the basic tips for preparation of MICAT?
+0	qqp	What are some examples of organic and inorganic chemistry in everyday life?	What are some examples of acids used in everyday life?
+0	qqp	After submitting documents in Accenture, my status is Candidature in process since around a month. When should I expect the offer letter?	My documentation process was over in Accenture a month ago but, I have not got any offer letter yet. What can I do now?
+0	qqp	Do employers prefer candidates who have worked on projects using different languages/frameworks to someone who uses the same language/framework?	For someone who wants to live in China, which language is more useful, Russian or German?
+0	qqp	Was Andrew Jackson a man of the people?	Where can I find a one-cent Andrew Jackson stamp?
+0	qqp	"What is the correct way to say ""let's go"" in Korean?"	"Is it correct to say ""had gotten""? If not, then what is the proper way to say it?"
+0	qqp	"Why is the police sometimes called ""12""?"	What has been the scariest scene a police officer has either stumbled upon or was called to investigate?
+0	qqp	I get stressed out a lot over little things and it's hard for me to overcome this. Is there anything that I could do to be able to control this?	Why is college stressing me out?
+0	qqp	What are strengths and weaknesses of Conflict Theory?	What are the strengths and weaknesses of the US economy?
+0	qqp	What is shear centre?	What is shear?
+0	qqp	How do you motivate your employees to use your company gym?	How can I motivate employees?
+0	qqp	Where did the emperor of Japan hide during the war?	Why did the USA and Japan go to war in 1941?
+0	qqp	If you have to choose between mount bromo and ijen kawah what one should choose?	If you have one option to remove anything, what will you choose?
+0	qqp	Is the spin of an electron the cause of magnetism on a macroscale?	How is magnetic field created by the electric field of the electron when the electron spins?
+0	qqp	Can a company take a loan from its promoter under the Companies Act, 2013 and not be covered by the Companies (Acceptance of Deposits) Rules, 2014?	What if a private limited company has an unsecured loan from one of its directors before the commencement of the Companies Act, 2013. Does the company need to repay it under 1 year also?
+0	qqp	Why did things evolve in a way that made it so that they have to sleep? It would make more sense for life not to need it because of predators.	Why did animals evolve to need sleep?
+0	qqp	Can I pay ICICI credit card bill at a physical bank?	How can we pay the electricity bill via the State Bank Of India without having a credit card?
+0	qqp	How do I stop expecting from others?	What should we stop expecting from others?
+0	qqp	"Is the Florida airport shooter mentally ill or an Islamist ""terrorist""?"	What is mental illness?
+0	qqp	Why would one use Google Allo over Google Chat/Hangouts?	How do you tell if someone is using Google Chat or Google Hangouts?
+0	qqp	What is the legality of vehicles, which are stopped by protesters in a public street, moving forward to break the human barricade?	If the car in front of you stops after the stop line and you stop at the stop line, do you legally have to stop a second time?
+0	qqp	What are Unknown facts about India economy?	Can someone tell the most interesting facts about indian economy?
+0	qqp	Do employees at McDonald's have a good work-life balance? Does this differ across positions and departments?	Do employees at Walmart have a good work-life balance? Does this differ across positions and departments?
+0	qqp	Can we transmit Video signal through IR?	Give Three uses of cash flow statement?
+0	qqp	Events (leisure): Who is the organizer of The Color Run?	What is your review of Events (leisure)?
+0	qqp	How much is the total fee of BITS Pilani per annum for a B.Tech course?	Is there any branch like Mechatronics (b.tech) in Bits Pilani?
+0	qqp	How do I become a football manager without playing professionally?	How do I become a football/soccer manager/coach? What are some steps I can take to start?
+0	qqp	Is China bigger than Japan?	Is China's debt problems a bigger threat to the United States than China itself, given that they hold a very high percentage of US Treasury bonds?
+0	qqp	What do u do when u got to knw that ur ex is getting married to a girl with he ditched u?	CGMS -- New Recommended Tool To Fight Type 1 diabetes?
+0	qqp	Can a 16 year old buy a house?	Can a 12 year old and a 16 year old date?
+0	qqp	What should I do if someone hits me physically? If I hit them and knock them out, will I get into trouble? What are the legal processes?	If someone starts a fight with me and hits me or stabs me (they act first) and I kill them (immediately vs struggle) what are the legal repercussions?
+0	qqp	How is CAT percentile calculated?	How can we estimate our percentile in CAT?
+0	qqp	How many phones can one carry without being charged at airport?	How can there be paid priority lines at airport? Isn't access to airports a public good?
+0	qqp	How do I remove the empty SIM icon from the status bar in Android (Lollipop)?	"How can we hide the ""WiFi On"" icon from being displayed on the top line in an Android mobile?"
+0	qqp	Who are the youngest billionaire in canada?	Who are the youngest billionaires in the world?
+0	qqp	How long does it take for NEFT transfer to reflect?	How long should a corresponding bank take to clear an international money transfer (swift). Is there a way to speed up the process?
+0	qqp	"Is ""The Chronic"" the best rap album of all time?"	What are the best rap albums of 2016?
+0	qqp	What is the value of courses from ip university?	Is the degree from IIIT Delhi valuable since its under IP university?
+0	qqp	How do you learn Motosports photography?	How do I learn professional photography?
+0	qqp	How automata theory applicable in text processing?	What are the Applications of automata theory in Simulation and Modelling?
+0	qqp	What is link to download kitkat zip?	Do you have to download a cyanogenmod recovery zip?
+0	qqp	Does light loses power in space? Or every light in space (in our visual field from earth) is percivable?	If light is bent by warps in space, does that mean water and glass also are warps in space?
+0	qqp	Which are the best couse for financial modeling?	Can lettuce cause diarrhea? If so, why and how can it be treated?
+0	qqp	Where can I find reviews for the Suzuki Gixxer SF?	Is there any difference between Suzuki Gixxer sf sparkle black and metallic triton blue (motogp) , 155cc?
+0	qqp	What is the difference in pronunciation between 'v' and 'w'?	If the pronunciations of the letters V and W are identical in English then why do we include both letters in alphabets?
+0	qqp	Why are answers and reviews on Quora collapsed?	Why are joke answers collapsed on Quora?
+0	qqp	How do I sell photos on the Internet?	How can I sell photos?
+0	qqp	Did any Indian king attacked nation outside of Indian sub continent?	Is it true that India has never invaded any foreign country?
+0	qqp	How do I check land records (Khasra, Khata details) in Jharkhand online?	What is some famous food in Jharkhand?
+0	qqp	What data science and machine learning career opportunities are there at Google?	What data science and machine learning career opportunities are there at Facebook?
+0	qqp	Why do many expats living in the Philippines think they know who is best qualified to lead the Philippines?	Why do ASEAN and the world welcome and praise the new Philippines President to excise their independant foreign policy in the world?
+0	qqp	Is it possible to make time machine?	Are there any real time machines?
+0	qqp	Who is the real owner of WWE?	What is the WWE Library?
+0	qqp	How do i prepare for NEET and AIIMS 2017 in a year?	How do I need to prepare for NEET UG and AIIMS 2017?
+0	qqp	How do I create primarykey and foreignkey in sqlserver?	What is one small thing you do regularly that you think will change the world for the better?
+0	qqp	Any idea about anti-virus hardware appliance that can have email notification capability when virus signature is identified?	Does unconditional love exists in relationships?
+0	qqp	"What are some adjectives that start with ""th""?"	How many types of adjectives are there?
+0	qqp	Does an MS in Electrical Engineering degree from San Francisco State University has a value in the Bay Area?	How is San Francisco State University for an MS in CS? What salary can I expect after I complete my master's degree?
+0	qqp	What is the best resume format for applying master studies in abroad universities?	What are the best resume formats for design engineer?
+0	qqp	What is the current in the resistor if I add two voltage sources in parallel of the same voltage instead of one?	In network theory, we come across a concept that a voltage source in a series with a resistor can be replaced by a current source in parallel with the same resistor. Where can we find a current source?
+0	qqp	What are the best third party hotel booking websites?	What are the best websites that compare hotel rates?
+0	qqp	How do tube porn sites (e.g. tube8, pornhub) make enough money to cover servers/bandwidth?	Is it real that porn sites make tons of money? How?
+0	qqp	When a website recognises an old password what does that say about how the passwords are stored? Does this indicate that passwords are not salted?	Why do you like pencil sketches?
+0	qqp	What are the facilities given to teachers in Army Public School Ferozepur?	Does anyone has a review of Army Public School Ballygunge?
+0	qqp	Can you ever forget your first love?	How does one forget your first love?
+0	qqp	Can LTE be changed to Volte?	Is Moto Z Play compatible to LTE or VoLTE?
+0	qqp	What is the difference between static and dynamic analysis of structure?	How can I learn FEA structural analysis in Solidworks?
+0	qqp	Do Muslim men need the permission of his first wife to marry a second wife?	Does a Muslim man need to ask his Christian wife for permission to marry a second woman?
+0	qqp	Is China Indirectly Supporting Terrorists in North-East India?	What do North East Indians think of other Indians coming for education in North East India?
+0	qqp	What are some energetic words for a person who shifts from Tirupur to Chennai?	What are some energetic words for a person who shifts from Chennai to Tirupur?
+0	qqp	In what year did it become widely known that smoking during pregnancy is bad for the baby?	Most of the Internet providers in Mumbai have limited bandwidth plans, what do steam users use for downloading games?
+0	qqp	What are some applications of cone clutch now a days?	What is a 6 puck clutch?
+0	qqp	What are some cool WhatsApp group names?	What are some mind-blowing facts about WhatsApp?
+0	qqp	How is the Deakin University's masters in electrical and renewable energy engineering?	How is the University of Virginia for a master's of engineering in electrical engineering?
+0	qqp	What is the thing you wish you have not done?	What is the one thing you wish you could do or wish you didn't do?
+0	qqp	Which side of the piston is the major thrust side?	Why is the engine of a Ferrari on its rear side?
+0	qqp	How can I delete the suggestion in search instagram?	What criteria determines the list of user suggestions when searching on Instagram?
+0	qqp	What is the best way to solve a Sudoku puzzle?	How could I solve this Sudoku puzzle?
+0	qqp	Does the Earth also orbit the Moon?	Does the earth also have a dark side as seen from the moon?
+0	qqp	"What are some synonyms for ""looking forward to""?"	I am looking forward to meet you is it correct?
+0	qqp	Why do most coders hate managers?	Do you coders hate long tutorials?
+0	qqp	Which is a suitable inpatient drug and alcohol rehab center in Monroe County IL?	Which is a suitable inpatient drug and alcohol rehab center in Brown County IL?
+0	qqp	What questions are expected for a mvc dotnet developer for 3-6 year of experience?	How can a C# developer with 6 years of MVC experience get a job at Microsoft?
+0	qqp	Who is your least favorite Harry Potter character and why?	Who is your favorite character in Harry Potter and why?
+0	qqp	How is the word 'importune' used in a sentence?	How is the word 'adduce' used in a sentence?
+0	qqp	Who would win in a battle: 1,000 Spartan hoplites or 1,000 Roman legionaries?	Which modern European and Mediterranean cities are old Roman legionary camps?
+0	qqp	Should I flush transmission fluid for a Japanese car with 140K miles?	How do I check my transmission fluid on my 206 mini s?
+0	qqp	What is the difference between String and string in C#?	What is the difference between a g-string and a v-string?
+0	qqp	What happens to the muscle gained from steroids after you stop taking them, assuming diet and exercise stay the same?	If I take steroids without working out , will I gain muscle?
+0	qqp	deleted	Which website will be suitable for downloading eBooks and lectures?
+0	qqp	How do commercial mirror solar systems work? How do the mirrors all point the sun directly at the top of the tower?	What are the differences between the big online course providers?
+0	qqp	What is it like to have a surgery?	What is it like being a surgeon?
+0	qqp	Are there portals in Moonglade in World of Warcraft? If so, where are they located at?	Are there any portals in Silvermoon City in World of Warcraft?
+0	qqp	How is working at Loy yang ltd?	Loy yang ltds recruitment2016 of 1000+ get is fake?
+0	qqp	How did Quora differentiate itself from Yahoo Answers?	How does Quora differ from Yahoo answers and similar competitors?
+0	qqp	How would you lead an alien invasion of earth?	Will there ever be an alien invasion of Earth?
+0	qqp	What is EDGESV unit in Infosys?	What is iCETS unit in Infosys?
+0	qqp	What is refrigerant?	What is refrigeration?
+0	qqp	Till what age does one usually continue having periods?	Could Melissa and ILOVEYOU infect Macs through Microsoft Office?
+0	qqp	What does employment per thousand jobs mean?	What are some high paying jobs (over 200K per year)?
+0	qqp	What is maximum real power transmission?	What is the significance of frequency in power transmission?
+0	qqp	Friends make the worst enemies. Is it true?	What is it like to make friends with your worst enemy?
+0	qqp	Which is better: the Hyundai Creta or the Maruti Suzuki S Cross?	I am from Mumbai and I am planning to buy a cab and run under Uber. Is it profitable? Which car should I purchase?
+0	qqp	How can we translate “膜” into English?	How would you translate 猫腻 into English?
+0	qqp	What is the difference between host and server in terms of computer networking?	What is the difference between hosting and a server?
+0	qqp	"When was the name ""India"" given to the country of India?"	How did we get our country name India?
+0	qqp	What if your boss doesn't listen to your advice although you are right in predicting the outcome?	In a job if you have a bad boss what steps you should take to make your life easier if quitting your job is not an option?
+0	qqp	Can I add an app to my Vizio smart TV?	How can I watch downloaded movies on my Vizio TV?
+0	qqp	Where can I have sex?	What is the best way to do sex?
+0	qqp	What should I put in the subject line of an email while applying for a job?	Is it worth putting Udemy certificates on my resume if I am applying for jobs?
+0	qqp	How many zeros are in 1 million?	How many zeros are there in one trillion?
+0	qqp	Which are Malayalam super hit movies 2016?	What are some of the best movie quotes in Malayalam cinema?
+0	qqp	Is it legal to make biographic movies of others in India?	Which movie is the best biographical drama?
+0	qqp	Why IT companies do not hire IT professor eventhough they are brighter then their students atleast?	How clickbombing attacks are done? Full procedure
+0	qqp	What are the advantages of storing data in a file system rather than a SQL database?	What are the advantages of using files over databases?
+0	qqp	Are there any funny Indian youtubers out there except IISuperwomanII?	Why would YouTube want to buy Twitch?
+0	qqp	What's the official website of JavaScript?	Is it compulsory to code JavaScript and PHP to a website?
+0	qqp	What are the common technical problems faced by the rural population in India that a mechanical engineering student can solve?	What is the most common problem faced by a common man in india?
+0	qqp	What are dendrites and axons?	Why aren't all axons myelinated?
+0	qqp	What gangs rep which colors?	What color is made from all colors?
+0	qqp	What is the difference between Airbnb and VRBO?	Where did Airbnb get its name? What does the name mean?
+0	qqp	How serious is the Scorpene submarine data leak? What can be done now?	What is Scorpene submarine data leak?
+0	qqp	How can I stay motivated while preparing for CA final?	How to prepare for CA Final exams?
+0	qqp	My car's engine died while driving. The starter turns well so it can't be the battery. It was filled up yesterday. What can the problem be?	What are some reasons your car might die while driving?
+0	qqp	What are the options for a high school drop out?	Why did you drop out of high school?
+0	qqp	How do I design an FMCW level transceiver?	How much time is required to develop/design a moderate level android application?
+0	qqp	What is your review of www.abundancestockadvisors.com?	What is your review of www.RemoteStylist.com?
+0	qqp	What are the pros and cons of cultural relativism?	What are the pros and cons between Indian culture and american culture?
+0	qqp	What tis a wage garnishment calculator?	How can I remove the wage garnishments?
+0	qqp	How do you count sigma and pi bonds?	What is the Sigma Pi complex?
+0	qqp	Where can I get a legal wholesale provider of Apple iPhone 7 worldwide to accept the payment list by WU?	Where can I find a list of cloud service providers provided by non-American companies which are wholly hosted outside of the US?
+0	qqp	"What are some sentence examples using ""punitive""?"	"What are some sentence examples using ""incite""?"
+0	qqp	Is abortion in india illegal?	Is it illegal to keep dollars in india?
+0	qqp	Do body wraps work?	Do body wraps made from duct tape make small waistlines?
+0	qqp	How can I know it my long distance boyfriend is cheating on me or not?	How do I know if my long distance boyfriend cares about me?
+0	qqp	Could a Baratheon Ride a Dragon?	Canada drivers license?
+0	qqp	Why am I so upset all the time?	Why am I upset?
+0	qqp	What is the best time to read MBA?	What is the best time to read?
+0	qqp	Why do Indian archery players wear round caps?	Why do Jewish Rabbis often wear a little black cap?
+0	qqp	Why do China and Japan hate each other?	What is the long-standing grudge within China and Japan? How did it start?
+0	qqp	Is it safe to apply aloe vera gel on the face overnight?	I have oily skin. What should I apply on my face during summer? Aloe vera gel or a moisturizer?
+0	qqp	What are some examples of bad design?	What are some good examples of everyday great design?
+0	qqp	Is it high time that Bengaluru is declared as union territory?	What are the pro's and con's included in declaring a state as a Union Territory?
+0	qqp	What is Conyers, GA weather like in winter?	What is Conyers, GA weather like in the summer?
+0	qqp	How do you calculate a HCI solution density?	Was Drug Rehabilitation a good experience for you? Explain why or why not.
+0	qqp	Which is less healthy for your body, beer or Pepsi?	Does beer affect body temperature?
+0	qqp	How do I learn Tamil on my own?	How can I learn Tamil?
+0	qqp	Which is the most least corrupted political party in India?	Which political party is not corrupt in India?
+0	qqp	How useful has Khan Academy been to you?	How useful are Khan Academy's courses?
+0	qqp	What's it like to be a pizza delivery driver for Domino's Pizza?	I ordered 1 family pizza, 1 medium pizza and 1 vegetarian combo from Dominos. They took 1 hour and 15 minutes to deliver the order and justified it by saying that it is a bulk order. I ended up paying the whole amount. Is this right?
+0	qqp	"What are the important topics in the chapter ""Surface Chemistry"" for CBSE 12th boards?"	How can I do chemistry in just 1 days of breaks b/w exams of CBSE 12th Boards 2016? Some of the chapters well prepared except Organic portion?
+0	qqp	What are the basics of logarithms?	What are logarithms used for?
+0	qqp	Do BBC news APP use webview to load their responsive website?	How do I convert my Wordpress news website to a Android app?
+0	qqp	How can I apply for deloitte off campus interviews in DU?	How do I apply off campus to companies like Deloitte?

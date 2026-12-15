@@ -1,0 +1,13 @@
+{
+  "mappings": [
+    {
+      "request": { "method": "POST", "urlPattern": "/(groq|gemini)/chat/completions" },
+      "response": {
+        "status": 200,
+        "fixedDelayMilliseconds": 300,
+        "headers": { "Content-Type": "application/json" },
+        "body": "{\"id\":\"chatcmpl-fake\",\"object\":\"chat.completion\",\"created\":1765238400,\"model\":\"fake\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"We are open 9 am to 6 pm, Monday to Saturday.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":12,\"total_tokens\":26}}"
+      }
+    }
+  ]
+}
