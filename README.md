@@ -49,6 +49,7 @@ your app --(team key)--> Tollgate
 - [x] 6. Load test and measured results (and two bugs it found)
 - [x] 7. CivicOS running through Tollgate: [case study](docs/civicos-case-study.md)
 - [x] 8. Web console: playground, overview, teams and keys, request history
+- [x] 9. Demo mode and an HTTPS setup for a public server
 
 ## The safety guard: the core idea
 
@@ -141,6 +142,10 @@ Ask something, then ask it again and see `X-Tollgate-Cache` change from `miss` t
 It works on a phone-sized screen, in light and dark, and with the keyboard alone. Filters are kept in the address, so a filtered view can be refreshed, bookmarked or shared. The admin secret stays in the browser tab until you sign out or close it.
 
 The console is a React app in `console/`, built into the gateway's image, so there is nothing extra to run. To work on it, start the stack, then run `npm install` and `npm run dev` in `console/`.
+
+### Put it online
+
+`docker-compose.online.yml` runs Tollgate on a public server with HTTPS and a demo mode. Visitors can use the playground and see the demo's own traffic without signing in. They get 20 questions an hour each, and 80 a day between them may reach a provider. Everything else needs the admin secret. Steps for a small Azure server: [docs/deploy.md](docs/deploy.md). What could go wrong and what stops it: [the design](docs/superpowers/specs/2026-12-20-online-demo-design.md).
 
 ### Demo
 
@@ -334,7 +339,10 @@ mvn -q compile exec:java "-Dexec.args=data/eval/qqp-sample.tsv"
 | PostgreSQL is the source of truth for spend; Redis is the fast copy | If Redis loses this month's counter, it is rebuilt from `usage_events` |
 | Metrics on a separate port, and tags never include the model string a client sent | Metrics name teams, so they stay inside Docker. A free-text tag could create unlimited metric series |
 | The semantic lookup has a time budget and a limit on embeddings in flight | Measured: without them, a busy Ollama made every request 5 to 17 times slower. Skipping the lookup costs a possible hit; waiting costs every request |
-| The warm-up call has its own long timeout | Loading the model takes seconds. Requests get 250 ms |
+| Loading the embedding model happens in the background, with its own long timeout | Loading takes seconds and requests get 250 ms. Ollama unloads an idle model after 5 minutes, and a request that gives up cancels the loading, so similar questions stopped being recognised until a restart |
+| The demo's limits fail closed; a team key's fail open | Anyone can reach the demo, so it must not run uncounted. A team's app must not stop because Redis did |
+| Each visit to the demo has its own memory | With a shared one, the second visitor found every example already remembered and never saw the details check. It also means no one sees an answer a stranger's question produced |
+| A visitor sends a question, not a request | The gateway writes the model, the instructions and the length, so the demo can't be used as a free AI service |
 | Vector search forces a fresh plan and turns off full-table scans | Measured: otherwise PostgreSQL skipped the HNSW index, taking 20 to 750 ms per search instead of about 1 ms |
 | A client can ask for exact matches only (`X-Tollgate-Cache: exact`) | Measured on CivicOS: for classification, a near-match can mean a wrong category (2 of 12 semantic answers). Exact repeats were never wrong. No embedding is made, which also saves the embedding service |
 | Embeddings can come from a different Ollama (`EMBEDDING_URL`) than chat | Measured on a 6 GB GPU: one Ollama swaps the two models, and each embedding then takes seconds |
@@ -346,7 +354,8 @@ mvn -q compile exec:java "-Dexec.args=data/eval/qqp-sample.tsv"
 
 ## Known limits
 
-- Wrong admin secrets are not rate limited, and there is one secret rather than user accounts. Docker publishes the gateway on this computer only; fix both before putting it on the internet.
+- There is one admin secret rather than user accounts. After 10 wrong ones from an address, that address is refused for 15 minutes.
+- The online demo's limits count addresses. People behind one shared address, such as a college network, share a limit, and someone with many addresses gets more. The daily total still holds.
 - Requests from before the console was added show no savings, because the saving wasn't recorded then.
 - The names check is still the guard's most expensive part on real questions: a name mentioned in only one of two same-meaning questions ("in India") blocks the match.
 - The names check only finds names after a sentence's first word, so "Paris is..." vs "London is..." isn't caught.
@@ -354,7 +363,6 @@ mvn -q compile exec:java "-Dexec.args=data/eval/qqp-sample.tsv"
 - `nomic-embed-text` is weak on romanized Hindi (Hinglish): unrelated Hinglish sentences score about 0.92 against each other. On CivicOS this gave 2 wrong semantic answers in 12. A multilingual embedding model may do better; not yet measured.
 - A provider that answers an invalid key with 400 (Gemini does) is treated as the client's error.
 - If a provider fails partway through a stream, the client gets a cut-off answer.
-- Expired semantic cache rows are ignored but not yet deleted.
 - The budget is a soft limit: it is checked before each request, so requests already in flight can take a team slightly over.
 - If Kafka is down for more than 30 seconds, usage events are logged and dropped (the dashboard counts them). Requests still work.
 - When Redis loses a spend counter, it is rebuilt from PostgreSQL, but events still waiting in Kafka at that moment are not counted.
