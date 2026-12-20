@@ -2,6 +2,10 @@
 
 An LLM gateway in Java. Apps send OpenAI-format requests to Tollgate with a team key. Tollgate answers from its cache when it safely can, and otherwise tries AI providers in order until one answers.
 
+It comes with a web console, where you can ask a question and see the road it took:
+
+![The playground: "What is the capital of Austria?" was 100% similar to an earlier question about Australia, but the names differ, so Groq gave a fresh answer](docs/images/console-playground.png)
+
 What happens to one request:
 
 ```mermaid
@@ -44,6 +48,7 @@ your app --(team key)--> Tollgate
 - [x] 5. Usage pipeline (Kafka into PostgreSQL), metrics and a Grafana dashboard
 - [x] 6. Load test and measured results (and two bugs it found)
 - [x] 7. CivicOS running through Tollgate: [case study](docs/civicos-case-study.md)
+- [x] 8. Web console: playground, overview, teams and keys, request history
 
 ## The safety guard: the core idea
 
@@ -108,17 +113,34 @@ ollama pull qwen2.5-coder
 docker compose up --build
 ```
 
-4. In a second PowerShell window, create a team key (use your `ADMIN_SECRET`):
+4. Open http://localhost:8080 and sign in with your `ADMIN_SECRET`. The playground has four questions to try in order, and **Teams and keys** makes a key for your app.
+
+Or do it all from a terminal. Create a team key (use your `ADMIN_SECRET`):
 
 ```powershell
 $key = (Invoke-RestMethod http://localhost:8080/admin/keys -Method Post -Headers @{Authorization="Bearer YOUR_ADMIN_SECRET"} -ContentType application/json -Body '{"team":"support"}').key
 ```
 
-5. Ask something, then ask it again and see `X-Tollgate-Cache` change from `miss` to `exact`:
+Ask something, then ask it again and see `X-Tollgate-Cache` change from `miss` to `exact`:
 
 ```powershell
 (Invoke-WebRequest http://localhost:8080/v1/chat/completions -Method Post -UseBasicParsing -Headers @{Authorization="Bearer $key"} -ContentType application/json -Body '{"model":"fast","messages":[{"role":"user","content":"Refund order 4812"}]}').Headers
 ```
+
+### The console
+
+| Screen | What it's for |
+|---|---|
+| Playground | Ask a question and see each stop it made: memory, the details check, each provider, and what it cost |
+| Overview | Questions over time, how many memory answered, money saved, and which providers are working |
+| Teams and keys | Create and turn off keys, change a team's budget, see who spent what |
+| Requests | What happened to each request, with filters. Questions and answers are never stored here |
+
+![The overview: totals, questions over time and providers](docs/images/console-overview.png)
+
+It works on a phone-sized screen, in light and dark, and with the keyboard alone. The admin secret stays in the browser tab until you sign out or close it.
+
+The console is a React app in `console/`, built into the gateway's image, so there is nothing extra to run. To work on it, start the stack, then run `npm install` and `npm run dev` in `console/`.
 
 ### Demo
 
@@ -149,8 +171,26 @@ Aliases live in `src/main/resources/application.yml`. Provider model names chang
 | `X-Tollgate-Provider`, `X-Tollgate-Model` | Who answered |
 | `X-Tollgate-Cost-Usd` | What the answer cost, e.g. `0.000011`. Cached answers cost `0.000000` |
 | `X-Tollgate-Request-Id` | The id of this request's usage record, to trace it from your logs |
+| `X-Tollgate-Similarity` | How close the earlier question was, e.g. `0.991`. Only for `semantic` and `guard` |
+| `X-Tollgate-Guard` | What differed, for `guard`: for example `numbers` or `names` |
+| `X-Tollgate-Failed-Providers` | Providers passed over before the answer, and why, e.g. `groq:rate_limited` |
 
 Send `X-Tollgate-Cache: off` to bypass the cache, or `X-Tollgate-Cache: exact` to use exact matches only. Exact-only is for tasks where a near-match can be wrong, such as classification: measured on CivicOS, 2 of 12 semantic answers were wrong (see the case study).
+
+### Admin API
+
+Everything the console shows comes from these, so scripts can use them too. All need `Authorization: Bearer YOUR_ADMIN_SECRET`.
+
+| Request | What it does |
+|---|---|
+| `GET /admin/keys` | Lists keys by their last characters. The full key is only ever shown when it is created |
+| `POST /admin/keys`, `DELETE /admin/keys/{id}` | Creates a key, turns one off |
+| `GET /admin/teams` | Each team's requests, spend, budget and working keys this month |
+| `PUT /admin/teams/{team}/budget` | Sets a monthly budget |
+| `GET /admin/overview?hours=24&team=&zone=` | Totals, traffic per hour (or per day above 48 hours) and provider health |
+| `GET /admin/requests?team=&cache=&provider=&failed=&limit=&before=` | Past requests, newest first |
+
+`GET /v1/models` needs a team key instead, and lists the model names you can send.
 
 ### Limits and budgets
 
@@ -186,6 +226,8 @@ Needs Java 25 and Docker. The tests start a real PostgreSQL, Redis and Kafka, an
 ```powershell
 mvn test
 ```
+
+The console's tests need Node 24. Run `npm install` once, then `npm test`, in `console/`.
 
 ## Real use: CivicOS
 
@@ -296,10 +338,16 @@ mvn -q compile exec:java "-Dexec.args=data/eval/qqp-sample.tsv"
 | Vector search forces a fresh plan and turns off full-table scans | Measured: otherwise PostgreSQL skipped the HNSW index, taking 20 to 750 ms per search instead of about 1 ms |
 | A client can ask for exact matches only (`X-Tollgate-Cache: exact`) | Measured on CivicOS: for classification, a near-match can mean a wrong category (2 of 12 semantic answers). Exact repeats were never wrong. No embedding is made, which also saves the embedding service |
 | Embeddings can come from a different Ollama (`EMBEDDING_URL`) than chat | Measured on a 6 GB GPU: one Ollama swaps the two models, and each embedding then takes seconds |
+| The console is served by the gateway itself | One address and one container, no cross-site requests to allow, and nothing extra to start |
+| The admin secret is kept per browser tab, under a strict content security policy | Only the gateway's own scripts can run on the page, so nothing injected can read it. Closing the tab forgets it |
+| Savings are what the first provider would have charged for the same answer | It is the one that would have been asked. Shown as an estimate |
+| PostgreSQL gets the start time of each hour or day, not the time zone's name | Found in the browser: Chrome in India says `Asia/Calcutta`, which Java knows and the PostgreSQL image doesn't, so the overview failed |
 | The load test uses a fake provider at a fixed 300 ms and an open arrival rate | Real providers' latency varies too much to measure Tollgate's own cost. A fixed rate keeps sending when the gateway slows down, as real users do |
 
 ## Known limits
 
+- Wrong admin secrets are not rate limited, and there is one secret rather than user accounts. Docker publishes the gateway on this computer only; fix both before putting it on the internet.
+- Requests from before the console was added show no savings, because the saving wasn't recorded then.
 - The names check is still the guard's most expensive part on real questions: a name mentioned in only one of two same-meaning questions ("in India") blocks the match.
 - The names check only finds names after a sentence's first word, so "Paris is..." vs "London is..." isn't caught.
 - Meaning changed by an ordinary word ("upgrade" vs "downgrade") isn't caught.
