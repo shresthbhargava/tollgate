@@ -194,6 +194,24 @@ class UsageTest extends IntegrationTest {
     }
 
     @Test
+    void cachedAnswerIsServedEvenWhenItsSavingCannotBeWorkedOut() throws Exception {
+        String key = createKey(team("support"));
+        chatWithCache(key, request("solo", "What are your hours?"));
+        String stored = await().atMost(Duration.ofSeconds(5)).until(() -> redisTemplate.keys("tg:exact:*"),
+                keys -> keys.size() == 1).iterator().next();
+        // So many tokens that their price doesn't fit in a long.
+        redisTemplate.opsForValue().set(stored, completion("an answer", "stop")
+                .replace("\"completion_tokens\":3", "\"completion_tokens\":" + Long.MAX_VALUE));
+
+        HttpResponse<String> response = chatWithCache(key, request("solo", "What are your hours?"));
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).contains("an answer");
+        assertThat(row(requestId(response))).containsEntry("status", 200).containsEntry("error_type", null)
+                .containsEntry("cache", "exact").containsEntry("saved_micros", 0L);
+    }
+
+    @Test
     void eventQueuedByAnOlderVersionIsStillStored() throws Exception {
         String id = UUID.randomUUID().toString();
 

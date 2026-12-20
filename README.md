@@ -187,7 +187,7 @@ Everything the console shows comes from these, so scripts can use them too. All 
 | `POST /admin/keys`, `DELETE /admin/keys/{id}` | Creates a key, turns one off |
 | `GET /admin/teams` | Each team's requests, spend, budget and working keys this month |
 | `PUT /admin/teams/{team}/budget` | Sets a monthly budget |
-| `GET /admin/overview?hours=24&team=&zone=` | Totals, traffic per hour (or per day above 48 hours) and provider health |
+| `GET /admin/overview?hours=24&team=&zone=` | Totals, traffic per hour and provider health. Above 48, `hours` must be whole days (like 168) and traffic is per day |
 | `GET /admin/requests?team=&cache=&provider=&failed=&limit=&before=` | Past requests, newest first |
 
 `GET /v1/models` needs a team key instead, and lists the model names you can send.

@@ -116,7 +116,7 @@ class ChatController {
         explain(response, lookup);
         if (lookup.hit()) {
             writeCached(response, lookup.cachedAnswer());
-            // After the answer is written, so working it out doesn't delay the client.
+            // After the answer is sent, so working it out doesn't delay the client.
             log.saved(wouldHaveCost(targets.getFirst(), lookup.cachedAnswer()));
             return;
         }
@@ -157,12 +157,13 @@ class ChatController {
 
     /**
      * What a cached answer would have cost: its own token counts at the price of the route's first
-     * provider, the one that would normally have answered. Unknown counts as no saving.
+     * provider, the one that would normally have answered. Unknown counts as no saving: the client
+     * already has its answer, so this must never fail the request.
      */
     private long wouldHaveCost(Target target, String cachedAnswer) {
         try {
             return Usage.from(json.readTree(cachedAnswer)).map(used -> prices.costMicros(target, used)).orElse(0L);
-        } catch (JacksonException e) {
+        } catch (JacksonException | ArithmeticException e) {
             return 0;
         }
     }
@@ -229,6 +230,7 @@ class ChatController {
         response.setHeader(COST_HEADER, Money.header(0));
         response.setContentLength(bytes.length);
         response.getOutputStream().write(bytes);
+        response.flushBuffer();
     }
 
     private static byte[] readBody(HttpServletRequest request) throws IOException {

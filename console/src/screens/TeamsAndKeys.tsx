@@ -134,20 +134,30 @@ function KeyList({ keys, onTurnOff }: { keys: Key[]; onTurnOff: (key: Key) => vo
 }
 
 function NewKeyNotice({ created, onDone }: { created: NewKey; onDone: () => void }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'yes' | 'failed' | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   // It appears above the list, so bring the person to it.
   useEffect(() => heading.current?.focus(), []);
+  const copy = async () => {
+    try {
+      // Browsers offer this only on https and localhost, and may still refuse.
+      await navigator.clipboard.writeText(created.key);
+      setCopied('yes');
+    } catch {
+      setCopied('failed');
+    }
+  };
   return (
     <section aria-labelledby="new-key" className="grid gap-3 rounded-lg border-2 border-action bg-surface p-5">
       <h2 id="new-key" ref={heading} tabIndex={-1} className="outline-none">Copy the new key for {created.team} now</h2>
       <p>Tollgate keeps only a fingerprint of it, so this is the one time it can be shown.</p>
       <div className="flex flex-wrap gap-3">
         <code className="min-w-0 flex-1 basis-72 rounded-md bg-page px-3 py-2 break-all select-all">{created.key}</code>
-        <Button onClick={() => void navigator.clipboard.writeText(created.key).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy'}</Button>
+        <Button onClick={() => void copy()}>{copied === 'yes' ? 'Copied' : 'Copy'}</Button>
         <Button look="primary" onClick={onDone}>I’ve saved it</Button>
       </div>
-      <div role="status" className="sr-only">{copied && 'Key copied'}</div>
+      <div role="status" className="sr-only">{copied === 'yes' && 'Key copied'}</div>
+      {copied === 'failed' && <Problem message="The browser didn’t allow copying. Select the key above and copy it yourself." />}
       <p className="text-sm text-muted">Apps use it with the address <code className="select-all">{window.location.origin}/v1</code></p>
     </section>
   );

@@ -199,6 +199,7 @@ class ConsoleApiTest extends IntegrationTest {
     @ParameterizedTest
     @ValueSource(strings = {
             "/admin/overview?hours=0", "/admin/overview?hours=721", "/admin/overview?hours=abc",
+            "/admin/overview?hours=49",
             "/admin/overview?zone=Mars/Olympus", "/admin/overview?zone=%2B05:30",
             "/admin/requests?limit=0", "/admin/requests?limit=201", "/admin/requests?cache=sometimes",
             "/admin/requests?before=yesterday", "/admin/requests?before=2026-12-20T10:00:00Z_nope"})

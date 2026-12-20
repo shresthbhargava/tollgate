@@ -8,5 +8,5 @@ export default defineConfig({
   build: { assetsInlineLimit: 0 },
   // "npm run dev" serves the screens and passes API calls to a running gateway.
   server: { proxy: { '/admin': 'http://localhost:8080', '/v1': 'http://localhost:8080' } },
-  test: { include: ['src/**/*.test.ts'] },
+  test: { include: ['src/**/*.test.{ts,tsx}'] },
 });

@@ -19,17 +19,21 @@ function halfway(highest: number): number {
 }
 
 export function TrafficChart({ slots, daily }: { slots: Slot[]; daily: boolean }) {
-  const [active, setActive] = useState<number | null>(null);
+  // The start of the marked slot and not its position, which shifts when a new hour begins.
+  const [marked, setMarked] = useState<string | null>(null);
   const [asTable, setAsTable] = useState(false);
   const half = halfway(Math.max(...slots.map(total)));
   const every = slots.length <= 8 ? 1 : slots.length <= 24 ? 4 : 5;
 
   const label = (slot: Slot) => new Date(slot.start).toLocaleString(undefined,
     daily ? { day: 'numeric', month: 'short' } : { hour: '2-digit', minute: '2-digit' });
-  const shown = active === null ? undefined : slots[active];
+  const active = slots.findIndex((slot) => slot.start === marked);
+  const shown = slots[active];
 
-  const move = (step: number) => setActive((before) =>
-    Math.min(slots.length - 1, Math.max(0, before === null ? (step > 0 ? 0 : slots.length - 1) : before + step)));
+  const move = (step: number) => {
+    const next = active === -1 ? (step > 0 ? 0 : slots.length - 1) : active + step;
+    setMarked(slots[Math.min(slots.length - 1, Math.max(0, next))]?.start ?? null);
+  };
 
   return (
     <div>
@@ -71,7 +75,7 @@ export function TrafficChart({ slots, daily }: { slots: Slot[]; daily: boolean }
           </div>
           <div className="relative h-52" tabIndex={0} role="group"
             aria-label={`Chart of ${count(slots.reduce((sum, slot) => sum + total(slot), 0), 'question')} over time. Left and right arrow keys read each bar.`}
-            onMouseLeave={() => setActive(null)} onBlur={() => setActive(null)}
+            onMouseLeave={() => setMarked(null)} onBlur={() => setMarked(null)}
             onKeyDown={(event) => {
               if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
               event.preventDefault();
@@ -80,7 +84,7 @@ export function TrafficChart({ slots, daily }: { slots: Slot[]; daily: boolean }
             {[0, 50, 100].map((top) => <div key={top} className="absolute inset-x-0 border-t border-line" style={{ top: `${top}%` }} />)}
             <div aria-hidden className="absolute inset-0 flex">
               {slots.map((slot, i) => (
-                <div key={slot.start} onMouseEnter={() => setActive(i)}
+                <div key={slot.start} onMouseEnter={() => setMarked(slot.start)}
                   className={`flex flex-1 items-end justify-center px-px ${i === active ? 'bg-ink/8' : ''}`}>
                   <div className="flex w-full max-w-6 flex-col-reverse gap-0.5" style={{ height: `${(total(slot) / (half * 2)) * 100}%` }}>
                     {SERIES.filter(({ key }) => slot[key] > 0).map(({ key, fill }) => (
@@ -90,7 +94,7 @@ export function TrafficChart({ slots, daily }: { slots: Slot[]; daily: boolean }
                 </div>
               ))}
             </div>
-            {shown && active !== null && (
+            {shown && (
               <div aria-hidden className="pointer-events-none absolute bottom-full z-10 mb-1 w-max rounded-md border border-line bg-surface px-3 py-2 text-sm shadow-md"
                 style={active < slots.length / 2
                   ? { left: `${(active / slots.length) * 100}%` }

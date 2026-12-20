@@ -36,8 +36,6 @@ export function App() {
     setSignedIn(false);
     setExpired(true);
   }), []);
-  // Kept here so the answers survive a look at another screen. They are gone after signing out.
-  const [asked, setAsked] = useState<Asked[]>([]);
   const screen = useScreen();
 
   useEffect(() => {
@@ -50,10 +48,15 @@ export function App() {
 
   const signOut = async () => {
     await client.signOut();
-    setAsked([]);
     setSignedIn(false);
   };
+  return <Console client={client} screen={screen} onSignOut={() => void signOut()} />;
+}
 
+/** Everything behind the sign-in. It goes away when the session ends, and the answers go with it. */
+function Console({ client, screen, onSignOut }: { client: Client; screen: Screen; onSignOut: () => void }) {
+  // Kept here so the answers survive a look at another screen.
+  const [asked, setAsked] = useState<Asked[]>([]);
   return (
     <>
       <a href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus(); }}
@@ -76,7 +79,7 @@ export function App() {
               ))}
             </ul>
           </nav>
-          <button type="button" onClick={() => void signOut()}
+          <button type="button" onClick={onSignOut}
             className="ml-auto min-h-10 rounded-md px-3 pt-0.5 font-semibold hover:bg-white/15">Sign out</button>
         </div>
       </header>

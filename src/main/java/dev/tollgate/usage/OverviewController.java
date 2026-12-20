@@ -78,7 +78,10 @@ class OverviewController {
         this.breakers = breakers;
     }
 
-    /** @param zone the viewer's time zone, so a day starts at their midnight */
+    /**
+     * @param hours how many hours back, the current one included. Above 48 it counts whole days, today included.
+     * @param zone  the viewer's time zone, so a day starts at their midnight
+     */
     @GetMapping("/admin/overview")
     Overview overview(@RequestHeader(name = HttpHeaders.AUTHORIZATION, required = false) String authorization,
                       @RequestParam(defaultValue = "24") int hours,
@@ -88,12 +91,15 @@ class OverviewController {
         if (hours < 1 || hours > MAX_HOURS) {
             throw ApiException.badRequest("'hours' must be between 1 and " + MAX_HOURS);
         }
+        ChronoUnit unit = hours <= MAX_HOURLY ? ChronoUnit.HOURS : ChronoUnit.DAYS;
+        if (unit == ChronoUnit.DAYS && hours % 24 != 0) {
+            throw ApiException.badRequest("'hours' above " + MAX_HOURLY + " must be whole days, like 72 or 168");
+        }
         if (!ZoneId.getAvailableZoneIds().contains(zone)) {
             throw ApiException.badRequest("'zone' must be a time zone name like Asia/Kolkata");
         }
 
-        ChronoUnit unit = hours <= MAX_HOURLY ? ChronoUnit.HOURS : ChronoUnit.DAYS;
-        List<Instant> starts = slotStarts(unit, unit == ChronoUnit.HOURS ? hours : Math.ceilDiv(hours, 24), ZoneId.of(zone));
+        List<Instant> starts = slotStarts(unit, unit == ChronoUnit.HOURS ? hours : hours / 24, ZoneId.of(zone));
         String filter = StringUtils.hasText(team) ? team : null;
         OffsetDateTime from = starts.getFirst().atOffset(ZoneOffset.UTC);
         return new Overview(hours, totals(from, filter), traffic(from, filter, starts),
