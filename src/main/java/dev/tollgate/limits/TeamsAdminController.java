@@ -13,9 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
-@RequestMapping("/admin/teams/{team}")
+@RequestMapping("/admin/teams")
 class TeamsAdminController {
 
     record BudgetRequest(BigDecimal monthlyUsd) {
@@ -29,7 +30,14 @@ class TeamsAdminController {
         this.admin = admin;
     }
 
-    @PutMapping("/budget")
+    @GetMapping
+    List<SpendControl.ListedTeam> list(
+            @RequestHeader(name = HttpHeaders.AUTHORIZATION, required = false) String authorization) {
+        admin.require(authorization);
+        return spend.teams();
+    }
+
+    @PutMapping("/{team}/budget")
     SpendControl.TeamUsage setBudget(
             @RequestHeader(name = HttpHeaders.AUTHORIZATION, required = false) String authorization,
             @PathVariable String team, @RequestBody BudgetRequest request) {
@@ -42,7 +50,7 @@ class TeamsAdminController {
         return spend.usage(team);
     }
 
-    @GetMapping("/usage")
+    @GetMapping("/{team}/usage")
     SpendControl.TeamUsage usage(
             @RequestHeader(name = HttpHeaders.AUTHORIZATION, required = false) String authorization,
             @PathVariable String team) {

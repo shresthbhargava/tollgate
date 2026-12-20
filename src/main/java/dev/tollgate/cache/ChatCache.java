@@ -42,9 +42,15 @@ public class ChatCache {
         }
     }
 
-    /** What the lookup found, plus what's needed to store the answer afterwards. */
+    /**
+     * What the lookup found, plus what's needed to store the answer afterwards.
+     *
+     * @param similarity how close the nearest earlier question was; null unless it passed the threshold
+     * @param refusedBy  the guard checks that refused that question; empty if none did
+     */
     public record Lookup(Status status, String cachedAnswer, String team, String exactKey,
-                         String contextHash, String prompt, float[] embedding) {
+                         String contextHash, String prompt, float[] embedding,
+                         Double similarity, List<GuardCheck> refusedBy) {
 
         public boolean hit() {
             return status == Status.EXACT || status == Status.SEMANTIC;
@@ -55,7 +61,16 @@ public class ChatCache {
         }
 
         static Lookup skip() {
-            return new Lookup(Status.SKIP, null, null, null, null, null, null);
+            return new Lookup(Status.SKIP, null, null, null, null, null, null, null, List.of());
+        }
+
+        static Lookup exact(String answer, String team, String exactKey) {
+            return new Lookup(Status.EXACT, answer, team, exactKey, null, null, null, null, List.of());
+        }
+
+        /** A miss with no embedding, so the answer is stored for exact repeats only. */
+        static Lookup missWithoutEmbedding(String team, String exactKey) {
+            return new Lookup(Status.MISS, null, team, exactKey, null, null, null, null, List.of());
         }
     }
 
@@ -102,19 +117,19 @@ public class ChatCache {
         String exactKey = fingerprint.exactKey(team, body);
         Optional<String> exactAnswer = safely(() -> exact.get(exactKey), Optional.empty());
         if (exactAnswer.isPresent()) {
-            return new Lookup(Status.EXACT, exactAnswer.get(), team, exactKey, null, null, null);
+            return Lookup.exact(exactAnswer.get(), team, exactKey);
         }
         if ("exact".equalsIgnoreCase(cacheHeader)) {
             // The client wants exact matches only: for tasks where a near-match can be wrong, such as
             // classification (measured on CivicOS). No embedding is made, so nothing semantic is stored.
-            return new Lookup(Status.MISS, null, team, exactKey, null, null, null);
+            return Lookup.missWithoutEmbedding(team, exactKey);
         }
 
         Optional<String> prompt = RequestFingerprint.lastUserMessage(body);
         Optional<float[]> embedding = prompt.flatMap(this::embedWithinBudget)
                 .filter(vector -> vector.length == SemanticCache.DIMENSIONS);
         if (prompt.isEmpty() || embedding.isEmpty()) {
-            return new Lookup(Status.MISS, null, team, exactKey, null, null, null);
+            return Lookup.missWithoutEmbedding(team, exactKey);
         }
 
         String context = fingerprint.contextHash(body);
@@ -123,18 +138,20 @@ public class ChatCache {
                 Optional.<SemanticCache.Candidate>empty())
                 .filter(c -> c.similarity() >= settings.threshold());
         if (candidate.isEmpty()) {
-            return new Lookup(Status.MISS, null, team, exactKey, context, prompt.get(), embedding.get());
+            return new Lookup(Status.MISS, null, team, exactKey, context, prompt.get(), embedding.get(),
+                    null, List.of());
         }
 
         List<GuardCheck> differences = guard.differences(prompt.get(), candidate.get().prompt());
         if (differences.isEmpty()) {
             return new Lookup(Status.SEMANTIC, candidate.get().response(), team, exactKey, context,
-                    prompt.get(), embedding.get());
+                    prompt.get(), embedding.get(), candidate.get().similarity(), List.of());
         }
         // Questions aren't logged: they may hold personal data.
         log.info("Safety guard refused a match (similarity {}): {}",
                 String.format("%.3f", candidate.get().similarity()), differences);
-        return new Lookup(Status.GUARD, null, team, exactKey, context, prompt.get(), embedding.get());
+        return new Lookup(Status.GUARD, null, team, exactKey, context, prompt.get(), embedding.get(),
+                candidate.get().similarity(), differences);
     }
 
     /**

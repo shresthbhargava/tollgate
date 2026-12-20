@@ -110,6 +110,17 @@
 
     <build>
         <finalName>tollgate</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <!-- The built console ("npm run build" in console/). Maven skips it when it isn't there, so
+                     the Java build and its tests don't need Node. -->
+                <directory>console/dist</directory>
+                <targetPath>static</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <!-- Tests do not go through main(), so set UTC for them here. -->

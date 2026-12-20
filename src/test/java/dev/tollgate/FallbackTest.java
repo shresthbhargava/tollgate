@@ -123,4 +123,17 @@ class FallbackTest extends IntegrationTest {
         // Busy is not broken: Groq is still tried every time.
         groq.verify(5, postRequestedFor(urlEqualTo(GROQ_PATH)));
     }
+
+    @Test
+    void answerSaysWhichProvidersFailedFirst() throws Exception {
+        groq.stubFor(post(GROQ_PATH).willReturn(serverError()));
+
+        HttpResponse<String> fromGemini = chat(key, request("fast", "hi"));
+        assertThat(fromGemini.headers().firstValue("X-Tollgate-Failed-Providers")).contains("groq:failed");
+
+        gemini.stubFor(post(GEMINI_PATH).willReturn(serverError()));
+        HttpResponse<String> noAnswer = chat(key, request("fast", "hi"));
+        assertThat(noAnswer.statusCode()).isEqualTo(502);
+        assertThat(noAnswer.headers().firstValue("X-Tollgate-Failed-Providers")).contains("groq:failed,gemini:failed");
+    }
 }

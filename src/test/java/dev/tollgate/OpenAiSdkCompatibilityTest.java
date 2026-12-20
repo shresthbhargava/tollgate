@@ -4,6 +4,7 @@ import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.models.chat.completions.ChatCompletion;
 import com.openai.models.chat.completions.ChatCompletionCreateParams;
+import com.openai.models.models.Model;
 import org.junit.jupiter.api.Test;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
@@ -28,5 +29,16 @@ class OpenAiSdkCompatibilityTest extends IntegrationTest {
                 .build());
 
         assertThat(answer.choices().getFirst().message().content()).contains("Hello from Groq");
+    }
+
+    @Test
+    void officialOpenAiClientListsTheModelsItCanAskFor() throws Exception {
+        OpenAIClient client = OpenAIOkHttpClient.builder()
+                .apiKey(createKey("sdk"))
+                .baseUrl("http://localhost:" + port + "/v1")
+                .build();
+
+        assertThat(client.models().list().data()).extracting(Model::id).contains("fast", "solo");
+        assertThat(send("GET", "/v1/models", null, null).statusCode()).isEqualTo(401);
     }
 }

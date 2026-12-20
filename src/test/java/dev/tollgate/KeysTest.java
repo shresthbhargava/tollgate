@@ -1,14 +1,20 @@
 package dev.tollgate;
 
+import dev.tollgate.util.Hashing;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.UUID;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 class KeysTest extends IntegrationTest {
 
@@ -45,5 +51,67 @@ class KeysTest extends IntegrationTest {
     void adminApiNeedsTheAdminSecret() throws Exception {
         assertThat(send("POST", "/admin/keys", "nope", "{\"team\":\"x\"}").statusCode()).isEqualTo(401);
         assertThat(send("POST", "/admin/keys", null, "{\"team\":\"x\"}").statusCode()).isEqualTo(401);
+    }
+
+    private JsonNode listed(String id) throws Exception {
+        HttpResponse<String> response = send("GET", "/admin/keys", "test-admin", null);
+        assertThat(response.statusCode()).isEqualTo(200);
+        for (JsonNode key : JsonMapper.builder().build().readTree(response.body())) {
+            if (key.get("id").asString().equals(id)) {
+                return key;
+            }
+        }
+        throw new AssertionError("Key " + id + " is not listed");
+    }
+
+    @Test
+    void listedKeyCanBeRecognisedButNotUsed() throws Exception {
+        String team = team("search");
+        HttpResponse<String> created = send("POST", "/admin/keys", "test-admin",
+                "{\"team\":\"" + team + "\",\"rateLimitPerMinute\":7}");
+        String key = field(created.body(), "key");
+
+        JsonNode listed = listed(field(created.body(), "id"));
+
+        assertThat(listed.get("team").asString()).isEqualTo(team);
+        assertThat(listed.get("hint").asString()).hasSize(4).isEqualTo(key.substring(key.length() - 4));
+        assertThat(listed.get("rateLimitPerMinute").intValue()).isEqualTo(7);
+        assertThat(listed.get("defaultRateLimit").booleanValue()).isFalse();
+        assertThat(listed.get("revokedAt").isNull()).isTrue();
+        assertThat(listed.get("lastUsedAt").isNull()).isTrue();
+        assertThat(listed.toString()).doesNotContain(key).doesNotContain(Hashing.sha256Hex(key));
+    }
+
+    @Test
+    void turnedOffKeyStaysListed() throws Exception {
+        String id = field(send("POST", "/admin/keys", "test-admin", "{\"team\":\"search\"}").body(), "id");
+        send("DELETE", "/admin/keys/" + id, "test-admin", null);
+
+        JsonNode listed = listed(id);
+
+        assertThat(listed.get("revokedAt").isNull()).isFalse();
+        // No limit of its own, so the list shows the one that applies.
+        assertThat(listed.get("rateLimitPerMinute").intValue()).isEqualTo(10000);
+        assertThat(listed.get("defaultRateLimit").booleanValue()).isTrue();
+    }
+
+    @Test
+    void keyMadeBeforeHintsExistedIsListedWithoutOne() throws Exception {
+        UUID id = UUID.randomUUID();
+        jdbc.sql("insert into api_keys (id, team, key_hash) values (:id, 'old', :hash)")
+                .param("id", id).param("hash", id.toString()).update();
+
+        assertThat(listed(id.toString()).get("hint").isNull()).isTrue();
+    }
+
+    @Test
+    void listShowsWhenAKeyWasLastUsed() throws Exception {
+        groq.stubFor(post(GROQ_PATH).willReturn(okJson(completion("hi", "stop"))));
+        HttpResponse<String> created = send("POST", "/admin/keys", "test-admin", "{\"team\":\"search\"}");
+        chat(field(created.body(), "key"), request("solo", "hi"));
+
+        // The usage row travels through Kafka, so it arrives a moment later.
+        await().atMost(Duration.ofSeconds(20)).untilAsserted(() ->
+                assertThat(listed(field(created.body(), "id")).get("lastUsedAt").isNull()).isFalse());
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
+import java.util.SortedSet;
 import java.util.TreeSet;
 
 /** Turns the model name a client asked for into the list of providers to try, in order. */
@@ -27,6 +28,11 @@ public class Router {
                         "Alias '" + alias + "' uses unknown provider '" + target.provider() + "'");
             }
         }));
+    }
+
+    /** The names clients can ask for, in alphabetical order. */
+    public SortedSet<String> aliases() {
+        return new TreeSet<>(aliases.keySet());
     }
 
     public boolean isAlias(String model) {

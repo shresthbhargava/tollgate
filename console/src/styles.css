@@ -1,0 +1,112 @@
+@import '@fontsource-variable/overpass/wght.css';
+@import 'tailwindcss';
+
+/* Colours carry meaning: "provider", "memory" and "fail" are the three things that can happen to a
+   question. Checked for colour blindness and contrast against both surfaces. */
+:root {
+  color-scheme: light dark;
+  --page: #e9edf1;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #4d5b68;
+  --line: #d0d8e0;
+  --field: #7b8996;
+  --sign: #164b9c;
+  --on-sign: #ffffff;
+  --sign-ink: #164b9c;
+  --danger: #c8372d;
+  --backdrop: rgb(10 16 24 / 0.55);
+  --action: #164b9c;
+  --action-hover: #103a7c;
+  --provider: #1f5fbf;
+  --memory: #0e9384;
+  --fail: #c8372d;
+  --fail-ink: #a82a21;
+  --road: #35414d;
+  --road-line: #f2b705;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #10171f;
+    --surface: #18212c;
+    --ink: #e8edf2;
+    --muted: #a3b1be;
+    --line: #2e3b49;
+    --field: #738394;
+    --sign: #123c7e;
+    --action: #2a66bf;
+    --action-hover: #2158ab;
+    --provider: #4d8fe8;
+    --memory: #17a08c;
+    --fail: #e2584c;
+    --fail-ink: #ff9a90;
+    --road: #3b4a59;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Overpass Variable', system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-sign: var(--sign);
+  --color-on-sign: var(--on-sign);
+  --color-sign-ink: var(--sign-ink);
+  --color-danger: var(--danger);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-provider: var(--provider);
+  --color-memory: var(--memory);
+  --color-fail: var(--fail);
+  --color-fail-ink: var(--fail-ink);
+  --color-road: var(--road);
+}
+
+@layer base {
+  body { @apply bg-page text-ink font-sans leading-normal; }
+  h1 { @apply text-3xl font-bold tracking-tight text-balance; }
+  h2 { @apply text-xl font-bold; }
+  :focus-visible { outline: 3px solid var(--provider); outline-offset: 2px; }
+  header :focus-visible { outline-color: var(--on-sign); }
+  button, select, input[type='checkbox'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  /* Moves a little while it is held down, so a press is felt before its result arrives. */
+  button:active:not(:disabled), nav a:active { transform: translateY(1px); }
+  th { @apply px-3 py-2 text-left text-sm font-semibold text-muted align-bottom; }
+  td { @apply px-3 py-2.5 align-baseline; }
+  th:first-child, td:first-child { @apply pl-5; }
+  th:last-child, td:last-child { @apply pr-5; }
+  dialog::backdrop { background: var(--backdrop); }
+}
+
+/* The road a question took. Each stop draws its own piece, so it reads left to right, or top to
+   bottom on a narrow screen. */
+@layer components {
+  .stop { @apply relative flex-1 pl-12 pb-5 sm:pl-0 sm:pt-11 sm:pb-0 sm:pr-4; }
+  .stop::before {
+    content: '';
+    /* One pixel over the next piece, so no gap shows between them. */
+    @apply absolute left-0 top-0 h-[calc(100%+1px)] w-8 sm:h-8 sm:w-[calc(100%+1px)];
+    background: linear-gradient(var(--road-line) 55%, transparent 0) 50% 0 / 2px 18px repeat-y, var(--road);
+  }
+  .stop:first-child::before { @apply rounded-t-2xl sm:rounded-tr-none sm:rounded-bl-2xl; }
+  .stop:last-child::before { @apply rounded-b-2xl sm:rounded-bl-none sm:rounded-tr-2xl; }
+  .stop-mark { @apply absolute left-1 top-1 grid size-6 place-items-center rounded-full text-white; }
+  @media (width >= 40rem) {
+    .stop::before {
+      background: linear-gradient(90deg, var(--road-line) 55%, transparent 0) 0 50% / 18px 2px repeat-x, var(--road);
+    }
+  }
+  /* A part of the road that was never driven. */
+  .stop.unused::before { background: var(--line); }
+  @media (prefers-reduced-motion: no-preference) {
+    .stop { animation: arrive 260ms ease-out backwards; }
+  }
+}
+/* Waits a moment, so a fast answer doesn't make the word flash. */
+.loading { animation: appear 1ms 300ms backwards; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateX(-10px); } }
