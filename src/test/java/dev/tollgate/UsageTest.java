@@ -182,4 +182,24 @@ class UsageTest extends IntegrationTest {
                  "promptTokens":5,"completionTokens":3,"tokensEstimated":false,"costMicros":11,
                  "latencyMs":40,"streamed":false,"failedProviders":[]}""".formatted(id, team);
     }
+
+    @Test
+    void cachedAnswerRecordsWhatItWouldHaveCost() throws Exception {
+        String key = createKey(team("support"));
+        Map<String, Object> first = row(requestId(chatWithCache(key, request("solo", "What are your hours?"))));
+        Map<String, Object> second = row(requestId(chatWithCache(key, request("solo", "What are your hours?"))));
+
+        assertThat(first).containsEntry("cost_micros", 11L).containsEntry("saved_micros", 0L);
+        assertThat(second).containsEntry("cost_micros", 0L).containsEntry("saved_micros", 11L);
+    }
+
+    @Test
+    void eventQueuedByAnOlderVersionIsStillStored() throws Exception {
+        String id = UUID.randomUUID().toString();
+
+        // event() has no "savedMicros", like events waiting in Kafka while the gateway is upgraded.
+        kafkaTemplate.send(TOPIC, "old", event(id, team("old"))).get();
+
+        assertThat(row(id)).containsEntry("cost_micros", 11L).containsEntry("saved_micros", 0L);
+    }
 }

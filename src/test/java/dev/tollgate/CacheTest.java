@@ -200,4 +200,31 @@ class CacheTest extends IntegrationTest {
         assertThat(first.statusCode()).isEqualTo(200);
         assertThat(cacheStatus(second)).isEqualTo("exact");
     }
+
+    @Test
+    void semanticAnswerSaysHowCloseTheMatchWas() throws Exception {
+        embeds("How do I reset my password?", 0, 0.0);
+        embeds("I forgot my password, how can I reset it?", 0, 0.1);
+
+        HttpResponse<String> first = chatWithCache(key, request("fast", "How do I reset my password?"));
+        HttpResponse<String> second = chatWithCache(key, request("fast", "I forgot my password, how can I reset it?"));
+
+        assertThat(second.headers().firstValue("X-Tollgate-Similarity")).contains("0.995");
+        assertThat(second.headers().firstValue("X-Tollgate-Guard")).isEmpty();
+        // Nothing similar was found for the first question, so there is nothing to explain.
+        assertThat(first.headers().firstValue("X-Tollgate-Similarity")).isEmpty();
+        assertThat(first.headers().firstValue("X-Tollgate-Guard")).isEmpty();
+    }
+
+    @Test
+    void refusedMatchSaysWhichDetailsDiffered() throws Exception {
+        embeds("Refund order 4812", 0, 0.0);
+        embeds("Refund order 4813", 0, 0.0);
+
+        chatWithCache(key, request("fast", "Refund order 4812"));
+        HttpResponse<String> second = chatWithCache(key, request("fast", "Refund order 4813"));
+
+        assertThat(second.headers().firstValue("X-Tollgate-Guard")).contains("numbers");
+        assertThat(second.headers().firstValue("X-Tollgate-Similarity")).contains("1.000");
+    }
 }

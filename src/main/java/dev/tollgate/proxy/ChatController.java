@@ -14,7 +14,6 @@ import dev.tollgate.routing.Router;
 import dev.tollgate.usage.RequestLog;
 import dev.tollgate.usage.UsageRecorder;
 import dev.tollgate.web.ApiException;
-import dev.tollgate.web.BearerToken;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpHeaders;
@@ -34,6 +33,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 /**
  * The OpenAI-compatible chat endpoint. In order: check the key, its rate limit, the cache, the
@@ -46,6 +47,9 @@ class ChatController {
 
     static final String CACHE_HEADER = "X-Tollgate-Cache";
     static final String COST_HEADER = "X-Tollgate-Cost-Usd";
+    static final String SIMILARITY_HEADER = "X-Tollgate-Similarity";
+    static final String GUARD_HEADER = "X-Tollgate-Guard";
+    static final String FAILED_PROVIDERS_HEADER = "X-Tollgate-Failed-Providers";
     static final String REQUEST_ID_HEADER = "X-Tollgate-Request-Id";
     private static final int MAX_BODY_BYTES = 1024 * 1024;
 
@@ -78,7 +82,7 @@ class ChatController {
 
     @PostMapping("/v1/chat/completions")
     void chat(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        ApiKey key = authenticate(request.getHeader(HttpHeaders.AUTHORIZATION));
+        ApiKey key = keys.require(request.getHeader(HttpHeaders.AUTHORIZATION));
         RequestLog log = new RequestLog(key);
         response.setHeader(REQUEST_ID_HEADER, log.id().toString());
         try {
@@ -109,8 +113,11 @@ class ChatController {
         ChatCache.Lookup lookup = cache.lookup(key.team(), body, request.getHeader(CACHE_HEADER));
         log.cache(lookup.status().header());
         response.setHeader(CACHE_HEADER, lookup.status().header());
+        explain(response, lookup);
         if (lookup.hit()) {
             writeCached(response, lookup.cachedAnswer());
+            // After the answer is written, so working it out doesn't delay the client.
+            log.saved(wouldHaveCost(targets.getFirst(), lookup.cachedAnswer()));
             return;
         }
 
@@ -130,7 +137,34 @@ class ChatController {
 
         Call call = new Call(key, log, lookup, hideUsageEvents, raw.length);
         fallback.execute(targets, outgoing, (target, upstream) -> relay(target, upstream, response, call),
-                log::providerFailed);
+                (provider, reason) -> {
+                    log.providerFailed(provider, reason);
+                    // Set on each failure, so it is there even when no provider answers.
+                    response.setHeader(FAILED_PROVIDERS_HEADER, log.failedProviders());
+                });
+    }
+
+    /** Headers that say why the cache did or didn't reuse an earlier answer. */
+    private static void explain(HttpServletResponse response, ChatCache.Lookup lookup) {
+        if (lookup.similarity() != null) {
+            response.setHeader(SIMILARITY_HEADER, String.format(Locale.ROOT, "%.3f", lookup.similarity()));
+        }
+        if (!lookup.refusedBy().isEmpty()) {
+            response.setHeader(GUARD_HEADER, lookup.refusedBy().stream()
+                    .map(check -> check.name().toLowerCase(Locale.ROOT)).collect(Collectors.joining(",")));
+        }
+    }
+
+    /**
+     * What a cached answer would have cost: its own token counts at the price of the route's first
+     * provider, the one that would normally have answered. Unknown counts as no saving.
+     */
+    private long wouldHaveCost(Target target, String cachedAnswer) {
+        try {
+            return Usage.from(json.readTree(cachedAnswer)).map(used -> prices.costMicros(target, used)).orElse(0L);
+        } catch (JacksonException e) {
+            return 0;
+        }
     }
 
     private void relay(Target target, ClientHttpResponse upstream, HttpServletResponse response, Call call)
@@ -197,13 +231,6 @@ class ChatController {
         response.getOutputStream().write(bytes);
     }
 
-    private ApiKey authenticate(String authorization) {
-        return BearerToken.from(authorization)
-                .flatMap(keys::authenticate)
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "authentication_error",
-                        "Invalid API key"));
-    }
-
     private static byte[] readBody(HttpServletRequest request) throws IOException {
         // Read one byte past the limit: enough to know it is too big without loading all of it.
         byte[] body = request.getInputStream().readNBytes(MAX_BODY_BYTES + 1);
@@ -218,21 +245,17 @@ class ChatController {
         try {
             root = json.readTree(body);
         } catch (JacksonException e) {
-            throw badRequest("Body is not valid JSON");
+            throw ApiException.badRequest("Body is not valid JSON");
         }
         if (!(root instanceof ObjectNode object)) {
-            throw badRequest("Body must be a JSON object");
+            throw ApiException.badRequest("Body must be a JSON object");
         }
         if (object.get("model") == null || !object.get("model").isString()) {
-            throw badRequest("'model' is required");
+            throw ApiException.badRequest("'model' is required");
         }
         if (object.get("messages") == null || !object.get("messages").isArray() || object.get("messages").isEmpty()) {
-            throw badRequest("'messages' must be a non-empty list");
+            throw ApiException.badRequest("'messages' must be a non-empty list");
         }
         return object;
-    }
-
-    private static ApiException badRequest(String message) {
-        return new ApiException(HttpStatus.BAD_REQUEST, "invalid_request_error", message);
     }
 }

@@ -12,8 +12,10 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.time.OffsetDateTime;
 import java.time.YearMonth;
 import java.time.ZoneOffset;
+import java.util.List;
 
 /**
  * Monthly budgets per team. Budgets live in PostgreSQL; this month's spend is a fast counter in
@@ -24,6 +26,10 @@ import java.time.ZoneOffset;
 public class SpendControl {
 
     public record TeamUsage(String team, String month, BigDecimal spentUsd, BigDecimal budgetUsd) {
+    }
+
+    public record ListedTeam(String team, long requests, BigDecimal spentUsd, BigDecimal budgetUsd,
+                             boolean defaultBudget, long activeKeys) {
     }
 
     private static final Logger log = LoggerFactory.getLogger(SpendControl.class);
@@ -79,6 +85,38 @@ public class SpendControl {
                 Money.toUsd(spentMicros(team)), Money.toUsd(budgetMicros(team)));
     }
 
+    /**
+     * Every team that has a key, a budget or traffic this month, the biggest spender first. One query
+     * on the stored usage, so it can be a moment behind the live counter that {@link #usage} reads.
+     */
+    public List<ListedTeam> teams() {
+        YearMonth month = currentMonth();
+        return jdbc.sql("""
+                        with month_usage as (
+                            select team, count(*) as requests, sum(cost_micros) as spent
+                            from usage_events where occurred_at >= :from and occurred_at < :to group by team
+                        ), active_keys as (
+                            select team, count(*) filter (where revoked_at is null) as active
+                            from api_keys group by team
+                        )
+                        select team, coalesce(requests, 0) as requests, coalesce(spent, 0) as spent,
+                               monthly_budget_micros, coalesce(active, 0) as active
+                        from active_keys
+                        full join month_usage using (team)
+                        full join team_budgets using (team)
+                        order by spent desc, team""")
+                .param("from", startOf(month))
+                .param("to", startOf(month.plusMonths(1)))
+                .query((row, i) -> {
+                    Long budget = row.getObject("monthly_budget_micros", Long.class);
+                    return new ListedTeam(row.getString("team"), row.getLong("requests"),
+                            Money.toUsd(row.getLong("spent")),
+                            Money.toUsd(budget == null ? defaultBudgetMicros : budget), budget == null,
+                            row.getLong("active"));
+                })
+                .list();
+    }
+
     private long budgetMicros(String team) {
         return jdbc.sql("select monthly_budget_micros from team_budgets where team = :team")
                 .param("team", team)
@@ -114,14 +152,18 @@ public class SpendControl {
                         select coalesce(sum(cost_micros), 0) from usage_events
                         where team = :team and occurred_at >= :from and occurred_at < :to""")
                 .param("team", team)
-                .param("from", month.atDay(1).atStartOfDay().atOffset(ZoneOffset.UTC))
-                .param("to", month.plusMonths(1).atDay(1).atStartOfDay().atOffset(ZoneOffset.UTC))
+                .param("from", startOf(month))
+                .param("to", startOf(month.plusMonths(1)))
                 .query(Long.class)
                 .single();
     }
 
     private static String counterKey(String team) {
         return "tg:spend:" + team + ":" + currentMonth();
+    }
+
+    private static OffsetDateTime startOf(YearMonth month) {
+        return month.atDay(1).atStartOfDay().atOffset(ZoneOffset.UTC);
     }
 
     private static YearMonth currentMonth() {

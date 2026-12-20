@@ -27,6 +27,7 @@ public final class RequestLog {
     private String errorType;
     private Usage usage;
     private long costMicros;
+    private long savedMicros;
     private boolean streamed;
 
     public RequestLog(ApiKey key) {
@@ -49,6 +50,11 @@ public final class RequestLog {
         failedProviders.add(provider + ":" + reason);
     }
 
+    /** Providers that failed so far, with why: "groq:rate_limited,gemini:timeout". */
+    public String failedProviders() {
+        return String.join(",", failedProviders);
+    }
+
     /** A provider's answer was passed to the client. */
     public void answered(Target target, int status, boolean streamed) {
         this.provider = target.provider();
@@ -60,6 +66,11 @@ public final class RequestLog {
     public void charged(Usage usage, long costMicros) {
         this.usage = usage;
         this.costMicros = costMicros;
+    }
+
+    /** The answer came from the cache. Its tokens are not counted again, only what they would have cost. */
+    public void saved(long savedMicros) {
+        this.savedMicros = savedMicros;
     }
 
     /** The request ended in an error. Keeps any status already sent, as when a stream breaks halfway. */
@@ -74,6 +85,7 @@ public final class RequestLog {
         long latencyMs = (System.nanoTime() - startNanos) / 1_000_000;
         return new UsageEvent(id, Instant.now(), key.team(), key.id(), route, provider, model, status, errorType,
                 cache, usage == null ? 0 : usage.promptTokens(), usage == null ? 0 : usage.completionTokens(),
-                usage != null && usage.estimated(), costMicros, latencyMs, streamed, failedProviders);
+                usage != null && usage.estimated(), costMicros, savedMicros, latencyMs, streamed,
+                failedProviders);
     }
 }

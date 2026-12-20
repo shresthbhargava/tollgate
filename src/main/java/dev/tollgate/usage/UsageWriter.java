@@ -28,9 +28,9 @@ class UsageWriter {
 
     private static final String INSERT = """
             insert into usage_events (id, occurred_at, team, key_id, route, provider, model, status, error_type,
-                cache, prompt_tokens, completion_tokens, tokens_estimated, cost_micros, latency_ms, streamed,
-                failed_providers)
-            values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                cache, prompt_tokens, completion_tokens, tokens_estimated, cost_micros, saved_micros, latency_ms,
+                streamed, failed_providers)
+            values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             on conflict (id) do nothing""";
 
     private final JdbcTemplate jdbc;
@@ -68,7 +68,8 @@ class UsageWriter {
         return new Object[]{
                 e.id(), OffsetDateTime.ofInstant(e.occurredAt(), ZoneOffset.UTC), e.team(), e.keyId(), e.route(),
                 e.provider(), e.model(), e.status(), e.errorType(), e.cache(), e.promptTokens(),
-                e.completionTokens(), e.tokensEstimated(), e.costMicros(), (int) Math.min(Integer.MAX_VALUE, e.latencyMs()),
-                e.streamed(), e.failedProviders().isEmpty() ? null : String.join(",", e.failedProviders())};
+                e.completionTokens(), e.tokensEstimated(), e.costMicros(), e.savedMicros(),
+                (int) Math.min(Integer.MAX_VALUE, e.latencyMs()), e.streamed(),
+                e.failedProviders().isEmpty() ? null : String.join(",", e.failedProviders())};
     }
 }

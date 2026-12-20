@@ -2,11 +2,15 @@ package dev.tollgate;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 class LimitsTest extends IntegrationTest {
 
@@ -147,5 +151,40 @@ class LimitsTest extends IntegrationTest {
     @Test
     void teamWithNoBudgetSetUsesTheDefault() throws Exception {
         assertThat(usage("newteam")).contains("\"budgetUsd\":5");
+    }
+
+    @Test
+    void everyTeamIsListedWithItsSpendBudgetAndKeys() throws Exception {
+        String active = team("active");
+        String budgetOnly = team("budget-only");
+        chat(createKey(active), request("solo", "hi"));
+        String revoked = field(send("POST", "/admin/keys", "test-admin", "{\"team\":\"" + active + "\"}").body(), "id");
+        send("DELETE", "/admin/keys/" + revoked, "test-admin", null);
+        setBudget(budgetOnly, "2.50");
+
+        // Usage travels through Kafka, so it arrives a moment later.
+        await().atMost(Duration.ofSeconds(20)).untilAsserted(() ->
+                assertThat(listedTeam(active).get("requests").longValue()).isEqualTo(1));
+
+        JsonNode first = listedTeam(active);
+        assertThat(first.get("spentUsd").decimalValue()).isEqualByComparingTo("0.000011");
+        assertThat(first.get("defaultBudget").booleanValue()).isTrue();
+        assertThat(first.get("activeKeys").longValue()).isEqualTo(1);
+        JsonNode second = listedTeam(budgetOnly);
+        assertThat(second.get("budgetUsd").decimalValue()).isEqualByComparingTo("2.50");
+        assertThat(second.get("defaultBudget").booleanValue()).isFalse();
+        assertThat(second.get("requests").longValue()).isZero();
+        assertThat(second.get("activeKeys").longValue()).isZero();
+    }
+
+    private JsonNode listedTeam(String name) throws Exception {
+        HttpResponse<String> response = send("GET", "/admin/teams", "test-admin", null);
+        assertThat(response.statusCode()).isEqualTo(200);
+        for (JsonNode team : JsonMapper.builder().build().readTree(response.body())) {
+            if (team.get("team").asString().equals(name)) {
+                return team;
+            }
+        }
+        throw new AssertionError("Team " + name + " is not listed");
     }
 }
