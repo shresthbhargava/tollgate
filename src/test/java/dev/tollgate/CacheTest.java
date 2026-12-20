@@ -7,14 +7,17 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 class CacheTest extends IntegrationTest {
 
@@ -62,6 +65,22 @@ class CacheTest extends IntegrationTest {
         assertThat(skipped("unavailable") - before).isEqualTo(1);
         // The answer is still kept for exact repeats, which need no embedding.
         assertThat(cacheStatus(chatWithCache(key, request("fast", "Is the shop open on Sunday?")))).isEqualTo("exact");
+    }
+
+    /**
+     * Ollama unloads an idle model after 5 minutes, and a request that gives up cancels the loading. So
+     * without this, similar questions were never recognised again until the gateway restarted.
+     */
+    @Test
+    void aSlowEmbeddingLoadsTheModelInTheBackground() throws Exception {
+        ollama.stubFor(post(EMBEDDINGS_PATH).willReturn(okJson(embedding(0, 0.0)).withFixedDelay(3000)));
+
+        // Asked more than once, because only one load runs at a time and an earlier test may have started it.
+        AtomicInteger asked = new AtomicInteger();
+        await().atMost(Duration.ofSeconds(15)).untilAsserted(() -> {
+            chatWithCache(key, request("fast", "Is shop " + asked.incrementAndGet() + " open on Monday?"));
+            ollama.verify(postRequestedFor(urlEqualTo(EMBEDDINGS_PATH)).withRequestBody(containing("warm up")));
+        });
     }
 
     @Test

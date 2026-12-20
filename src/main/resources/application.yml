@@ -119,8 +119,8 @@ tollgate:
     base-url: ${EMBEDDING_URL:${OLLAMA_URL:http://localhost:11434/v1}}
     model: nomic-embed-text
     prefix: "clustering: "
-    # For the warm-up call at startup only: loading the model can take seconds.
-    timeout: 5s
+    # For loading the model in the background only: from a cold disk it can take many seconds.
+    timeout: 60s
     # On the request path. A typical embedding takes 20-60 ms; if this one takes longer than the
     # budget, or too many are already in flight, the semantic lookup is skipped (see the load test).
     lookup-timeout: 250ms
