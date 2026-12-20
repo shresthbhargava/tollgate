@@ -58,7 +58,7 @@ export function explain({ status, headers }: { status: number; headers: Headers 
     if (status === 429) {
       return {
         headline: 'Stopped at the rate limit',
-        detail: 'This key has sent too many questions in the last minute. Wait a moment and ask again.',
+        detail: 'Too many questions were asked in a short time. Remembered or not, each one counts.',
         stops: [{ name: 'Rate limit', outcome: 'Reached', state: 'failed' }],
       };
     }
@@ -107,7 +107,7 @@ export function explain({ status, headers }: { status: number; headers: Headers 
   if (status === 402) {
     return {
       headline: 'Stopped at the budget',
-      detail: 'This team has used its budget for the month. Remembered answers still work, because they are free.',
+      detail: 'There is no budget left for new questions. Remembered answers still work, because they are free.',
       stops: [...stops, { name: 'Budget', outcome: 'Used up', state: 'failed' }],
     };
   }

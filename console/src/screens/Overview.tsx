@@ -37,7 +37,7 @@ export function Overview({ client }: { client: Client }) {
               </select>
             )}
           </Field>
-          <TeamFilter client={client} team={team} onChange={setTeam} />
+          {client.signedIn && <TeamFilter client={client} team={team} onChange={setTeam} />}
         </div>
       </div>
       {error && <Problem message={error} onRetry={() => void reload()} />}
