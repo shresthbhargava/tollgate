@@ -27,11 +27,11 @@ class LimitsTest extends IntegrationTest {
     }
 
     private HttpResponse<String> setBudget(String team, String monthlyUsd) throws Exception {
-        return send("PUT", "/admin/teams/" + team + "/budget", "test-admin", "{\"monthlyUsd\":" + monthlyUsd + "}");
+        return send("PUT", "/admin/teams/" + team + "/budget", SECRET, "{\"monthlyUsd\":" + monthlyUsd + "}");
     }
 
     private String usage(String team) throws Exception {
-        HttpResponse<String> response = send("GET", "/admin/teams/" + team + "/usage", "test-admin", null);
+        HttpResponse<String> response = send("GET", "/admin/teams/" + team + "/usage", SECRET, null);
         assertThat(response.statusCode()).isEqualTo(200);
         return response.body();
     }
@@ -158,8 +158,8 @@ class LimitsTest extends IntegrationTest {
         String active = team("active");
         String budgetOnly = team("budget-only");
         chat(createKey(active), request("solo", "hi"));
-        String revoked = field(send("POST", "/admin/keys", "test-admin", "{\"team\":\"" + active + "\"}").body(), "id");
-        send("DELETE", "/admin/keys/" + revoked, "test-admin", null);
+        String revoked = field(send("POST", "/admin/keys", SECRET, "{\"team\":\"" + active + "\"}").body(), "id");
+        send("DELETE", "/admin/keys/" + revoked, SECRET, null);
         setBudget(budgetOnly, "2.50");
 
         // Usage travels through Kafka, so it arrives a moment later.
@@ -178,7 +178,7 @@ class LimitsTest extends IntegrationTest {
     }
 
     private JsonNode listedTeam(String name) throws Exception {
-        HttpResponse<String> response = send("GET", "/admin/teams", "test-admin", null);
+        HttpResponse<String> response = send("GET", "/admin/teams", SECRET, null);
         assertThat(response.statusCode()).isEqualTo(200);
         for (JsonNode team : JsonMapper.builder().build().readTree(response.body())) {
             if (team.get("team").asString().equals(name)) {

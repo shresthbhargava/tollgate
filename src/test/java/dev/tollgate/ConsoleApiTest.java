@@ -49,7 +49,7 @@ class ConsoleApiTest extends IntegrationTest {
     }
 
     private JsonNode get(String path) throws Exception {
-        HttpResponse<String> response = send("GET", path, "test-admin", null);
+        HttpResponse<String> response = send("GET", path, SECRET, null);
         assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
         return JSON.readTree(response.body());
     }
@@ -204,7 +204,7 @@ class ConsoleApiTest extends IntegrationTest {
             "/admin/requests?limit=0", "/admin/requests?limit=201", "/admin/requests?cache=sometimes",
             "/admin/requests?before=yesterday", "/admin/requests?before=2026-12-20T10:00:00Z_nope"})
     void badParametersAreTheClientsMistake(String path) throws Exception {
-        HttpResponse<String> response = send("GET", path, "test-admin", null);
+        HttpResponse<String> response = send("GET", path, SECRET, null);
 
         assertThat(response.statusCode()).isEqualTo(400);
         assertThat(response.body()).contains("\"type\":\"invalid_request_error\"");
@@ -238,7 +238,7 @@ class ConsoleApiTest extends IntegrationTest {
 
     @Test
     void adminAnswersAreNeverStoredByTheBrowser() throws Exception {
-        HttpResponse<String> created = send("POST", "/admin/keys", "test-admin", "{\"team\":\"" + team + "\"}");
+        HttpResponse<String> created = send("POST", "/admin/keys", SECRET, "{\"team\":\"" + team + "\"}");
 
         assertThat(created.headers().firstValue("Cache-Control")).contains("no-store");
     }

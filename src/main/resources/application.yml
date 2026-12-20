@@ -87,6 +87,15 @@ tollgate:
     default-rate-limit-per-minute: 60
     default-monthly-budget-usd: 5.00
 
+  # A public playground that needs no key, with strict limits. Only for a copy on the internet.
+  demo:
+    enabled: ${DEMO_MODE:false}
+    model: fast
+    questions-per-hour: 20
+    # Groq's free tier allowed 100 requests a day for these models when checked in December 2026.
+    provider-calls-per-day: 80
+    max-tokens: 1000
+
   # US dollars per million tokens, from the providers' published paid prices. Free-tier calls
   # really cost nothing; these show what the traffic would cost. Check the pricing pages:
   # groq.com/pricing and ai.google.dev/gemini-api/docs/pricing.

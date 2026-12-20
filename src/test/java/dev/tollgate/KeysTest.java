@@ -19,6 +19,34 @@ import static org.awaitility.Awaitility.await;
 class KeysTest extends IntegrationTest {
 
     @Test
+    void guessingTheAdminSecretIsStoppedEvenWhenTheNextGuessIsRight() throws Exception {
+        for (int i = 0; i < 10; i++) {
+            assertThat(send("GET", "/admin/teams", "guess-" + i, null).statusCode()).isEqualTo(401);
+        }
+
+        HttpResponse<String> right = send("GET", "/admin/teams", SECRET, null);
+
+        assertThat(right.statusCode()).isEqualTo(429);
+        assertThat(right.body()).contains("Too many wrong admin secrets. Try again in 15 minutes.");
+        assertThat(Integer.parseInt(right.headers().firstValue("Retry-After").orElseThrow())).isBetween(1, 900);
+    }
+
+    @Test
+    void requestsWithoutASecretAreRefusedButAreNotGuesses() throws Exception {
+        for (int i = 0; i < 12; i++) {
+            assertThat(send("GET", "/admin/teams", null, null).statusCode()).isEqualTo(401);
+        }
+        assertThat(send("GET", "/admin/teams", SECRET, null).statusCode()).isEqualTo(200);
+    }
+
+    @Test
+    void theDemoIsOffUnlessTurnedOn() throws Exception {
+        assertThat(send("GET", "/demo", null, null).body()).contains("\"enabled\":false");
+        assertThat(send("POST", "/demo/ask", null, "{\"question\":\"hi\"}").statusCode()).isEqualTo(404);
+        assertThat(send("GET", "/admin/overview", null, null).statusCode()).isEqualTo(401);
+    }
+
+    @Test
     void rejectsMissingOrUnknownKey() throws Exception {
         assertThat(chat(null, request("solo", "hi")).statusCode()).isEqualTo(401);
         assertThat(chat("tg_wrong", request("solo", "hi")).statusCode()).isEqualTo(401);
@@ -28,13 +56,13 @@ class KeysTest extends IntegrationTest {
     @Test
     void revokedKeyStopsWorkingImmediatelyEvenWhenCached() throws Exception {
         groq.stubFor(post(GROQ_PATH).willReturn(okJson(completion("hi", "stop"))));
-        HttpResponse<String> created = send("POST", "/admin/keys", "test-admin", "{\"team\":\"search\"}");
+        HttpResponse<String> created = send("POST", "/admin/keys", SECRET, "{\"team\":\"search\"}");
         String key = field(created.body(), "key");
         String id = field(created.body(), "id");
 
         // The first request puts the key in the in-memory key cache.
         assertThat(chat(key, request("solo", "hi")).statusCode()).isEqualTo(200);
-        assertThat(send("DELETE", "/admin/keys/" + id, "test-admin", null).statusCode()).isEqualTo(204);
+        assertThat(send("DELETE", "/admin/keys/" + id, SECRET, null).statusCode()).isEqualTo(204);
 
         assertThat(chat(key, request("solo", "hi")).statusCode()).isEqualTo(401);
     }
@@ -54,7 +82,7 @@ class KeysTest extends IntegrationTest {
     }
 
     private JsonNode listed(String id) throws Exception {
-        HttpResponse<String> response = send("GET", "/admin/keys", "test-admin", null);
+        HttpResponse<String> response = send("GET", "/admin/keys", SECRET, null);
         assertThat(response.statusCode()).isEqualTo(200);
         for (JsonNode key : JsonMapper.builder().build().readTree(response.body())) {
             if (key.get("id").asString().equals(id)) {
@@ -67,7 +95,7 @@ class KeysTest extends IntegrationTest {
     @Test
     void listedKeyCanBeRecognisedButNotUsed() throws Exception {
         String team = team("search");
-        HttpResponse<String> created = send("POST", "/admin/keys", "test-admin",
+        HttpResponse<String> created = send("POST", "/admin/keys", SECRET,
                 "{\"team\":\"" + team + "\",\"rateLimitPerMinute\":7}");
         String key = field(created.body(), "key");
 
@@ -84,8 +112,8 @@ class KeysTest extends IntegrationTest {
 
     @Test
     void turnedOffKeyStaysListed() throws Exception {
-        String id = field(send("POST", "/admin/keys", "test-admin", "{\"team\":\"search\"}").body(), "id");
-        send("DELETE", "/admin/keys/" + id, "test-admin", null);
+        String id = field(send("POST", "/admin/keys", SECRET, "{\"team\":\"search\"}").body(), "id");
+        send("DELETE", "/admin/keys/" + id, SECRET, null);
 
         JsonNode listed = listed(id);
 
@@ -107,7 +135,7 @@ class KeysTest extends IntegrationTest {
     @Test
     void listShowsWhenAKeyWasLastUsed() throws Exception {
         groq.stubFor(post(GROQ_PATH).willReturn(okJson(completion("hi", "stop"))));
-        HttpResponse<String> created = send("POST", "/admin/keys", "test-admin", "{\"team\":\"search\"}");
+        HttpResponse<String> created = send("POST", "/admin/keys", SECRET, "{\"team\":\"search\"}");
         chat(field(created.body(), "key"), request("solo", "hi"));
 
         // The usage row travels through Kafka, so it arrives a moment later.

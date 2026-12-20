@@ -6,6 +6,7 @@ import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalManagementPort;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -17,8 +18,6 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.net.ServerSocket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -43,13 +42,13 @@ public abstract class IntegrationTest {
     protected static final String GEMINI_PATH = "/v1beta/openai/chat/completions";
     protected static final String EMBEDDINGS_PATH = "/v1/embeddings";
     protected static final int DIMENSIONS = 768;
+    /** Long enough for demo mode, which refuses to start with a short one. */
+    protected static final String SECRET = "test-admin-secret-for-demo";
 
     static final PostgreSQLContainer postgres = new PostgreSQLContainer(
             DockerImageName.parse("pgvector/pgvector:pg17").asCompatibleSubstituteFor("postgres"));
     static final GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine").withExposedPorts(6379);
     static final ConfluentKafkaContainer kafka = new ConfluentKafkaContainer("confluentinc/cp-kafka:7.5.0");
-    /** Metrics are served on their own port, as in production. */
-    protected static final int MANAGEMENT_PORT = freePort();
     protected static final WireMockServer groq = new WireMockServer(options().dynamicPort());
     protected static final WireMockServer gemini = new WireMockServer(options().dynamicPort());
     protected static final WireMockServer ollama = new WireMockServer(options().dynamicPort());
@@ -71,9 +70,10 @@ public abstract class IntegrationTest {
         registry.add("spring.data.redis.host", redis::getHost);
         registry.add("spring.data.redis.port", () -> redis.getMappedPort(6379));
         registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
-        registry.add("management.server.port", () -> MANAGEMENT_PORT);
+        // Metrics are served on their own port, as in production. 0 means any free one.
+        registry.add("management.server.port", () -> 0);
 
-        registry.add("tollgate.admin-secret", () -> "test-admin");
+        registry.add("tollgate.admin-secret", () -> SECRET);
         registry.add("tollgate.read-timeout", () -> "1s");
         registry.add("tollgate.providers.groq.base-url", () -> groq.baseUrl() + "/v1");
         registry.add("tollgate.providers.groq.api-key", () -> "groq-key");
@@ -111,6 +111,9 @@ public abstract class IntegrationTest {
     @LocalServerPort
     protected int port;
 
+    @LocalManagementPort
+    protected int managementPort;
+
     @Autowired
     protected JdbcClient jdbc;
 
@@ -146,14 +149,6 @@ public abstract class IntegrationTest {
         return name + "-" + testRun;
     }
 
-    private static int freePort() {
-        try (ServerSocket socket = new ServerSocket(0)) {
-            return socket.getLocalPort();
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
     protected String createKey(String team) throws Exception {
         return createKeyFrom("{\"team\":\"" + team + "\"}");
     }
@@ -163,7 +158,7 @@ public abstract class IntegrationTest {
     }
 
     private String createKeyFrom(String json) throws Exception {
-        HttpResponse<String> response = send("POST", "/admin/keys", "test-admin", json);
+        HttpResponse<String> response = send("POST", "/admin/keys", SECRET, json);
         assertThat(response.statusCode()).isEqualTo(201);
         return field(response.body(), "key");
     }

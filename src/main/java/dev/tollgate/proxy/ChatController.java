@@ -53,6 +53,12 @@ class ChatController {
     static final String REQUEST_ID_HEADER = "X-Tollgate-Request-Id";
     private static final int MAX_BODY_BYTES = 1024 * 1024;
 
+    /** Where a request's body comes from. Read only after the rate limit, so a refused request costs little. */
+    @FunctionalInterface
+    interface Body {
+        byte[] read() throws IOException;
+    }
+
     /** What the controller needs to finish a request once a provider answers. */
     private record Call(ApiKey key, RequestLog log, ChatCache.Lookup lookup, boolean hideUsageEvents, int requestBytes) {
     }
@@ -83,10 +89,22 @@ class ChatController {
     @PostMapping("/v1/chat/completions")
     void chat(HttpServletRequest request, HttpServletResponse response) throws IOException {
         ApiKey key = keys.require(request.getHeader(HttpHeaders.AUTHORIZATION));
+        answer(key, key.team(), () -> readBody(request), request.getHeader(CACHE_HEADER), () -> { }, response);
+    }
+
+    /**
+     * Answers one request and records it.
+     *
+     * @param memory       whose remembered answers may be used, and who this one is remembered for
+     * @param cacheWish    the client's X-Tollgate-Cache header, or null
+     * @param providerGate runs when memory has no answer, and may throw to stop before a provider is asked
+     */
+    void answer(ApiKey key, String memory, Body body, String cacheWish, Runnable providerGate,
+                HttpServletResponse response) throws IOException {
         RequestLog log = new RequestLog(key);
         response.setHeader(REQUEST_ID_HEADER, log.id().toString());
         try {
-            handle(key, log, request, response);
+            handle(key, memory, log, body, cacheWish, providerGate, response);
         } catch (ApiException e) {
             log.failed(e.status().value(), e.type());
             throw e;
@@ -101,16 +119,16 @@ class ChatController {
         }
     }
 
-    private void handle(ApiKey key, RequestLog log, HttpServletRequest request, HttpServletResponse response)
-            throws IOException {
+    private void handle(ApiKey key, String memory, RequestLog log, Body source, String cacheWish,
+                        Runnable providerGate, HttpServletResponse response) throws IOException {
         rateLimiter.check(key);
-        byte[] raw = readBody(request);
+        byte[] raw = source.read();
         ObjectNode body = parse(raw);
         String model = body.get("model").asString();
         List<Target> targets = router.resolve(model);
         log.route(router.isAlias(model) ? model : "direct");
 
-        ChatCache.Lookup lookup = cache.lookup(key.team(), body, request.getHeader(CACHE_HEADER));
+        ChatCache.Lookup lookup = cache.lookup(memory, body, cacheWish);
         log.cache(lookup.status().header());
         response.setHeader(CACHE_HEADER, lookup.status().header());
         explain(response, lookup);
@@ -123,6 +141,7 @@ class ChatController {
 
         // Only now: a cached answer costs nothing, so it's served even when the team is over budget.
         spend.requireWithinBudget(key.team());
+        providerGate.run();
 
         ObjectNode outgoing = body;
         boolean hideUsageEvents = false;

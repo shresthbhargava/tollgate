@@ -29,8 +29,8 @@ class ResponseHeadersFilter extends OncePerRequestFilter {
         response.setHeader("Referrer-Policy", "no-referrer");
 
         String path = request.getRequestURI();
-        if (path.startsWith("/admin/")) {
-            // Answers can hold a new key.
+        if (path.startsWith("/admin/") || path.startsWith("/demo")) {
+            // Answers can hold a new key, and the demo can be turned off.
             response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
         } else if (path.equals("/") || path.equals("/index.html")) {
             // Always ask for the current page: an old one would look for files the new version no longer has.

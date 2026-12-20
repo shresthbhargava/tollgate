@@ -22,7 +22,16 @@ public record TollgateProperties(
         Cache cache,
         Embedding embedding,
         Limits limits,
+        Demo demo,
         Map<String, Price> prices) {
+
+    /**
+     * @param questionsPerHour    for one visitor
+     * @param providerCallsPerDay for all visitors together: questions that memory couldn't answer
+     * @param maxTokens           the longest answer, including what a reasoning model thinks first
+     */
+    public record Demo(boolean enabled, String model, int questionsPerHour, int providerCallsPerDay, int maxTokens) {
+    }
 
     public record Limits(int defaultRateLimitPerMinute, BigDecimal defaultMonthlyBudgetUsd) {
     }
