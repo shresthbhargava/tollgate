@@ -1,0 +1,83 @@
+# For a copy on the internet, on top of docker-compose.yml. See docs/deploy.md.
+# Only Caddy has open ports. Sized for a server with 4 GB of memory.
+services:
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env to this server's name, like tollgate.centralindia.cloudapp.azure.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates. Losing them means asking for new ones, which is limited per week.
+      - caddydata:/data
+    depends_on:
+      - gateway
+    mem_limit: 128m
+    restart: unless-stopped
+
+  gateway:
+    environment:
+      ADMIN_SECRET: ${ADMIN_SECRET:?Set ADMIN_SECRET in .env. Make one with "openssl rand -hex 24"}
+      DEMO_MODE: "true"
+      # Believe the visitor's address that Caddy passes on. Safe only because nobody else can reach this port.
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      OLLAMA_URL: http://ollama:11434/v1
+      EMBEDDING_URL: http://ollama:11434/v1
+      # A small server is slower than a laptop, and with few visitors a longer wait holds nobody up.
+      TOLLGATE_EMBEDDING_LOOKUPTIMEOUT: 1s
+      JAVA_TOOL_OPTIONS: -Xmx384m
+    ports: !reset []
+    depends_on:
+      ollama:
+        condition: service_healthy
+    mem_limit: 768m
+    restart: unless-stopped
+
+  # Makes embeddings only. Chat goes to Groq and Gemini: a chat model doesn't fit in 4 GB.
+  ollama:
+    image: ollama/ollama:0.40.25
+    environment:
+      # Never unload the model. Loading takes longer than a question may wait.
+      OLLAMA_KEEP_ALIVE: "-1"
+    entrypoint: ["/bin/sh", "-c", "ollama serve & until ollama pull nomic-embed-text; do sleep 2; done; wait"]
+    volumes:
+      - ollamadata:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "show", "nomic-embed-text"]
+      interval: 5s
+      timeout: 5s
+      start_period: 5m
+      retries: 20
+    mem_limit: 1g
+    restart: unless-stopped
+
+  postgres:
+    ports: !reset []
+    mem_limit: 384m
+    restart: unless-stopped
+
+  redis:
+    ports: !reset []
+    mem_limit: 128m
+    restart: unless-stopped
+
+  kafka:
+    environment:
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx384m
+    ports: !reset []
+    mem_limit: 768m
+    restart: unless-stopped
+
+  # Not started online: they would need 170 MB and a password. "--profile monitoring" starts them.
+  prometheus:
+    ports: !reset []
+    profiles: [monitoring]
+  grafana:
+    ports: !reset []
+    profiles: [monitoring]
+
+volumes:
+  caddydata:
+  ollamadata:

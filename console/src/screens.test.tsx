@@ -76,6 +76,63 @@ describe('signing in again after the session expired', () => {
   });
 });
 
+describe('someone without the secret', () => {
+  const limits = { enabled: true, questionsPerHour: 20, maxQuestionLength: 500 };
+  let calls: string[];
+
+  async function visit(demo: unknown, hash = '#/playground') {
+    calls = [];
+    vi.stubGlobal('fetch', async (path: string, init?: RequestInit) => {
+      calls.push(`${init?.method} ${path}`);
+      const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+      if (path === '/demo') return json(demo);
+      if (path === '/demo/ask') return json({ choices: [{ message: { content: 'Paris.' } }] });
+      return json({ requests: [], next: null });
+    });
+    window.location.hash = hash;
+    await show(<App />);
+  }
+
+  it('can ask straight away when the demo is on', async () => {
+    await visit(limits);
+    expect(page.textContent).toContain('You can ask 20 questions an hour');
+    expect(page.querySelector('textarea')!.maxLength).toBe(500);
+    expect(page.querySelector('select')).toBeNull();
+    await type('textarea', 'What is the capital of France?');
+    await click('Ask');
+    expect(page.textContent).toContain('Paris.');
+    expect(calls).toEqual(['GET /demo', 'POST /demo/ask']);
+  });
+
+  it('sees no teams or keys, not even through the address', async () => {
+    await visit(limits, '#/teams');
+    expect([...page.querySelectorAll('nav a')].map((link) => link.textContent)).toEqual(['Playground', 'Overview', 'Requests']);
+    expect(page.textContent).toContain('Ask a question and see the road it takes');
+    expect(calls).toEqual(['GET /demo']);
+  });
+
+  it('sees the history without a list of teams to pick from', async () => {
+    await visit(limits, '#/requests');
+    expect(page.textContent).toContain('No requests yet');
+    expect(page.textContent).not.toContain('All teams');
+    expect(calls).toEqual(['GET /demo', 'GET /admin/requests?']);
+  });
+
+  it('can go to the sign-in and back', async () => {
+    await visit(limits);
+    await click('Sign in');
+    expect(page.querySelector('input[type=password]')).not.toBeNull();
+    await click('Back to the demo');
+    expect(page.textContent).toContain('Ask a question and see the road it takes');
+  });
+
+  it('must sign in when the demo is off', async () => {
+    await visit({ ...limits, enabled: false });
+    expect(page.querySelector('input[type=password]')).not.toBeNull();
+    expect(page.textContent).not.toContain('Back to the demo');
+  });
+});
+
 describe('the traffic chart', () => {
   const slot = (hour: number, answered: number): Slot =>
     ({ start: `2026-12-20T${String(hour).padStart(2, '0')}:00:00Z`, answered, remembered: 0, failed: 0 });

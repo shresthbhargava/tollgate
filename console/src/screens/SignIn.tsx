@@ -2,7 +2,9 @@ import { useState } from 'react';
 import type { Client } from '../api';
 import { Button, Field, FIELD, Problem, useAction } from '../ui';
 
-export function SignIn({ client, expired, onSignedIn }: { client: Client; expired: boolean; onSignedIn: () => void }) {
+export function SignIn({ client, expired, onSignedIn, onBack }: {
+  client: Client; expired: boolean; onSignedIn: () => void; onBack?: () => void;
+}) {
   const [secret, setSecret] = useState('');
   const { busy, error, run } = useAction();
   return (
@@ -26,6 +28,7 @@ export function SignIn({ client, expired, onSignedIn }: { client: Client; expire
           )}
         </Field>
         <Button type="submit" look="primary" disabled={busy || !secret.trim()}>{busy ? 'Signing in…' : 'Sign in'}</Button>
+        {onBack && <Button look="quiet" onClick={onBack}>Back to the demo</Button>}
       </form>
     </main>
   );

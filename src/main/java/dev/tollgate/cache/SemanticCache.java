@@ -90,6 +90,10 @@ class SemanticCache {
                 .update();
     }
 
+    int deleteExpired() {
+        return jdbc.sql("delete from semantic_cache where expires_at <= now()").update();
+    }
+
     /** pgvector's text format: [0.1,0.2,...] */
     static String literal(float[] vector) {
         StringBuilder text = new StringBuilder(vector.length * 10).append('[');

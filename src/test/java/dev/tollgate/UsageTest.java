@@ -97,7 +97,7 @@ class UsageTest extends IntegrationTest {
     void refusedRequestIsRecordedWithItsErrorType() throws Exception {
         String team = team("research");
         String key = createKey(team);
-        send("PUT", "/admin/teams/" + team + "/budget", "test-admin", "{\"monthlyUsd\":0}");
+        send("PUT", "/admin/teams/" + team + "/budget", SECRET, "{\"monthlyUsd\":0}");
 
         assertThat(chat(key, request("solo", "hi")).statusCode()).isEqualTo(402);
 
@@ -133,7 +133,7 @@ class UsageTest extends IntegrationTest {
             return null;
         }, true);
 
-        HttpResponse<String> usage = send("GET", "/admin/teams/" + team + "/usage", "test-admin", null);
+        HttpResponse<String> usage = send("GET", "/admin/teams/" + team + "/usage", SECRET, null);
         assertThat(usage.body()).contains("\"spentUsd\":0.000011");
     }
 
@@ -147,7 +147,7 @@ class UsageTest extends IntegrationTest {
         row(requestId(chat(createKey(second), request("solo", "three"))));
 
         String month = YearMonth.now(ZoneOffset.UTC).toString();
-        HttpResponse<String> report = send("GET", "/admin/usage?month=" + month, "test-admin", null);
+        HttpResponse<String> report = send("GET", "/admin/usage?month=" + month, SECRET, null);
 
         assertThat(report.statusCode()).isEqualTo(200);
         assertThat(report.body())
@@ -155,7 +155,7 @@ class UsageTest extends IntegrationTest {
                         + "\"promptTokens\":10,\"completionTokens\":6,\"costUsd\":0.000022}")
                 .contains("{\"team\":\"" + second + "\",\"requests\":1,");
         assertThat(send("GET", "/admin/usage?month=" + month, null, null).statusCode()).isEqualTo(401);
-        assertThat(send("GET", "/admin/usage?month=december", "test-admin", null).statusCode()).isEqualTo(400);
+        assertThat(send("GET", "/admin/usage?month=december", SECRET, null).statusCode()).isEqualTo(400);
     }
 
     @Test
@@ -164,7 +164,7 @@ class UsageTest extends IntegrationTest {
         chat(createKey(team), request("solo", "hi"));
 
         HttpResponse<String> metrics = HttpClient.newHttpClient().send(
-                HttpRequest.newBuilder(URI.create("http://localhost:" + MANAGEMENT_PORT + "/actuator/prometheus")).build(),
+                HttpRequest.newBuilder(URI.create("http://localhost:" + managementPort + "/actuator/prometheus")).build(),
                 HttpResponse.BodyHandlers.ofString());
 
         assertThat(metrics.statusCode()).isEqualTo(200);

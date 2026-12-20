@@ -79,7 +79,7 @@ class RequestHistoryController {
                   @RequestParam(defaultValue = "false") boolean failed,
                   @RequestParam(defaultValue = "50") int limit,
                   @RequestParam(required = false) String before) {
-        admin.require(authorization);
+        String visible = admin.visibleTeam(authorization, team);
         if (limit < 1 || limit > MAX_LIMIT) {
             throw ApiException.badRequest("'limit' must be between 1 and " + MAX_LIMIT);
         }
@@ -89,7 +89,7 @@ class RequestHistoryController {
 
         // Only fixed text is added to the SQL; every value is a parameter.
         StringBuilder sql = new StringBuilder("select * from usage_events where true");
-        if (StringUtils.hasText(team)) {
+        if (StringUtils.hasText(visible)) {
             sql.append(" and team = :team");
         }
         if (StringUtils.hasText(cache)) {
@@ -109,7 +109,7 @@ class RequestHistoryController {
         sql.append(" order by occurred_at desc, id desc limit :rows");
 
         JdbcClient.StatementSpec query = jdbc.sql(sql.toString())
-                .param("team", team).param("cache", cache).param("provider", provider).param("rows", limit + 1);
+                .param("team", visible).param("cache", cache).param("provider", provider).param("rows", limit + 1);
         if (cursor != null) {
             query = query.param("beforeAt", cursor.at()).param("beforeId", cursor.id());
         }

@@ -87,7 +87,7 @@ class OverviewController {
                       @RequestParam(defaultValue = "24") int hours,
                       @RequestParam(defaultValue = "UTC") String zone,
                       @RequestParam(required = false) String team) {
-        admin.require(authorization);
+        String visible = admin.visibleTeam(authorization, team);
         if (hours < 1 || hours > MAX_HOURS) {
             throw ApiException.badRequest("'hours' must be between 1 and " + MAX_HOURS);
         }
@@ -100,7 +100,7 @@ class OverviewController {
         }
 
         List<Instant> starts = slotStarts(unit, unit == ChronoUnit.HOURS ? hours : hours / 24, ZoneId.of(zone));
-        String filter = StringUtils.hasText(team) ? team : null;
+        String filter = StringUtils.hasText(visible) ? visible : null;
         OffsetDateTime from = starts.getFirst().atOffset(ZoneOffset.UTC);
         return new Overview(hours, totals(from, filter), traffic(from, filter, starts),
                 providers(from, filter));

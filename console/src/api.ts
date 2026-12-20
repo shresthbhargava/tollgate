@@ -26,6 +26,7 @@ export interface PastRequest {
   failedProviders: string[];
 }
 export interface Page { requests: PastRequest[]; next: string | null }
+export interface Demo { enabled: boolean; questionsPerHour: number; maxQuestionLength: number }
 
 /** What came back from asking a question, whether it was answered or refused. */
 export interface Answer {
@@ -43,6 +44,7 @@ type Fetch = (path: string, init?: RequestInit) => Promise<Response>;
 
 const SECRET = 'tollgate.secret';
 const PLAYGROUND = 'tollgate.playground';
+const VISIT = 'tollgate.visit';
 const PLAYGROUND_TEAM = 'playground';
 const PLAYGROUND_LIMIT = 30;
 /** Short answers are quicker to read and use less of the free quota. */
@@ -59,6 +61,16 @@ export class Client {
     return this.store.getItem(SECRET) !== null;
   }
 
+  /** Whether people without the secret may look around. If it can't be read, they may not. */
+  async demo(): Promise<Demo | null> {
+    try {
+      const demo = await this.send('GET', '/demo', null) as Demo;
+      return demo.enabled ? demo : null;
+    } catch {
+      return null;
+    }
+  }
+
   async signIn(secret: string): Promise<void> {
     await this.send('GET', '/admin/teams', secret);
     this.store.setItem(SECRET, secret);
@@ -67,7 +79,7 @@ export class Client {
   async signOut(): Promise<void> {
     const saved = this.store.getItem(PLAYGROUND);
     try {
-      if (saved) await this.send('DELETE', `/admin/keys/${JSON.parse(saved).id}`, this.store.getItem(SECRET) ?? '');
+      if (saved) await this.send('DELETE', `/admin/keys/${JSON.parse(saved).id}`, this.store.getItem(SECRET));
     } catch {
       // Signing out must always work. The key stays in the list, where it can be turned off.
     }
@@ -94,16 +106,32 @@ export class Client {
     return (body as { data: { id: string }[] }).data.map((model) => model.id);
   }
 
+  /** A visitor's question. The gateway chooses the model and everything else. */
+  askAsVisitor = (question: string, useMemory: boolean): Promise<Answer> =>
+    this.answer(() => this.fetch('POST', '/demo/ask', null, { question, useMemory, visit: this.visit() }));
+
+  /** Random, and the same until the tab closes. The gateway remembers answers per visit, so visitors never share them. */
+  private visit(): string {
+    const visit = this.store.getItem(VISIT) ?? crypto.randomUUID();
+    this.store.setItem(VISIT, visit);
+    return visit;
+  }
+
   async ask(question: string, model: string, useMemory: boolean): Promise<Answer> {
     const body = {
       model,
       messages: [{ role: 'system', content: SHORT_ANSWERS }, { role: 'user', content: question }],
     };
-    let started = 0;
-    const response = await this.withPlaygroundKey((key) => {
-      started = performance.now();
+    return this.answer((start) => this.withPlaygroundKey((key) => {
+      start();
       return this.fetch('POST', '/v1/chat/completions', key, body, useMemory ? {} : { 'X-Tollgate-Cache': 'off' });
-    });
+    }));
+  }
+
+  /** @param send may call "start" to begin the clock later, so making a key first isn't counted */
+  private async answer(send: (start: () => void) => Promise<Response>): Promise<Answer> {
+    let started = performance.now();
+    const response = await send(() => { started = performance.now(); });
     const content = await read(response);
     const ms = performance.now() - started;
     const common = { status: response.status, headers: response.headers, ms };
@@ -133,9 +161,9 @@ export class Client {
 
   private async admin<T>(method: string, path: string, body?: unknown): Promise<T> {
     try {
-      return await this.send(method, path, this.store.getItem(SECRET) ?? '', body) as T;
+      return await this.send(method, path, this.store.getItem(SECRET), body) as T;
     } catch (error) {
-      if (error instanceof ApiError && error.status === 401) {
+      if (error instanceof ApiError && error.status === 401 && this.signedIn) {
         this.forget();
         this.onSignedOut();
       }
@@ -143,20 +171,20 @@ export class Client {
     }
   }
 
-  private async send(method: string, path: string, token: string, body?: unknown): Promise<unknown> {
+  private async send(method: string, path: string, token: string | null, body?: unknown): Promise<unknown> {
     const response = await this.fetch(method, path, token, body);
     const content = await read(response);
     if (!response.ok) throw failure(response, content);
     return content;
   }
 
-  private async fetch(method: string, path: string, token: string, body?: unknown,
+  private async fetch(method: string, path: string, token: string | null, body?: unknown,
                       headers: Record<string, string> = {}): Promise<Response> {
     try {
       return await this.http(path, {
         method,
         headers: {
-          Authorization: `Bearer ${token}`, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers,
+          ...(token === null ? {} : { Authorization: `Bearer ${token}` }), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers,
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });

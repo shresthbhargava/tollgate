@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import type { Answer, Client } from '../api';
+import type { Answer, Client, Demo } from '../api';
 import { explain } from '../explain';
 import { duration, usd } from '../format';
 import { Road } from '../Road';
@@ -17,15 +17,17 @@ const TOUR = [
   { what: 'Change one detail', question: 'What is the capital of Finland?' },
 ];
 
-export function Playground({ client, asked, setAsked }: {
-  client: Client; asked: Asked[]; setAsked: Dispatch<SetStateAction<Asked[]>>;
+/** @param demo the visitor's limits, or null for someone who signed in */
+export function Playground({ client, demo, asked, setAsked }: {
+  client: Client; demo: Demo | null; asked: Asked[]; setAsked: Dispatch<SetStateAction<Asked[]>>;
 }) {
-  const models = useLoad(() => client.models(), [client]);
+  const models = useLoad(async () => (demo ? [] : client.models()), [client, demo]);
   const [question, setQuestion] = useState('');
   const [chosen, setChosen] = useState('');
   const [useMemory, setUseMemory] = useState(true);
   const { busy, error, run } = useAction();
   const model = chosen || models.data?.[0] || '';
+  const ready = !busy && (demo !== null || model !== '');
 
   // On a phone the answers start below the screen, so bring a new one into view.
   const newest = asked[0]?.id;
@@ -37,7 +39,7 @@ export function Playground({ client, asked, setAsked }: {
   }, [newest]);
 
   const ask = (text: string) => run(async () => {
-    const answer = await client.ask(text, model, useMemory);
+    const answer = await (demo ? client.askAsVisitor(text, useMemory) : client.ask(text, model, useMemory));
     setAsked((before) => [{ id: (before[0]?.id ?? 0) + 1, question: text, answer }, ...before]);
   });
 
@@ -45,18 +47,30 @@ export function Playground({ client, asked, setAsked }: {
     <div className="grid gap-8">
       <div>
         <h1>Ask a question and see the road it takes</h1>
-        <p className="mt-2 max-w-prose text-muted">
-          Questions go through the real gateway and can use your providers’ free quota. Remembered answers don’t.
-        </p>
+        {demo
+          ? (
+            <div className="mt-2 grid max-w-prose gap-2 text-muted">
+              <p>Tollgate sits in front of AI providers. It remembers answers, keeps to budgets, and switches provider when one fails.</p>
+              <p>
+                You can ask {demo.questionsPerHour} questions an hour. Don’t type anything personal: questions go to an AI
+                provider and are kept for a day.
+              </p>
+            </div>
+          )
+          : (
+            <p className="mt-2 max-w-prose text-muted">
+              Questions go through the real gateway and can use your providers’ free quota. Remembered answers don’t.
+            </p>
+          )}
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
         <Panel className="p-5">
           <form className="grid gap-4"
-            onSubmit={(event) => { event.preventDefault(); if (!busy && model && question.trim()) void ask(question.trim()); }}>
+            onSubmit={(event) => { event.preventDefault(); if (ready && question.trim()) void ask(question.trim()); }}>
             <Field label="Your question">
               {(props) => (
-                <textarea {...props} rows={3} value={question} className={`${FIELD} resize-y py-2`}
+                <textarea {...props} rows={3} value={question} maxLength={demo?.maxQuestionLength} className={`${FIELD} resize-y py-2`}
                   onChange={(event) => setQuestion(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -67,19 +81,21 @@ export function Playground({ client, asked, setAsked }: {
               )}
             </Field>
             <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-              <Field label="Model">
-                {(props) => (
-                  <select {...props} value={model} className={FIELD} onChange={(event) => setChosen(event.target.value)}>
-                    {models.data?.map((name) => <option key={name}>{name}</option>)}
-                  </select>
-                )}
-              </Field>
+              {!demo && (
+                <Field label="Model">
+                  {(props) => (
+                    <select {...props} value={model} className={FIELD} onChange={(event) => setChosen(event.target.value)}>
+                      {models.data?.map((name) => <option key={name}>{name}</option>)}
+                    </select>
+                  )}
+                </Field>
+              )}
               <label className="flex min-h-10 items-center gap-2 pt-0.5">
                 <input type="checkbox" checked={useMemory} className="size-5 accent-action"
                   onChange={(event) => setUseMemory(event.target.checked)} />
                 Use remembered answers
               </label>
-              <Button type="submit" look="primary" className="ml-auto" disabled={busy || !model || !question.trim()}>
+              <Button type="submit" look="primary" className="ml-auto" disabled={!ready || !question.trim()}>
                 {busy ? 'Asking…' : 'Ask'}
               </Button>
             </div>
@@ -91,7 +107,7 @@ export function Playground({ client, asked, setAsked }: {
           <ol className="mt-3 grid gap-2">
             {TOUR.map(({ what, question: text }, i) => (
               <li key={what}>
-                <button type="button" disabled={busy || !model} onClick={() => { setQuestion(text); void ask(text); }}
+                <button type="button" disabled={!ready} onClick={() => { setQuestion(text); void ask(text); }}
                   className="flex w-full gap-3 rounded-md border border-line bg-surface px-3 py-2 text-left hover:border-field disabled:opacity-55">
                   <span aria-hidden className="w-3 shrink-0 text-center text-xl font-bold text-muted">{i + 1}</span>
                   <span>

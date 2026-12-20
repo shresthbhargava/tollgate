@@ -63,6 +63,18 @@ class SemanticSearchTest extends IntegrationTest {
         assertThat(semantic.nearest("tiny", "other context", axis(7, 0.05f))).isEmpty();
     }
 
+    @Test
+    void expiredQuestionsAreDeletedAndTheRestStay() {
+        semantic.store("tiny", "ctx", "an old question", axis(7, 0), "old");
+        semantic.store("tiny", "ctx", "a new question", axis(9, 0), "new");
+        jdbc.sql("update semantic_cache set expires_at = now() - interval '1 minute' where prompt = 'an old question'")
+                .update();
+
+        assertThat(semantic.deleteExpired()).isEqualTo(1);
+        assertThat(jdbc.sql("select prompt from semantic_cache where team = 'tiny'").query(String.class).list())
+                .containsExactly("a new question");
+    }
+
     /**
      * PostgreSQL's plan for the search with the cache's settings, as a prepared statement that has
      * already run several times: the state the gateway's searches are in after the first few.

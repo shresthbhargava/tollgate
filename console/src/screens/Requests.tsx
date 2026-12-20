@@ -28,7 +28,7 @@ export function Requests({ client }: { client: Client }) {
         <Button onClick={() => void reload()}>Refresh</Button>
       </div>
       <div className="flex flex-wrap gap-4">
-        <TeamFilter client={client} team={team} onChange={setTeam} />
+        {client.signedIn && <TeamFilter client={client} team={team} onChange={setTeam} />}
         <Field label="What happened">
           {(props) => (
             <select {...props} value={result} className={FIELD} onChange={(event) => setResult(event.target.value)}>

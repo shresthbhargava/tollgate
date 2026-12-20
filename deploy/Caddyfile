@@ -1,0 +1,12 @@
+# Gets a free certificate for the domain, renews it, and sends http visitors to https.
+{$DOMAIN} {
+	# Browsers that have been here once never try plain http again.
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+	encode
+	request_body {
+		max_size 2MB
+	}
+	# Replaces any X-Forwarded-For a visitor sends with their real address.
+	reverse_proxy gateway:8080
+}

@@ -82,6 +82,7 @@ public class ChatCache {
     private final ExactCache exact;
     private final SemanticCache semantic;
     private final EmbeddingClient embeddings;
+    private final EmbeddingWarmup warmup;
     private final SafetyGuard guard;
     private final JsonMapper json;
     private final Timer embeddingTime;
@@ -91,13 +92,14 @@ public class ChatCache {
     private final Counter skippedUnavailable;
 
     ChatCache(TollgateProperties properties, RequestFingerprint fingerprint, ExactCache exact,
-              SemanticCache semantic, EmbeddingClient embeddings, SafetyGuard guard, JsonMapper json,
-              MeterRegistry registry) {
+              SemanticCache semantic, EmbeddingClient embeddings, EmbeddingWarmup warmup, SafetyGuard guard,
+              JsonMapper json, MeterRegistry registry) {
         this.settings = properties.cache();
         this.fingerprint = fingerprint;
         this.exact = exact;
         this.semantic = semantic;
         this.embeddings = embeddings;
+        this.warmup = warmup;
         this.guard = guard;
         this.json = json;
         // The two costs a semantic lookup adds to every cache miss, measured on their own.
@@ -171,6 +173,8 @@ public class ChatCache {
             embeddingTime.record(System.nanoTime() - start, TimeUnit.NANOSECONDS);
             if (vector.isEmpty()) {
                 skippedUnavailable.increment();
+                // The model may have been unloaded. This question goes without, the next ones won't.
+                warmup.loadInBackground();
             }
             return vector;
         } finally {

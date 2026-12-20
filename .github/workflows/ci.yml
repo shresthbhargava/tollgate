@@ -32,3 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build .
+      - name: Check the online setup
+        env:
+          DOMAIN: localhost
+          ADMIN_SECRET: only-for-this-check
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.online.yml config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.share.yml config --quiet
+          docker run --rm -e DOMAIN -v ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile

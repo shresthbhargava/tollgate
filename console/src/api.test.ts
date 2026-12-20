@@ -60,6 +60,46 @@ describe('signing in', () => {
   });
 });
 
+describe('a visitor', () => {
+  it('sends only the question, and no secret or key', async () => {
+    const c = client({ 'POST /demo/ask': [() => json(200, answer, { 'X-Tollgate-Cache': 'miss' })] });
+    expect(await c.askAsVisitor('hi', true)).toMatchObject({ status: 200, text: 'Paris' });
+    expect(calls).toEqual(['POST /demo/ask null']);
+  });
+
+  it('keeps one memory for the whole visit, and another visit has its own', async () => {
+    const sent: { visit: string }[] = [];
+    const visitor = (store: Map<string, string>) => new Client({
+      getItem: (name) => store.get(name) ?? null,
+      setItem: (name, value) => { store.set(name, value); },
+      removeItem: (name) => { store.delete(name); },
+    }, async (_, init) => { sent.push(JSON.parse(String(init?.body))); return json(200, answer); }, () => {});
+    const tab = new Map<string, string>();
+    await visitor(tab).askAsVisitor('one', true);
+    await visitor(tab).askAsVisitor('two', true);
+    await visitor(new Map()).askAsVisitor('three', true);
+    expect(sent[0]!.visit).toMatch(/^[0-9a-f-]{36}$/);
+    expect(sent[1]!.visit).toBe(sent[0]!.visit);
+    expect(sent[2]!.visit).not.toBe(sent[0]!.visit);
+  });
+
+  it('is welcome only when the gateway says so', async () => {
+    const limits = { enabled: true, questionsPerHour: 20, maxQuestionLength: 500 };
+    expect(await client({ 'GET /demo': [() => json(200, limits)] }).demo()).toEqual(limits);
+    expect(await client({ 'GET /demo': [() => json(200, { ...limits, enabled: false })] }).demo()).toBeNull();
+    // An older gateway, or one that is down.
+    expect(await client({ 'GET /demo': [() => json(404, {})] }).demo()).toBeNull();
+  });
+
+  it('is not told they were signed out when something is refused', async () => {
+    const c = client({ 'GET /admin/overview?hours=24&zone=UTC': [() => json(401, {})] });
+    vi.spyOn(Intl, 'DateTimeFormat').mockReturnValue({ resolvedOptions: () => ({ timeZone: 'UTC' }) } as never);
+    await expect(c.overview(24, '')).rejects.toBeInstanceOf(ApiError);
+    expect(signedOut).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+});
+
 describe('the playground key', () => {
   beforeEach(() => saved.set('tollgate.secret', 's'));
 
