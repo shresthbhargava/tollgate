@@ -2,6 +2,7 @@ package dev.tollgate.keys;
 
 import dev.tollgate.web.AdminAuth;
 import dev.tollgate.web.ApiException;
+import dev.tollgate.web.Visitors;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -47,6 +48,10 @@ class AdminController {
         admin.require(authorization);
         if (request.team() == null || request.team().isBlank()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_request_error", "'team' is required");
+        }
+        if (Visitors.TEAM.equals(request.team().strip())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_request_error",
+                    "The team name '" + Visitors.TEAM + "' is reserved for the public demo. Choose another");
         }
         if (request.rateLimitPerMinute() != null && request.rateLimitPerMinute() < 1) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_request_error",

@@ -39,6 +39,16 @@ class KeysTest extends IntegrationTest {
         assertThat(send("GET", "/admin/teams", SECRET, null).statusCode()).isEqualTo(200);
     }
 
+    /** Visitors of the online demo can see this team's traffic, so no real app may use the name. */
+    @Test
+    void theDemosTeamNameIsReserved() throws Exception {
+        HttpResponse<String> refused = send("POST", "/admin/keys", SECRET, "{\"team\":\" demo \"}");
+
+        assertThat(refused.statusCode()).isEqualTo(400);
+        assertThat(refused.body()).contains("The team name 'demo' is reserved");
+        assertThat(send("POST", "/admin/keys", SECRET, "{\"team\":\"demos\"}").statusCode()).isEqualTo(201);
+    }
+
     @Test
     void theDemoIsOffUnlessTurnedOn() throws Exception {
         assertThat(send("GET", "/demo", null, null).body()).contains("\"enabled\":false");
