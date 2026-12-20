@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Client, Key, NewKey, Team } from '../api';
 import { ago, count, usd } from '../format';
-import { Button, Dialog, Field, FIELD, Panel, Problem, TableBox, useAction, useLoad } from '../ui';
+import { Button, Dialog, Field, FIELD, Loading, Panel, Problem, TableBox, useAction, useLoad } from '../ui';
 
 type Open = { what: 'create' } | { what: 'turn off'; key: Key } | { what: 'budget'; team: Team } | null;
 
@@ -27,6 +27,7 @@ export function TeamsAndKeys({ client }: { client: Client }) {
         <Button look="primary" onClick={() => setOpen({ what: 'create' })}>Create a key</Button>
       </div>
       {error && <Problem message={error} onRetry={changed} />}
+      {!error && !(teams.data && keys.data) && <Loading />}
       {created && <NewKeyNotice key={created.id} created={created} onDone={() => setCreated(null)} />}
       {teams.data && <TeamList teams={teams.data} onChangeBudget={(team) => setOpen({ what: 'budget', team })} />}
       {keys.data && <KeyList keys={keys.data} onTurnOff={(key) => setOpen({ what: 'turn off', key })} />}

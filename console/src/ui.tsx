@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 const BUTTON = {
   primary: 'bg-action text-white hover:bg-action-hover px-4',
-  danger: 'bg-[#c8372d] text-white hover:brightness-90 px-4',
+  danger: 'bg-danger text-white hover:brightness-90 px-4',
   plain: 'border border-field hover:bg-page px-4',
   quiet: 'underline underline-offset-4 decoration-field hover:decoration-ink px-1',
 };
@@ -50,6 +50,10 @@ export function Problem({ message, onRetry }: { message: string; onRetry?: () =>
       {onRetry && <Button onClick={onRetry}>Try again</Button>}
     </div>
   );
+}
+
+export function Loading() {
+  return <p role="status" className="loading text-muted">Loading…</p>;
 }
 
 /** Colour plus words: the dot alone would mean nothing to someone who can't tell the colours apart. */

@@ -1,8 +1,10 @@
 import { Fragment, useState } from 'react';
+import { useFilter } from '../address';
 import type { Client, PastRequest } from '../api';
 import { failureReason } from '../explain';
 import { dateTime, duration, providerName, usd } from '../format';
-import { Button, Field, FIELD, Mark, Panel, Problem, TableBox, useAction, useLoad } from '../ui';
+import { TeamFilter } from '../TeamFilter';
+import { Button, Field, FIELD, Loading, Mark, Panel, Problem, TableBox, useAction, useLoad } from '../ui';
 
 const RESULTS = [
   ['', 'Anything'], ['failed', 'Not answered'], ['exact', 'From memory, same question'], ['semantic', 'From memory, reworded'],
@@ -10,9 +12,9 @@ const RESULTS = [
 ] as const;
 
 export function Requests({ client }: { client: Client }) {
-  const [team, setTeam] = useState('');
-  const [result, setResult] = useState('');
-  const teams = useLoad(() => client.teams(), [client]);
+  const [team, setTeam] = useFilter('team');
+  const [wanted, setResult] = useFilter('result');
+  const result = RESULTS.some(([value]) => value === wanted) ? wanted : '';
   const filters = { team, ...(result === 'failed' ? { failed: 'true' } : { cache: result }) };
   const { data, error, reload } = useLoad(() => client.requests(filters), [client, team, result]);
 
@@ -26,14 +28,7 @@ export function Requests({ client }: { client: Client }) {
         <Button onClick={() => void reload()}>Refresh</Button>
       </div>
       <div className="flex flex-wrap gap-4">
-        <Field label="Team">
-          {(props) => (
-            <select {...props} value={team} className={FIELD} onChange={(event) => setTeam(event.target.value)}>
-              <option value="">All teams</option>
-              {teams.data?.map((one) => <option key={one.team}>{one.team}</option>)}
-            </select>
-          )}
-        </Field>
+        <TeamFilter client={client} team={team} onChange={setTeam} />
         <Field label="What happened">
           {(props) => (
             <select {...props} value={result} className={FIELD} onChange={(event) => setResult(event.target.value)}>
@@ -43,6 +38,7 @@ export function Requests({ client }: { client: Client }) {
         </Field>
       </div>
       {error && <Problem message={error} onRetry={() => void reload()} />}
+      {!data && !error && <Loading />}
       {data && (data.requests.length === 0
         ? <Panel className="p-5"><p className="text-muted">{team || result ? 'No requests match these filters.' : 'No requests yet. Ask something in the playground first.'}</p></Panel>
         // A new key for new data, so pages loaded under other filters are dropped.

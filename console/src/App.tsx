@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { screenIn } from './address';
 import { Client } from './api';
 import { Overview } from './screens/Overview';
 import { Playground } from './screens/Playground';
@@ -11,11 +12,10 @@ const SCREENS = { playground: 'Playground', overview: 'Overview', teams: 'Teams 
 type Screen = keyof typeof SCREENS;
 
 function currentScreen(): Screen {
-  const name = window.location.hash.slice(2);
-  return name in SCREENS ? name as Screen : 'playground';
+  const name = screenIn(window.location.hash);
+  return Object.hasOwn(SCREENS, name) ? name as Screen : 'playground';
 }
 
-/** The screen is in the address after "#", so back, forward and bookmarks work without any server setup. */
 function useScreen(): Screen {
   const [screen, setScreen] = useState(currentScreen);
   useEffect(() => {
@@ -58,7 +58,7 @@ export function App() {
     <>
       <a href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus(); }}
         className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">Skip to content</a>
-      <header className="bg-sign text-white">
+      <header className="bg-sign text-on-sign">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
           <p className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
             <img src="/icon.svg" alt="" className="size-8 rounded-md ring-2 ring-white" />
@@ -69,7 +69,7 @@ export function App() {
               {Object.entries(SCREENS).map(([name, label]) => (
                 <li key={name}>
                   <a href={`#/${name}`} aria-current={name === screen ? 'page' : undefined}
-                    className="block rounded-md px-1.5 pt-2 pb-1.5 text-[0.9rem] font-semibold sm:px-3 sm:text-base whitespace-nowrap not-aria-[current=page]:hover:bg-white/15 aria-[current=page]:bg-white aria-[current=page]:text-[#164b9c]">
+                    className="block rounded-md px-1.5 pt-2 pb-1.5 text-[0.9rem] font-semibold sm:px-3 sm:text-base whitespace-nowrap not-aria-[current=page]:hover:bg-white/15 aria-[current=page]:bg-on-sign aria-[current=page]:text-sign-ink">
                     {label}
                   </a>
                 </li>

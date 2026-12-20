@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useFilter } from '../address';
 import type { Client, OverviewData, Provider } from '../api';
 import { failureReason } from '../explain';
 import { count, duration, percent, providerName, usd } from '../format';
+import { TeamFilter } from '../TeamFilter';
 import { TrafficChart } from '../TrafficChart';
-import { Field, FIELD, Mark, Panel, Problem, TableBox, useLoad } from '../ui';
+import { Field, FIELD, Loading, Mark, Panel, Problem, TableBox, useLoad } from '../ui';
 
 const PERIODS = [
   { hours: 24, label: 'Last 24 hours' }, { hours: 168, label: 'Last 7 days' }, { hours: 720, label: 'Last 30 days' },
 ];
+const DEFAULT_HOURS = 24;
 const REFRESH_MS = 10_000;
 
 export function Overview({ client }: { client: Client }) {
-  const [hours, setHours] = useState(24);
-  const [team, setTeam] = useState('');
-  const teams = useLoad(() => client.teams(), [client]);
+  const [period, setPeriod] = useFilter('hours');
+  const [team, setTeam] = useFilter('team');
+  const hours = PERIODS.find((one) => String(one.hours) === period)?.hours ?? DEFAULT_HOURS;
   const { data, error, reload } = useLoad(() => client.overview(hours, team), [client, hours, team]);
 
   useEffect(() => {
@@ -28,22 +31,17 @@ export function Overview({ client }: { client: Client }) {
         <div className="flex flex-wrap gap-4">
           <Field label="Period">
             {(props) => (
-              <select {...props} value={hours} className={FIELD} onChange={(event) => setHours(Number(event.target.value))}>
+              <select {...props} value={hours} className={FIELD} 
+                onChange={(event) => setPeriod(event.target.value === String(DEFAULT_HOURS) ? '' : event.target.value)}>
                 {PERIODS.map((period) => <option key={period.hours} value={period.hours}>{period.label}</option>)}
               </select>
             )}
           </Field>
-          <Field label="Team">
-            {(props) => (
-              <select {...props} value={team} className={FIELD} onChange={(event) => setTeam(event.target.value)}>
-                <option value="">All teams</option>
-                {teams.data?.map((one) => <option key={one.team}>{one.team}</option>)}
-              </select>
-            )}
-          </Field>
+          <TeamFilter client={client} team={team} onChange={setTeam} />
         </div>
       </div>
       {error && <Problem message={error} onRetry={() => void reload()} />}
+      {!data && !error && <Loading />}
       {data && <Figures data={data} />}
       {data && (
         <Panel className="p-5">

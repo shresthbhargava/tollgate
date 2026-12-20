@@ -12,6 +12,10 @@
   --line: #d0d8e0;
   --field: #7b8996;
   --sign: #164b9c;
+  --on-sign: #ffffff;
+  --sign-ink: #164b9c;
+  --danger: #c8372d;
+  --backdrop: rgb(10 16 24 / 0.55);
   --action: #164b9c;
   --action-hover: #103a7c;
   --provider: #1f5fbf;
@@ -49,6 +53,9 @@
   --color-line: var(--line);
   --color-field: var(--field);
   --color-sign: var(--sign);
+  --color-on-sign: var(--on-sign);
+  --color-sign-ink: var(--sign-ink);
+  --color-danger: var(--danger);
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-provider: var(--provider);
@@ -63,14 +70,16 @@
   h1 { @apply text-3xl font-bold tracking-tight text-balance; }
   h2 { @apply text-xl font-bold; }
   :focus-visible { outline: 3px solid var(--provider); outline-offset: 2px; }
-  header :focus-visible { outline-color: #ffffff; }
+  header :focus-visible { outline-color: var(--on-sign); }
   button, select, input[type='checkbox'] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
+  /* Moves a little while it is held down, so a press is felt before its result arrives. */
+  button:active:not(:disabled), nav a:active { transform: translateY(1px); }
   th { @apply px-3 py-2 text-left text-sm font-semibold text-muted align-bottom; }
   td { @apply px-3 py-2.5 align-baseline; }
   th:first-child, td:first-child { @apply pl-5; }
   th:last-child, td:last-child { @apply pr-5; }
-  dialog::backdrop { background: rgb(10 16 24 / 0.55); }
+  dialog::backdrop { background: var(--backdrop); }
 }
 
 /* The road a question took. Each stop draws its own piece, so it reads left to right, or top to
@@ -97,4 +106,7 @@
     .stop { animation: arrive 260ms ease-out backwards; }
   }
 }
+/* Waits a moment, so a fast answer doesn't make the word flash. */
+.loading { animation: appear 1ms 300ms backwards; }
+@keyframes appear { from { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; transform: translateX(-10px); } }

@@ -138,7 +138,7 @@ Ask something, then ask it again and see `X-Tollgate-Cache` change from `miss` t
 
 ![The overview: totals, questions over time and providers](docs/images/console-overview.png)
 
-It works on a phone-sized screen, in light and dark, and with the keyboard alone. The admin secret stays in the browser tab until you sign out or close it.
+It works on a phone-sized screen, in light and dark, and with the keyboard alone. Filters are kept in the address, so a filtered view can be refreshed, bookmarked or shared. The admin secret stays in the browser tab until you sign out or close it.
 
 The console is a React app in `console/`, built into the gateway's image, so there is nothing extra to run. To work on it, start the stack, then run `npm install` and `npm run dev` in `console/`.
 
