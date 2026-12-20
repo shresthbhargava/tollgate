@@ -118,11 +118,13 @@ class ConsoleApiTest extends IntegrationTest {
         assertThat(traffic.get(0).get("answered").longValue()).isZero();
     }
 
-    @Test
-    void overviewOfAWeekHasOneSlotPerDayInTheViewersTimeZone() throws Exception {
+    /** Chrome still reports India's old zone name, which PostgreSQL may not know. */
+    @ParameterizedTest
+    @ValueSource(strings = {"Asia/Kolkata", "Asia/Calcutta"})
+    void overviewOfAWeekHasOneSlotPerDayInTheViewersTimeZone(String zone) throws Exception {
         row(now, 200, "miss", "groq", 100, 11, 0, null);
 
-        JsonNode traffic = get("/admin/overview?hours=168&zone=Asia/Kolkata&team=" + team).get("traffic");
+        JsonNode traffic = get("/admin/overview?hours=168&zone=" + zone + "&team=" + team).get("traffic");
 
         assertThat(traffic.size()).isEqualTo(7);
         // Midnight in India is 18:30 UTC the day before.

@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /** What the gateway has been doing lately, for the console's first screen. */
 @RestController
@@ -86,7 +88,6 @@ class OverviewController {
         if (hours < 1 || hours > MAX_HOURS) {
             throw ApiException.badRequest("'hours' must be between 1 and " + MAX_HOURS);
         }
-        // Names only: PostgreSQL reads an offset like "+05:30" with the opposite sign to Java.
         if (!ZoneId.getAvailableZoneIds().contains(zone)) {
             throw ApiException.badRequest("'zone' must be a time zone name like Asia/Kolkata");
         }
@@ -95,7 +96,7 @@ class OverviewController {
         List<Instant> starts = slotStarts(unit, unit == ChronoUnit.HOURS ? hours : Math.ceilDiv(hours, 24), ZoneId.of(zone));
         String filter = StringUtils.hasText(team) ? team : null;
         OffsetDateTime from = starts.getFirst().atOffset(ZoneOffset.UTC);
-        return new Overview(hours, totals(from, filter), traffic(from, filter, unit, zone, starts),
+        return new Overview(hours, totals(from, filter), traffic(from, filter, starts),
                 providers(from, filter));
     }
 
@@ -130,18 +131,25 @@ class OverviewController {
         return value == null ? null : Math.round(value);
     }
 
-    private List<Slot> traffic(OffsetDateTime from, String team, ChronoUnit unit, String zone, List<Instant> starts) {
-        Map<Instant, Slot> busy = new HashMap<>();
-        jdbc.sql("select date_trunc(:unit, occurred_at, :zone) as start, " + GROUPS + " from usage_events " + WHERE
-                        + " group by 1")
-                .param("unit", unit == ChronoUnit.HOURS ? "hour" : "day").param("zone", zone)
+    /**
+     * PostgreSQL gets the start of each slot, never the time zone's name. The two don't know the same
+     * names: Chrome in India says "Asia/Calcutta", which Java accepts and PostgreSQL may not.
+     */
+    private List<Slot> traffic(OffsetDateTime from, String team, List<Instant> starts) {
+        Map<Integer, Slot> busy = new HashMap<>();
+        jdbc.sql("select width_bucket(occurred_at, cast(:starts as timestamptz[])) as slot, " + GROUPS
+                        + " from usage_events " + WHERE + " group by 1")
+                .param("starts", starts.stream().map(Instant::toString).collect(Collectors.joining(",", "{", "}")))
                 .param("from", from).param("team", team)
-                .query((row, i) -> new Slot(row.getObject("start", OffsetDateTime.class).toInstant(),
-                        row.getLong("answered"), row.getLong("remembered"), row.getLong("failed")))
-                .list()
-                .forEach(slot -> busy.put(slot.start(), slot));
+                .query((row, i) -> {
+                    int slot = row.getInt("slot") - 1; // it counts from 1
+                    return busy.put(slot, new Slot(starts.get(slot),
+                            row.getLong("answered"), row.getLong("remembered"), row.getLong("failed")));
+                })
+                .list();
         // A quiet hour has no rows, but it must still show as zero.
-        return starts.stream().map(start -> busy.getOrDefault(start, new Slot(start, 0, 0, 0))).toList();
+        return IntStream.range(0, starts.size())
+                .mapToObj(slot -> busy.getOrDefault(slot, new Slot(starts.get(slot), 0, 0, 0))).toList();
     }
 
     private List<Provider> providers(OffsetDateTime from, String team) {
