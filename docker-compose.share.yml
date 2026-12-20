@@ -1,0 +1,21 @@
+# A temporary public link to a demo on this computer. Used by share.ps1, on top of docker-compose.yml.
+services:
+  # A second gateway for visitors. The one on localhost:8080 is not reachable through the link.
+  shared:
+    extends:
+      file: docker-compose.yml
+      service: gateway
+    environment:
+      DEMO_MODE: "true"
+      # Empty closes the admin API, so there is no secret to guess. Use localhost:8080 for that.
+      ADMIN_SECRET: ""
+      # Believe the visitor's address that the tunnel passes on.
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+    ports: !reset []
+
+  # Calls out to Cloudflare, which gives it a random https address. Opens no port on this computer.
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate --url http://shared:8080
+    depends_on:
+      - shared

@@ -143,6 +143,22 @@ It works on a phone-sized screen, in light and dark, and with the keyboard alone
 
 The console is a React app in `console/`, built into the gateway's image, so there is nothing extra to run. To work on it, start the stack, then run `npm install` and `npm run dev` in `console/`.
 
+### Share it from your computer
+
+One command gives the demo a public `https` link, free and without an account, through a [Cloudflare quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/):
+
+```powershell
+.\share.ps1
+```
+
+Take it offline again with:
+
+```powershell
+.\share.ps1 -Stop
+```
+
+Visitors reach a second gateway in demo mode, where signing in is switched off. They get 20 questions an hour each, and 80 a day between them may reach a provider. Watch their traffic in your own console by choosing the team `demo`. The link works while your computer is awake, is different every time, and comes without any promise of uptime, so it suits showing someone and not a CV.
+
 ### Put it online
 
 `docker-compose.online.yml` runs Tollgate on a public server with HTTPS and a demo mode. Visitors can use the playground and see the demo's own traffic without signing in. They get 20 questions an hour each, and 80 a day between them may reach a provider. Everything else needs the admin secret. Steps for a small Azure server: [docs/deploy.md](docs/deploy.md). What could go wrong and what stops it: [the design](docs/superpowers/specs/2026-12-20-online-demo-design.md).
